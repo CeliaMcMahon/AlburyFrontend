@@ -10,6 +10,7 @@ function App() {
     <>
       <div>
         <div>Nadia is the coolest ever!!!!!</div>
+        <div>Mitch sucks at git</div>
         <a href="https://vitejs.dev" target="_blank">
           <img src={viteLogo} className="logo" alt="Vite logo" />
         </a>

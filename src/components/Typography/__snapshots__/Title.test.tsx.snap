@@ -1,0 +1,11 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`Title > matches snapshot 1`] = `
+<div>
+  <div
+    class="text-2xl font-bold text-black"
+  >
+    Test
+  </div>
+</div>
+`;

@@ -1,59 +1,75 @@
-import { Loader2 } from "lucide-react";
-import { ReactElement, ReactNode } from "react";
+// Loader.test.tsx
+import { render, screen } from "@testing-library/react";
+import "@testing-library/jest-dom";
+import Loader from "./Loader"; // Adjust the import based on your file structure
+import { describe, it, expect } from "vitest";
 
-// Define the LoaderCircle component with different sizes
-const LoaderCircle = ({
-  size,
-  spinner,
-}: {
-  size: "sm" | "md" | "lg" | "xl" | "2xl";
-  spinner?: ReactNode;
-}) => {
-  const sizeClasses = {
-    sm: "w-4 h-4",
-    md: "w-6 h-6",
-    lg: "w-8 h-8",
-    xl: "w-10 h-10",
-    "2xl": "w-12 h-12",
-  };
+describe("Loader Component", () => {
+  it("renders children when not loading", () => {
+    render(
+      <Loader isLoading={false} size="md">
+        <div>Loaded content</div>
+      </Loader>
+    );
+    expect(screen.getByText("Loaded content")).toBeInTheDocument();
+  });
 
-  return (
-    <div
-      className={`${sizeClasses[size]} animate-spin stroke-AlburyNavy fill-AlburyNavy`}
-    >
-      {spinner ? (
-        spinner
-      ) : (
-        <Loader2 size={"100%"} className="text-AlburyNavy" />
-      )}
-    </div>
-  );
-};
+  it("renders the default spinner when loading", () => {
+    render(
+      <Loader isLoading={true} size="md">
+        <div>Loaded content</div>
+      </Loader>
+    );
+    expect(screen.queryByText("Loaded content")).not.toBeInTheDocument();
+    expect(screen.getByRole("status")).toBeInTheDocument(); // Assuming the default spinner has a role of status
+  });
 
-/**
- * Simple wrapper component that swaps out children with a spinner
- * @param {Object} props - The component properties.
- * @param {boolean} props.isLoading - Is the component showing the loading state.
- * @param {string} props.size - The size of the loader.
- * @param {ReactElement} props.children - The children to render when not loading.
- * @returns
- */
-const Loader = ({
-  isLoading,
-  size,
-  children,
-  alternateSpinner,
-}: {
-  isLoading: boolean;
-  size: "sm" | "md" | "lg" | "xl" | "2xl";
-  children: ReactElement;
-  alternateSpinner?: ReactNode;
-}) => {
-  return isLoading ? (
-    <LoaderCircle size={size} spinner={alternateSpinner} />
-  ) : (
-    children
-  );
-};
+  it("applies the correct size class to the spinner", () => {
+    const { container } = render(
+      <Loader isLoading={true} size="lg">
+        <div>Loaded content</div>
+      </Loader>
+    );
+    const spinnerDiv = container.querySelector("div");
+    expect(spinnerDiv).toHaveClass("w-8 h-8"); // size class for 'lg'
+  });
 
-export default Loader;
+  it("renders the custom spinner when provided", () => {
+    render(
+      <Loader
+        isLoading={true}
+        size="md"
+        alternateSpinner={
+          <div data-testid="custom-spinner">Custom Spinner</div>
+        }
+      >
+        <div>Loaded content</div>
+      </Loader>
+    );
+    expect(screen.getByTestId("custom-spinner")).toBeInTheDocument();
+  });
+
+  it("matches snapshot", () => {
+    const { container } = render(
+      <Loader isLoading={true} size="md">
+        <div>Loaded content</div>
+      </Loader>
+    );
+    expect(container).toMatchSnapshot();
+  });
+
+  it("matches snapshot with custom spinner", () => {
+    const { container } = render(
+      <Loader
+        isLoading={true}
+        size="md"
+        alternateSpinner={
+          <div data-testid="custom-spinner">Custom Spinner</div>
+        }
+      >
+        <div>Loaded content</div>
+      </Loader>
+    );
+    expect(container).toMatchSnapshot();
+  });
+});

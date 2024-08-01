@@ -15,6 +15,7 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
         {/* set up the initial route to app on * and / */}
         <Routes>
           <Route path="*" Component={App} />
+          <Route path="/" Component={App} />
         </Routes>
       </BrowserRouter>
     </QueryClientProvider>

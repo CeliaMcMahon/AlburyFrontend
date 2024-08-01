@@ -44,7 +44,9 @@ const LoaderCircle = ({
  * @param {boolean} props.isLoading - Is the component showing the loading state.
  * @param {string} props.size - The size of the loader.
  * @param {ReactElement} props.children - The children to render when not loading.
- * @returns
+ * @param {ReactNode} [props.alternateSpinner] - Optional custom spinner to render.
+ * @param {ReactElement} [props.children] - The children to render when loading.
+ * @returns {ReactElement}
  */
 const Loader = ({
   isLoading,
@@ -56,7 +58,7 @@ const Loader = ({
   size: "sm" | "md" | "lg" | "xl" | "2xl";
   children: ReactElement;
   alternateSpinner?: ReactNode;
-}) => {
+}): ReactElement => {
   return isLoading ? (
     <LoaderCircle size={size} spinner={alternateSpinner} />
   ) : (

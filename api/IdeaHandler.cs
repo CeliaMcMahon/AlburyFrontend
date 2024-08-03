@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging;
 using Microsoft.Azure.Functions.Worker;
 
-namespace Mederer.Function
+namespace Albury.Function
 {
     public class IdeaEndpoints
     {

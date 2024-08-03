@@ -1,24 +1,7 @@
-import { useEffect, useState } from 'react'
-import './App.css'
+import "./App.css";
 
 function App() {
-  const [message, setMessage] = useState<string>('');
-
-  useEffect(() => {
-    fetch('/api/IdeaHandler')
-      .then((res) => res.json())
-      .then((data) => setMessage(data.message))
-  }, [])
-
-  return (
-    <>
-      <div>
-        <div>Nadia is the coolest ever!!!!!</div>
-        <div>Mitch sucks at git</div>
-        <div>Message: {message}</div>
-      </div>
-    </>
-  )
+  return <div className="text-3xl text-red-400">TailWindSample</div>;
 }
 
-export default App
+export default App;

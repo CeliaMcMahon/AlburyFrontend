@@ -1,0 +1,55 @@
+import { ReactElement, ReactNode } from "react";
+
+/**
+ * Button component
+ * Renders a buttons with different sizes and colours.
+ *
+ * @param {Object} props - The component properties.
+ * @param {string} [props.size] - The size of the button. Possible values: "sm", "lg". Default is "lg".
+ * @param {string} [props.fontSize] - The size of the button font. Possible values: "sm", "lg". Default is "lg".
+ * @param {string} [props.colour] - The background colour of the button. Default is "bg-AlburyAqua".
+ * @param {boolean} [probs.isDisabled] - Whether the button is disabled. Default is false.
+ * @param {ReactNode} props.children - The content of the button.
+ * @param {function} props.onClick - The function to call when the button is clicked.
+ * @returns {ReactElement} The rendered button.
+ */
+const Button = ({
+  size = "lg",
+  fontSize = "lg",
+  colour = "bg-AlburyAqua",
+  isDisabled = false,
+  children,
+  onClick,
+}: {
+  size?: "sm" | "lg";
+  fontSize?: "sm" | "lg";
+  colour?: string;
+  isDisabled?: boolean;
+  children: ReactNode;
+  onClick: () => void;
+}): ReactElement => {
+  // Define different sizes for the buttons
+  const sizeClasses = {
+    sm: "w-36 h-12",
+    lg: "w-48 h-16",
+  };
+  //Define different sizes for the button fonts
+  const fontSizeClasses = {
+    sm: "text-base",
+    lg: "text-2xl",
+  };
+
+  return (
+    <button
+      className={`${colour} ${sizeClasses[size]} ${fontSizeClasses[fontSize]} text-black rounded shadow-buttonShadow`}
+      onClick={() => {
+        onClick();
+      }}
+      disabled={isDisabled}
+    >
+      {children}
+    </button>
+  );
+};
+
+export default Button;

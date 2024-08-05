@@ -1,7 +1,6 @@
-// Loader.test.tsx
 import { render, screen } from "@testing-library/react";
 import "@testing-library/jest-dom";
-import Loader from "./Loader"; // Adjust the import based on your file structure
+import Loader from "./Loader";
 import { describe, it, expect } from "vitest";
 
 describe("Loader Component", () => {

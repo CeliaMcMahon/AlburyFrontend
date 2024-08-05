@@ -49,6 +49,8 @@ const Modal = ({
 }): ReactElement => {
   return (
     <ReactModal
+      appElement={document.getElementById("root") as HTMLElement}
+      ariaHideApp={process.env.NODE_ENV !== "test"}
       overlayClassName={
         "flex h-lvh w-full items-center justify-center bg-black/25 min-h-full"
       }
@@ -62,9 +64,9 @@ const Modal = ({
           <Title>{header}</Title>
         </h1>
 
-        <body className="flex-1 flex items-center whitespace-pre-line">
+        <div className="flex-1 flex items-center whitespace-pre-line">
           <Text>{body}</Text>
-        </body>
+        </div>
 
         <div className="flex-2 flex justify-end space-x-10">
           <Button {...cancelButtonProperties}>

@@ -1,4 +1,4 @@
-import { toast, ToastOptions, Id } from "react-toastify";
+import { toast, ToastOptions } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
 /**
@@ -7,24 +7,27 @@ import "react-toastify/dist/ReactToastify.css";
  * @param {string} message - The message to display in the toast.
  * @param {"info" | "success" | "warning" | "error"} type - The type of toast.
  * @param {ToastOptions} [options] - Optional additional options for the toast.
- * @returns {Id} The ID of the displayed toast notification.
  */
 function showToast(
   message: string,
   type: "info" | "success" | "warning" | "error",
   options?: ToastOptions
-): Id {
+): void {
   // Trigger the toast based on the specified type
   switch (type) {
     case "success":
-      return toast.success(message, options);
+      toast.success(message, options);
+      break;
     case "error":
-      return toast.error(message, options);
+      toast.error(message, options);
+      break;
     case "warning":
-      return toast.warn(message, options);
+      toast.warn(message, options);
+      break;
     case "info":
     default:
-      return toast.info(message, options);
+      toast.info(message, options);
+      break;
   }
 }
 

@@ -36,16 +36,19 @@ interface ModalButtonProperties {
  *
  */
 
+
 const Modal = ({
   header,
   body,
   submitButtonProperties,
   cancelButtonProperties,
+  showModal,
 }: {
   header: string;
   body: string;
   submitButtonProperties: ModalButtonProperties;
   cancelButtonProperties: ModalButtonProperties;
+  showModal: boolean;
 }): ReactElement => {
   return (
     <ReactModal
@@ -55,9 +58,9 @@ const Modal = ({
         "flex h-lvh w-full items-center justify-center bg-black/25 min-h-full"
       }
       className={
-        "relative rounded-md mx-0 my-auto bg-white flex-shrink-0 min-w-[800px] h-[250px] p-6"
+        "relative rounded-md mx-0 my-auto bg-white flex-shrink-0 min-w-[800px] min-h-[250px] p-6"
       }
-      isOpen={true}
+      isOpen={showModal}
     >
       <div className="flex flex-col h-full justify-between">
         <h1 className="flex-2 flex items-start">

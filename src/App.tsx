@@ -1,7 +1,15 @@
 import "./App.css";
 
+import Comment from "./components/Comment/Comment"
+
 function App() {
-  return <div className="text-3xl text-red-400">TailWindSample</div>;
+  return (
+    <Comment 
+    name={"User"} 
+    id={"12345"} 
+    timePosted={Date.now()} message={"Test Message"}      
+    />
+  )
 }
 
 export default App;

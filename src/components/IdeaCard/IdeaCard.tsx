@@ -62,26 +62,26 @@ export function IdeaCard({
         <Title>{title}</Title>
         <Text>{body}</Text>
         <span className="flex items-center gap-6">
-          <div className="flex gap-2 font-bold">
+          <div className="flex items-center justify-center gap-2 font-bold">
             <ThumbsUp />
             {upvotes}
           </div>
-          <div className="flex gap-2 font-bold">
+          <div className="flex items-center justify-center gap-2 font-bold ">
             <ThumbsDown />
             {downVotes}
           </div>
-          <div className="flex gap-2 font-bold">
+          <div className="flex items-center justify-center gap-2 font-bold ">
             <LucideMessageCircle />
             {commentCount}
           </div>
           {ideaScore && (
-            <div className="flex gap-2 font-bold">
+            <div className="flex items-center justify-center gap-2 font-bold ">
               <Lightbulb />
               {ideaScore}
             </div>
           )}
           {asignee && (
-            <div className="flex gap-2 font-bold">
+            <div className="flex items-center justify-center gap-2 font-bold ">
               <BarChart />
               {asignee}
             </div>

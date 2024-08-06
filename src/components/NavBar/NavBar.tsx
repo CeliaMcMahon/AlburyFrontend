@@ -32,11 +32,9 @@ export function NavBar({
               to={item.path}
               onClick={item.onClick}
               className={({ isActive }) =>
-                [
-                  isActive
-                    ? " flex justify-center items-center w-[160px] text-white h-full border-b-4 pt-1 border-AlburyAqua"
-                    : " flex justify-center items-center w-[160px] text-white h-full",
-                ].join(" ")
+                isActive
+                  ? " flex justify-center items-center w-[160px] text-white h-full border-b-4 pt-1 border-AlburyAqua"
+                  : " flex justify-center items-center w-[160px] text-white h-full"
               }
             >
               {item.title}

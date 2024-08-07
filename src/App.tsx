@@ -4,7 +4,8 @@ import "react-toastify/dist/ReactToastify.css";
 
 function App() {
   return (
-    <div className="text-3xl text-red-400">
+    <div className="text-2xl text-red-400">
+      Testing Text To Be Removed Later
       {/* Rest of app to go here */}
       <ToastContainer />
     </div>

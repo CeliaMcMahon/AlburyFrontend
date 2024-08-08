@@ -7,20 +7,23 @@ import Text from "../Typography/Text";
  * Commment Component
  * Renders a comment with a user, timestamp, and message.
  *
+ * @param {number} id - The identifier of the comment itself. Used to stablize the list.
  * @param {string} name - The name of the account posting the comment.
- * @param {string} id - The identifier of the account, used to form the clickable link in their name.
+ * @param {string} userId - The identifier of the account.
  * @param {Date} timePosted - The timestamp at which the message was posted.
  * @param {string} message - The main content of the comment.
  */
 
 const Comment = ({
-  name,
   id,
+  name,
+  userId,
   timePosted,
   message,
 }: {
+  id: number;
   name: string;
-  id: string;
+  userId: string;
   timePosted: Date;
   message: string;
 }): ReactElement => {
@@ -29,7 +32,7 @@ const Comment = ({
   //add to <a>: href={referenceLink}
 
   return (
-    <div className="p-6 box-border">
+    <div key={id} className="p-6 box-border">
       <div className="flex justify-start items-center space-x-40">
         <a className="underline">
           {name}

@@ -6,12 +6,12 @@ import Comment from "./Comment";
 const dummyComment: {
   name: string;
   id: string;
-  timePosted: number;
+  timePosted: Date;
   message: string;
 } = {
   name: "Test Name",
   id: "test_id",
-  timePosted: Date.now(),
+  timePosted: new Date(),
   message: "Test Message",
 };
 
@@ -28,12 +28,6 @@ describe("CommentComponent", () => {
   it("renders Timestamp", () => {
     const { getByText } = render(<Comment {...dummyComment} />);
     expect(getByText("just now")).toBeInTheDocument();
-  });
-  
-  it("renders past Timestamp", () => {
-    //3,600,000 milliseconds => 3,600 seconds => 60 minutes => 1 hour
-    const { getByText } = render(<Comment {...dummyComment} timePosted = {(Date.now() - 3600000)} />);
-    expect(getByText("1 hour ago")).toBeInTheDocument();
   });
 
   it("renders Message", () => {

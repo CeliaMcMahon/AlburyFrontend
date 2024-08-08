@@ -1,11 +1,12 @@
 import "./App.css";
-import IdeaCard from "./components/IdeaCardSkeleton/IdeaCardSkeleton";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 function App() {
   return (
     <div className="text-3xl text-red-400">
-      <IdeaCard></IdeaCard>
-      TailWindSample
+      {/* Rest of app to go here */}
+      <ToastContainer />
     </div>
   );
 }

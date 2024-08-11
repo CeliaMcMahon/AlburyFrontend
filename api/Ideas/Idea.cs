@@ -1,0 +1,132 @@
+using Albury.Clusters;
+using Newtonsoft.Json;
+
+namespace Albury.Ideas;
+
+/// <summary>
+/// Represents an idea.
+/// </summary>
+public class Idea : IResponseRepresentable<IdeaResponse>
+{
+    /// <summary>
+    /// The unique identifier of the idea.
+    /// </summary>
+    [JsonProperty("id")]
+    public Guid Id { get; private set; }
+
+    /// <summary>
+    /// The name of the idea.
+    /// </summary>
+    [JsonProperty("name")]
+    public string Name { get; private set; }
+
+    /// <summary>
+    /// The description of the idea.
+    /// </summary>
+    [JsonProperty("description")]
+    public string Description { get; private set; }
+
+    /// <summary>
+    /// The benefit of the idea.
+    /// </summary>
+    [JsonProperty("benefit")]
+    public string Benefit { get; private set; }
+
+    /// <summary>
+    /// The progress update of the idea.
+    /// </summary>
+    [JsonProperty("progressUpdate")]
+    public string ProgressUpdate { get; private set; }
+
+    [JsonProperty("innovationMetric")]
+    public string InnovationMetric { get; private set; }
+
+    [JsonProperty("keyStakeholders")]
+    public string KeyStakeholders { get; private set; }
+
+    [JsonProperty("strategyAlignment")]
+    public string StrategyAlignment { get; private set; }
+
+    [JsonProperty("panelDate")]
+    public DateOnly? PanelDate { get; private set; }
+
+    [JsonProperty("createdDate")]
+    public DateOnly CreatedDate { get; private set; }
+
+    [JsonProperty("innovationScore")]
+    public int InnovationScore { get; private set; }
+
+    [JsonProperty("assignedCluster")]
+    public Guid AssignedClusterId { get; private set; }
+
+    [JsonProperty("ideatorCluster")]
+    public Guid IdeatorClusterId { get; private set; }
+
+    [JsonProperty("towards2050")]
+    public List<Cluster> Towards2050Id { get; private set; }
+
+    /// <summary>
+    /// Creates a new instance of the Idea class.
+    /// </summary>
+    /// <param name="name">The name of the idea.</param>
+    /// <param name="description">The description of the idea.</param>
+    /// <param name="benefit">The benefit of the idea.</param>
+    /// <param name="progressUpdate">The progress update of the idea.</param>
+    /// <param name="innovationMetric">The innovation metric of the idea.</param>
+    /// <param name="keyStakeholders">The key stakeholders of the idea.</param>
+    /// <param name="strategyAlignment">The strategy alignment of the idea.</param>
+    /// <param name="panelDate">The panel date of the idea.</param>
+    /// <param name="innovationScore">The innovation score of the idea.</param>
+    public Idea(string name, string description, string benefit, string progressUpdate, string innovationMetric, string keyStakeholders, string strategyAlignment, DateOnly? panelDate, int innovationScore)
+    {
+        Id = Guid.NewGuid();
+        Name = name;
+        Description = description;
+        Benefit = benefit;
+        ProgressUpdate = progressUpdate;
+        InnovationMetric = innovationMetric;
+        KeyStakeholders = keyStakeholders;
+        StrategyAlignment = strategyAlignment;
+        PanelDate = panelDate;
+        CreatedDate = DateOnly.FromDateTime(DateTime.UtcNow);
+        InnovationScore = innovationScore;
+    }
+
+    public Idea Update(string name, string description, string benefit, string progressUpdate, string innovationMetric, string keyStakeholders, string strategyAlignment, DateOnly? panelDate, int innovationScore, Guid assignedClusterId)
+    {
+        Name = name;
+        Description = description;
+        Benefit = benefit;
+        ProgressUpdate = progressUpdate;
+        InnovationMetric = innovationMetric;
+        KeyStakeholders = keyStakeholders;
+        StrategyAlignment = strategyAlignment;
+        PanelDate = panelDate;
+        InnovationScore = innovationScore;
+        AssignedClusterId = assignedClusterId;
+
+        return this;
+    }
+
+    /// <summary>
+    /// Converts the idea to a response.
+    /// </summary>
+    /// <returns>Idea converted into a response.</returns>
+    public IdeaResponse ToResponse()
+    {
+        return new IdeaResponse(
+            Id,
+            Name,
+            Description,
+            Benefit,
+            ProgressUpdate,
+            InnovationMetric,
+            KeyStakeholders,
+            StrategyAlignment,
+            PanelDate,
+            CreatedDate,
+            InnovationScore,
+            AssignedClusterId
+        );
+    }
+}

@@ -1,0 +1,51 @@
+using Microsoft.Azure.Functions.Worker;
+using Microsoft.Azure.Functions.Worker.Middleware;
+using Microsoft.Azure.Functions.Worker.Http;
+using System.Net;
+using System.Text.Json;
+
+namespace Albury.Middleware;
+
+/// <summary>
+/// Middleware to handle exceptions within the application.
+/// </summary>
+class ExceptionHandlingMiddleware : IFunctionsWorkerMiddleware
+{
+    /// <summary>
+    /// Invokes the middleware.
+    /// </summary>
+    /// <param name="context">Content of the function execution</param>
+    /// <returns></returns>
+    public async Task Invoke(FunctionContext context, FunctionExecutionDelegate next)
+    {
+        try
+        {
+            await next(context);
+
+        }
+        catch (Exception ex)
+        {
+            var httpReqData = await context.GetHttpRequestDataAsync();
+
+            // If the request data is not null, create a response with the appropriate status code.
+            // If it is null, we aren't in a HTTP function, which is unlikely to happen in this application.
+            if (httpReqData is not null)
+            {
+                HttpResponseData response;
+
+                // If the exception is an IBaseException, use its status code. Otherwise return 500. 
+                if (ex is IBaseException baseException)
+                {
+                    Console.WriteLine($"Exception status code: {baseException.StatusCode}");
+                    response = httpReqData.CreateResponse(baseException.StatusCode);
+                    await response.WriteStringAsync(JsonSerializer.Serialize(new ExceptionResponse(ex.Message)));
+                }
+                else
+                {
+                    response = httpReqData.CreateResponse(HttpStatusCode.InternalServerError);
+                    await response.WriteStringAsync(JsonSerializer.Serialize(new ExceptionResponse(ex.Message)));
+                }
+            }
+        }
+    }
+}

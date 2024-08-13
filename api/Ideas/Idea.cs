@@ -63,7 +63,22 @@ public class Idea : IResponseRepresentable<IdeaResponse>
     public Guid IdeatorClusterId { get; private set; }
 
     [JsonProperty("towards2050")]
-    public List<Cluster> Towards2050Id { get; private set; }
+    public List<Guid> Towards2050Ids { get; private set; }
+
+    [JsonProperty("successPillarIds")]
+    public List<Guid> SuccessPillarIds { get; private set; }
+
+    [JsonProperty("impactIds")]
+    public List<Guid> ImpactIds { get; private set; }
+
+    [JsonProperty("approval")]
+    public Approval Approval { get; private set; }
+
+    [JsonProperty("votes")]
+    public List<Vote> Votes { get; private set; }
+
+    [JsonProperty("comments")]
+    public List<Comment> Comments { get; private set; }
 
     /// <summary>
     /// Creates a new instance of the Idea class.

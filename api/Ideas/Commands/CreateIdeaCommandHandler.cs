@@ -23,7 +23,6 @@ public class CreateIdeaCommandHandler : IRequestHandler<CreateIdeaCommand, IdeaR
     /// <returns>Idea response representing the created Idea.</returns>
     public async Task<IdeaResponse> Handle(CreateIdeaCommand command, CancellationToken cancellationToken)
     {
-        var cluster = new Cluster("Test Cluster", true);
 
         var idea = new Idea(
             name: command.Name,

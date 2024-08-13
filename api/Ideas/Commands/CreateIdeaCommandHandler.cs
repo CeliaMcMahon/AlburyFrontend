@@ -33,7 +33,12 @@ public class CreateIdeaCommandHandler : IRequestHandler<CreateIdeaCommand, IdeaR
             keyStakeholders: command.KeyStakeholders,
             strategyAlignment: command.StrategyAlignment,
             panelDate: command.PanelDate,
-            innovationScore: command.InnovationScore
+            innovationScore: command.InnovationScore,
+            assignedClusterId: command.AssignedClusterId,
+            ideatorClusterId: command.IdeatorClusterId,
+            towards2050Ids: command.Towards2050Ids,
+            successPillarIds: command.SuccessPillarIds,
+            impactIds: command.ImpactIds
         );
 
         idea = await _repository.CreateAsync(idea);

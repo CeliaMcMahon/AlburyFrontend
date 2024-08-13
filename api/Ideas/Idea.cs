@@ -80,19 +80,22 @@ public class Idea : IResponseRepresentable<IdeaResponse>
     [JsonProperty("comments")]
     public List<Comment> Comments { get; private set; }
 
-    /// <summary>
-    /// Creates a new instance of the Idea class.
-    /// </summary>
-    /// <param name="name">The name of the idea.</param>
-    /// <param name="description">The description of the idea.</param>
-    /// <param name="benefit">The benefit of the idea.</param>
-    /// <param name="progressUpdate">The progress update of the idea.</param>
-    /// <param name="innovationMetric">The innovation metric of the idea.</param>
-    /// <param name="keyStakeholders">The key stakeholders of the idea.</param>
-    /// <param name="strategyAlignment">The strategy alignment of the idea.</param>
-    /// <param name="panelDate">The panel date of the idea.</param>
-    /// <param name="innovationScore">The innovation score of the idea.</param>
-    public Idea(string name, string description, string benefit, string progressUpdate, string innovationMetric, string keyStakeholders, string strategyAlignment, DateOnly? panelDate, int innovationScore)
+    public Idea(
+        string name,
+        string description,
+        string benefit,
+        string progressUpdate,
+        string innovationMetric,
+        string keyStakeholders,
+        string strategyAlignment,
+        DateOnly? panelDate,
+        int innovationScore,
+        Guid assignedClusterId,
+        Guid ideatorClusterId,
+        List<Guid> towards2050Ids,
+        List<Guid> successPillarIds,
+        List<Guid> impactIds
+    )
     {
         Id = Guid.NewGuid();
         Name = name;
@@ -105,6 +108,69 @@ public class Idea : IResponseRepresentable<IdeaResponse>
         PanelDate = panelDate;
         CreatedDate = DateOnly.FromDateTime(DateTime.UtcNow);
         InnovationScore = innovationScore;
+        AssignedClusterId = assignedClusterId;
+        IdeatorClusterId = ideatorClusterId;
+        Towards2050Ids = towards2050Ids;
+        SuccessPillarIds = successPillarIds;
+        ImpactIds = impactIds;
+        Approval = new Approval();
+        Votes = new List<Vote>();
+        Comments = new List<Comment>();
+    }
+
+    /// <summary>
+    /// Creates a new instance of the Idea class.
+    /// </summary>
+    /// <param name="name">The name of the idea.</param>
+    /// <param name="description">The description of the idea.</param>
+    /// <param name="benefit">The benefit of the idea.</param>
+    /// <param name="progressUpdate">The progress update of the idea.</param>
+    /// <param name="innovationMetric">The innovation metric of the idea.</param>
+    /// <param name="keyStakeholders">The key stakeholders of the idea.</param>
+    /// <param name="strategyAlignment">The strategy alignment of the idea.</param>
+    /// <param name="panelDate">The panel date of the idea.</param>
+    /// <param name="innovationScore">The innovation score of the idea.</param>
+    [JsonConstructor]
+    public Idea(
+        string name,
+        string description,
+        string benefit,
+        string progressUpdate,
+        string innovationMetric,
+        string keyStakeholders,
+        string strategyAlignment,
+        DateOnly? panelDate,
+        DateOnly createdDate,
+        int innovationScore,
+        Guid assignedClusterId,
+        Guid ideatorClusterId,
+        List<Guid> towards2050Ids,
+        List<Guid> successPillarIds,
+        List<Guid> impactIds,
+        Approval approval,
+        List<Vote> votes,
+        List<Comment> comments
+    )
+    {
+        Id = Guid.NewGuid();
+        Name = name;
+        Description = description;
+        Benefit = benefit;
+        ProgressUpdate = progressUpdate;
+        InnovationMetric = innovationMetric;
+        KeyStakeholders = keyStakeholders;
+        StrategyAlignment = strategyAlignment;
+        PanelDate = panelDate;
+        CreatedDate = createdDate;
+        InnovationScore = innovationScore;
+        AssignedClusterId = assignedClusterId;
+        IdeatorClusterId = ideatorClusterId;
+        Towards2050Ids = towards2050Ids;
+        SuccessPillarIds = successPillarIds;
+        ImpactIds = impactIds;
+        Approval = approval;
+        Votes = votes;
+        Comments = comments;
     }
 
     public Idea Update(string name, string description, string benefit, string progressUpdate, string innovationMetric, string keyStakeholders, string strategyAlignment, DateOnly? panelDate, int innovationScore, Guid assignedClusterId)

@@ -81,7 +81,7 @@ public class Idea : IResponseRepresentable<IdeaResponse>
     public List<Comment> Comments { get; private set; }
 
     [JsonProperty("userId")]
-    public Guid UserId { get; private set; }
+    public Guid? UserId { get; private set; }
 
     public Idea(
         string name,
@@ -119,7 +119,7 @@ public class Idea : IResponseRepresentable<IdeaResponse>
         Votes = new List<Vote>();
         Comments = new List<Comment>();
         // TODO: Get the user id from the current user. Blocked until authentication is implemented.
-        UserId = Guid.Empty;
+        UserId = null;
     }
 
     /// <summary>
@@ -211,7 +211,15 @@ public class Idea : IResponseRepresentable<IdeaResponse>
             PanelDate,
             CreatedDate,
             InnovationScore,
-            AssignedClusterId
+            AssignedClusterId,
+            IdeatorClusterId,
+            Towards2050Ids,
+            SuccessPillarIds,
+            ImpactIds,
+            Approval,
+            Votes,
+            Comments,
+            UserId
         );
     }
 }

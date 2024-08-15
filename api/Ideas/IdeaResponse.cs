@@ -26,5 +26,13 @@ public record IdeaResponse(
     DateOnly? PanelDate,
     DateOnly CreatedDate,
     int InnovationScore,
-    Guid? AssignedClusterId
+    Guid? AssignedClusterId,
+    Guid? IdeatorClusterId,
+    List<Guid> Towards2050Ids,
+    List<Guid> SuccessPillarIds,
+    List<Guid> ImpactIds,
+    Approval Approval,
+    List<Vote> Votes,
+    List<Comment> Comments,
+    Guid? UserId
 );

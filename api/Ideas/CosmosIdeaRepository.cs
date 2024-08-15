@@ -36,7 +36,6 @@ public class CosmosIdeaRepository : IIdeaRepository
         var container = _client.GetContainer(databaseName, containerName);
         var response = await container.ReplaceItemAsync<Idea>(idea, idea.Id.ToString(), new PartitionKey(idea.Id.ToString()));
         return response.Resource;
-
     }
 
     public async Task<IEnumerable<Idea>> GetAllAsync()

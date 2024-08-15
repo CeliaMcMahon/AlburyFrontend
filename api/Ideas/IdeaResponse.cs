@@ -26,5 +26,5 @@ public record IdeaResponse(
     DateOnly? PanelDate,
     DateOnly CreatedDate,
     int InnovationScore,
-    Guid AssignedClusterId
+    Guid? AssignedClusterId
 );

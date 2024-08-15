@@ -12,12 +12,26 @@ public class UpdateIdeaCommandHandler : IRequestHandler<UpdateIdeaCommand, IdeaR
 
     public async Task<IdeaResponse> Handle(UpdateIdeaCommand request, CancellationToken cancellationToken)
     {
-        var idea = await _repository.GetAsync(request.Id);
+        Idea idea;
 
-        idea.Update(request.Name, request.Description, request.Benefit, request.ProgressUpdate, request.InnovationMetric, request.KeyStakeholders, request.StrategyAlignment, request.PanelDate, request.InnovationScore, request.AssignedClusterId);
+        try
+        {
+            idea = await _repository.GetAsync(request.Id);
+        }
+        catch (Exception ex)
+        {
+            throw new NotFoundException($"Idea with id {request.Id} not found.", ex);
+        }
 
-        await _repository.UpdateAsync(idea);
-
-        return idea.ToResponse();
+        try
+        {
+            idea.Update(request.Name, request.Description, request.Benefit, request.ProgressUpdate, request.InnovationMetric, request.KeyStakeholders, request.StrategyAlignment, request.PanelDate, request.InnovationScore, request.AssignedClusterId);
+            await _repository.UpdateAsync(idea);
+            return idea.ToResponse();
+        }
+        catch (Exception ex)
+        {
+            throw new UpdateException(ex.Message, ex);
+        }
     }
 }

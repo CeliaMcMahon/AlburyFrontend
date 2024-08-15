@@ -23,9 +23,8 @@ public record CreateIdeaCommand(
     string KeyStakeholders,
     string StrategyAlignment,
     DateOnly? PanelDate,
-    int InnovationScore,
-    Guid AssignedClusterId,
-    Guid IdeatorClusterId,
+    Guid? AssignedClusterId,
+    Guid? IdeatorClusterId,
     List<Guid> Towards2050Ids,
     List<Guid> SuccessPillarIds,
     List<Guid> ImpactIds

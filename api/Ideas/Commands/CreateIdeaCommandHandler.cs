@@ -23,7 +23,6 @@ public class CreateIdeaCommandHandler : IRequestHandler<CreateIdeaCommand, IdeaR
     /// <returns>Idea response representing the created Idea.</returns>
     public async Task<IdeaResponse> Handle(CreateIdeaCommand command, CancellationToken cancellationToken)
     {
-
         var idea = new Idea(
             name: command.Name,
             description: command.Description,
@@ -33,7 +32,6 @@ public class CreateIdeaCommandHandler : IRequestHandler<CreateIdeaCommand, IdeaR
             keyStakeholders: command.KeyStakeholders,
             strategyAlignment: command.StrategyAlignment,
             panelDate: command.PanelDate,
-            innovationScore: command.InnovationScore,
             assignedClusterId: command.AssignedClusterId,
             ideatorClusterId: command.IdeatorClusterId,
             towards2050Ids: command.Towards2050Ids,
@@ -41,8 +39,16 @@ public class CreateIdeaCommandHandler : IRequestHandler<CreateIdeaCommand, IdeaR
             impactIds: command.ImpactIds
         );
 
-        idea = await _repository.CreateAsync(idea);
+        try
+        {
+            idea = await _repository.CreateAsync(idea);
 
-        return idea.ToResponse();
+            return idea.ToResponse();
+        }
+        catch (Exception ex)
+        {
+            throw new CreationException(ex.Message, ex);
+        }
+
     }
 }

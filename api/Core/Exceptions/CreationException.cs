@@ -2,6 +2,10 @@ using System.Net;
 
 public class CreationException : Exception, IBaseException
 {
+    public CreationException() : base("Resource could not be created.")
+    {
+    }
+
     public CreationException(string? message) : base(message)
     {
     }
@@ -10,5 +14,5 @@ public class CreationException : Exception, IBaseException
     {
     }
 
-    public HttpStatusCode StatusCode => throw new NotImplementedException();
+    public HttpStatusCode StatusCode => HttpStatusCode.BadRequest;
 }

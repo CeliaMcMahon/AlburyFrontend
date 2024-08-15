@@ -57,10 +57,10 @@ public class Idea : IResponseRepresentable<IdeaResponse>
     public int InnovationScore { get; private set; }
 
     [JsonProperty("assignedCluster")]
-    public Guid AssignedClusterId { get; private set; }
+    public Guid? AssignedClusterId { get; private set; }
 
     [JsonProperty("ideatorCluster")]
-    public Guid IdeatorClusterId { get; private set; }
+    public Guid? IdeatorClusterId { get; private set; }
 
     [JsonProperty("towards2050")]
     public List<Guid> Towards2050Ids { get; private set; }
@@ -80,6 +80,9 @@ public class Idea : IResponseRepresentable<IdeaResponse>
     [JsonProperty("comments")]
     public List<Comment> Comments { get; private set; }
 
+    [JsonProperty("userId")]
+    public Guid UserId { get; private set; }
+
     public Idea(
         string name,
         string description,
@@ -89,9 +92,8 @@ public class Idea : IResponseRepresentable<IdeaResponse>
         string keyStakeholders,
         string strategyAlignment,
         DateOnly? panelDate,
-        int innovationScore,
-        Guid assignedClusterId,
-        Guid ideatorClusterId,
+        Guid? assignedClusterId,
+        Guid? ideatorClusterId,
         List<Guid> towards2050Ids,
         List<Guid> successPillarIds,
         List<Guid> impactIds
@@ -107,7 +109,7 @@ public class Idea : IResponseRepresentable<IdeaResponse>
         StrategyAlignment = strategyAlignment;
         PanelDate = panelDate;
         CreatedDate = DateOnly.FromDateTime(DateTime.UtcNow);
-        InnovationScore = innovationScore;
+        InnovationScore = 0;
         AssignedClusterId = assignedClusterId;
         IdeatorClusterId = ideatorClusterId;
         Towards2050Ids = towards2050Ids;
@@ -116,6 +118,8 @@ public class Idea : IResponseRepresentable<IdeaResponse>
         Approval = new Approval();
         Votes = new List<Vote>();
         Comments = new List<Comment>();
+        // TODO: Get the user id from the current user. Blocked until authentication is implemented.
+        UserId = Guid.Empty;
     }
 
     /// <summary>
@@ -142,8 +146,8 @@ public class Idea : IResponseRepresentable<IdeaResponse>
         DateOnly? panelDate,
         DateOnly createdDate,
         int innovationScore,
-        Guid assignedClusterId,
-        Guid ideatorClusterId,
+        Guid? assignedClusterId,
+        Guid? ideatorClusterId,
         List<Guid> towards2050Ids,
         List<Guid> successPillarIds,
         List<Guid> impactIds,

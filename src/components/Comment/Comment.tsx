@@ -7,7 +7,7 @@ import Text from "../Typography/Text";
  * Commment Component
  * Renders a comment with a user, timestamp, and message.
  *
- * @param {number} id - The identifier of the comment itself. Used to stablize the list.
+ * @param {string} id - The identifier of the comment itself. Used to stablize the list.
  * @param {string} name - The name of the account posting the comment.
  * @param {string} userId - The identifier of the account.
  * @param {Date} timePosted - The timestamp at which the message was posted.
@@ -21,12 +21,13 @@ const Comment = ({
   timePosted,
   message,
 }: {
-  id: number;
+  id: string;
   name: string;
   userId: string;
   timePosted: Date;
   message: string;
 }): ReactElement => {
+
   //this div assumes that the accounts will be located in a specific branch - if this is to be added, update this to match the format!
   //const referenceLink = "users/" + id;
   //add to <a>: href={referenceLink}

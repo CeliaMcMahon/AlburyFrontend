@@ -4,13 +4,15 @@ import { render } from "@testing-library/react";
 import Comment from "./Comment";
 
 const dummyComment: {
-  name: string;
   id: string;
+  name: string;
+  userId: string;
   timePosted: Date;
   message: string;
 } = {
-  name: "Test Name",
   id: "test_id",
+  name: "Test Name",
+  userId: "testUserID",
   timePosted: new Date(),
   message: "Test Message",
 };

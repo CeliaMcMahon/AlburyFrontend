@@ -14,14 +14,13 @@ class ExceptionHandlingMiddleware : IFunctionsWorkerMiddleware
     /// <summary>
     /// Invokes the middleware.
     /// </summary>
-    /// <param name="context">Content of the function execution</param>
+    /// <param name="context">Context of the function execution</param>
     /// <returns></returns>
     public async Task Invoke(FunctionContext context, FunctionExecutionDelegate next)
     {
         try
         {
             await next(context);
-
         }
         catch (Exception ex)
         {
@@ -33,7 +32,8 @@ class ExceptionHandlingMiddleware : IFunctionsWorkerMiddleware
             {
                 HttpResponseData response;
 
-                // If the exception is an IBaseException, use its status code. Otherwise return 500. 
+                // If the exception is an IBaseException, use its status code. Otherwise this is an unknown exception and return 500, representing
+                // a server error.. 
                 if (ex is IBaseException baseException)
                 {
                     Console.WriteLine($"Exception status code: {baseException.StatusCode}");

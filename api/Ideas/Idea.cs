@@ -83,6 +83,22 @@ public class Idea : IResponseRepresentable<IdeaResponse>
     [JsonProperty("userId")]
     public Guid? UserId { get; private set; }
 
+    /// <summary>
+    /// Creates a new instance of the Idea class. This constructor is used when creating a new idea.
+    /// </summary>
+    /// <param name="name"></param>
+    /// <param name="description"></param>
+    /// <param name="benefit"></param>
+    /// <param name="progressUpdate"></param>
+    /// <param name="innovationMetric"></param>
+    /// <param name="keyStakeholders"></param>
+    /// <param name="strategyAlignment"></param>
+    /// <param name="panelDate"></param>
+    /// <param name="assignedClusterId"></param>
+    /// <param name="ideatorClusterId"></param>
+    /// <param name="towards2050Ids"></param>
+    /// <param name="successPillarIds"></param>
+    /// <param name="impactIds"></param>
     public Idea(
         string name,
         string description,
@@ -123,7 +139,7 @@ public class Idea : IResponseRepresentable<IdeaResponse>
     }
 
     /// <summary>
-    /// Creates a new instance of the Idea class.
+    /// Creates a new instance of the Idea class. Used when deserializing an idea from the DB.
     /// </summary>
     /// <param name="name">The name of the idea.</param>
     /// <param name="description">The description of the idea.</param>
@@ -177,6 +193,20 @@ public class Idea : IResponseRepresentable<IdeaResponse>
         Comments = comments;
     }
 
+    /// <summary>
+    /// Updates the idea with new data.
+    /// </summary>
+    /// <param name="name"></param>
+    /// <param name="description"></param>
+    /// <param name="benefit"></param>
+    /// <param name="progressUpdate"></param>
+    /// <param name="innovationMetric"></param>
+    /// <param name="keyStakeholders"></param>
+    /// <param name="strategyAlignment"></param>
+    /// <param name="panelDate"></param>
+    /// <param name="innovationScore"></param>
+    /// <param name="assignedClusterId"></param>
+    /// <returns></returns>
     public Idea Update(string name, string description, string benefit, string progressUpdate, string innovationMetric, string keyStakeholders, string strategyAlignment, DateOnly? panelDate, int innovationScore, Guid assignedClusterId)
     {
         Name = name;

@@ -1,7 +1,7 @@
 using System.Net;
 
 /// <summary>
-/// Not found exception. Thrown when a resource is not found.
+/// Thrown when a resource could not be updated.
 /// </summary>
 public class UpdateException : Exception, IBaseException
 {

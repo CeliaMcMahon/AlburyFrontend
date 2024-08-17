@@ -48,9 +48,7 @@ export function IdeaCard({
       className="w-full grid grid-cols-[80px_1fr_70px] min-h-[100px] 
         border border-slate-300 cursor-pointer rounded
          hover:bg-AlburyAqua/5 dropshadow"
-      onClick={() => {
-        onClick();
-      }}
+      onClick={onClick}
       onKeyDown={(e) => {
         e.code === "Enter" && onClick();
       }}

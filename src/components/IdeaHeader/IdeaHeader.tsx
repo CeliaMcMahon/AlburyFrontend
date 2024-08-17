@@ -1,15 +1,20 @@
-import { ReactElement, useState } from "react";
+import { ReactElement, useRef } from "react";
 import { CircleArrowLeft, Lightbulb, ThumbsDown, ThumbsUp } from "lucide-react";
+import { useButton } from "react-aria";
 
 /**
  * Idea Header - contains the non-destructive actions a user can take while viewing an idea
  *
  * @param {number} upvotes - The amount of upvotes attached to the selected idea.
  * @param {number} downVotes - The amount of downvotes attached to the selected idea.
- * @param {number} ideaVotes - The amount of idea votes attached to the selected idea.
- * @param {number} hasUpvoted - Whether the user has previously upvoted the selected idea.
- * @param {number} hasDownVoted - Whether the user has previously downvoted the selected idea.
- * @param {number} hasIdeaVoted - Whether the user has previously idea voted the selected idea.
+ * @param {number} ideaScore - The idea score attached to the selected idea.
+ * @param {boolean} hasUpvoted - Whether the user has previously upvoted the selected idea.
+ * @param {boolean} hasDownVoted - Whether the user has previously downvoted the selected idea.
+ * @param {boolean} hasIdeaVoted - Whether the user has previously idea voted the selected idea.
+ * @param {function} onBack - Callback function to handle the back button action.
+ * @param {function} onUpvote - Callback function to handle the upvote action.
+ * @param {function} onDownvote - Callback function to handle the downvote action.
+ * @param {function} onIdeaVote - Callback function to handle the idea vote action.
  */
 
 const IdeaHeader = ({
@@ -19,6 +24,10 @@ const IdeaHeader = ({
   hasUpvoted,
   hasDownVoted,
   hasIdeaVoted,
+  onBack,
+  onUpvote,
+  onDownVote,
+  onIdeaVote,
 }: {
   upvotes: number;
   downVotes: number;
@@ -26,98 +35,70 @@ const IdeaHeader = ({
   hasUpvoted: boolean;
   hasDownVoted: boolean;
   hasIdeaVoted: boolean;
+  onBack: () => void;
+  onUpvote: () => void;
+  onDownVote: () => void;
+  onIdeaVote: () => void;
 }): ReactElement => {
 
-  const [isUpvoted, setIsUpvoted] = useState(hasUpvoted);
-  const [upvoteCount, setUpvoteCount] = useState(upvotes);
+  // aria button components for screenreader support - each uses its own reference
+  const backButtonRef = useRef(null);
+  const upvoteButtonRef = useRef(null);
+  const downvoteButtonRef = useRef(null);
+  const ideaVoteButtonRef = useRef(null);
 
-  const [isDownVoted, setIsDownVoted] = useState(hasDownVoted);
-  const [downVoteCount, setDownVoteCount] = useState(downVotes);
-
-  const [isIdeaVoted, setIsIdeaVoted] = useState(hasIdeaVoted);
-  const [ideaScoreCount, setIdeaScoreCount] = useState(ideaScore);
-  
-
-  //this parseVote function takes in one of the above sets of voting information, and applies them to the page.
-  //there are probably more optimal ways to do this, but all of them make the code less readable than it already is.
-  //basically, just look at what's happening in handleVote, it explains the logic much better.
-  const parseVote = (
-    isVoted: boolean,
-    setIsVoted: React.Dispatch<React.SetStateAction<boolean>>,
-    setVoteCount: React.Dispatch<React.SetStateAction<number>>
-  ) => {
-    if (!isVoted) {
-      setVoteCount((lastUpvoteCount) => {
-        return lastUpvoteCount + 1;
-      });
-      setIsVoted(() => {
-        return true;
-      });
-    } else {
-      setVoteCount((lastUpvoteCount) => {
-        return lastUpvoteCount - 1;
-      });
-      setIsVoted(() => {
-        return false;
-      });
-    }
-  };
-
-  const handleVote = (voteType: string) => {
-    const upvoteCollides = voteType === "DownVote" && isUpvoted;
-    const downVoteCollides = voteType === "Upvote" && isDownVoted;
-
-    if (voteType === "IdeaVote") {
-      parseVote(isIdeaVoted, setIsIdeaVoted, setIdeaScoreCount);
-    }
-
-    if (voteType === "Upvote" || upvoteCollides) {
-      parseVote(isUpvoted, setIsUpvoted, setUpvoteCount);
-    }
-
-    if (voteType === "DownVote" || downVoteCollides) {
-      parseVote(isDownVoted, setIsDownVoted, setDownVoteCount);
-    }
-  };
+  const { buttonProps: backButtonProps } = useButton({ onPress: onBack }, backButtonRef);
+  const { buttonProps: upvoteButtonProps } = useButton({ onPress: onUpvote }, upvoteButtonRef);
+  const { buttonProps: downvoteButtonProps } = useButton({ onPress: onDownVote }, downvoteButtonRef);
+  const { buttonProps: ideaVoteButtonProps } = useButton({ onPress: onIdeaVote }, ideaVoteButtonRef);
 
   return (
-    <span className="flex justify-center items-center gap-6">
-      <div
-        className="flex items-center justify-center gap-1"
+    <div className="flex flex-col sm:flex-row sm:justify-between items-center">
+
+      <button
+        {...backButtonProps}
+        ref={backButtonRef}
+        className="flex mb-2 sm:mb-0"
       >
         <CircleArrowLeft />
         <p className="text-AlburyNavy">Back to All Ideas</p>
+      </button>
+
+      <div className="flex gap-4 align-right">
+
+        <div className="flex gap-1 font-bold">
+          <button {...upvoteButtonProps} ref={upvoteButtonRef}>
+            <ThumbsUp
+              fill={hasUpvoted ? "#000000" : "none"}
+              data-testid="thumbs-up"
+            />
+          </button>
+          <p>{upvotes}</p>
+        </div>
+
+        <div className="flex gap-1 font-bold">
+          <button {...downvoteButtonProps} ref={downvoteButtonRef}>
+            <ThumbsDown
+              fill={hasDownVoted ? "#000000" : "none"}
+              data-testid="thumbs-down"
+            />
+          </button>
+          <p>{downVotes}</p>
+        </div>
+
+        <div className="flex gap-1 font-bold">
+          <button {...ideaVoteButtonProps} ref={ideaVoteButtonRef}>
+            <Lightbulb
+              fill={hasIdeaVoted ? "#000000" : "none"}
+              data-testid="lightbulb"
+            />
+          </button>
+          <p>{ideaScore}</p>
+        </div>
+
       </div>
 
-      <div></div>
-
-      <div className="flex items-center justify-center gap-2 font-bold">
-        <ThumbsUp
-          fill={isUpvoted ? "#000000" : "none"}
-          onClick={() => handleVote("Upvote")}
-          data-testid="thumbs-up"
-        />
-        <p>{upvoteCount}</p>
-      </div>
-
-      <div className="flex items-center justify-center gap-2 font-bold ">
-        <ThumbsDown
-          fill={isDownVoted ? "#000000" : "none"}
-          onClick={() => handleVote("DownVote")}
-          data-testid="thumbs-down"
-        />
-        <p>{downVoteCount}</p>
-      </div>
-
-      <div className="flex items-center justify-center gap-2 font-bold ">
-        <Lightbulb
-          fill={isIdeaVoted ? "#000000" : "none"}
-          onClick={() => handleVote("IdeaVote")}
-          data-testid="lightbulb"
-        />
-        <p>{ideaScoreCount}</p>
-      </div>
-    </span>
+    </div>
   );
 };
 

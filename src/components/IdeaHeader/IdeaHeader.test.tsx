@@ -1,25 +1,34 @@
 import "@testing-library/jest-dom/vitest";
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import IdeaHeader from "./IdeaHeader";
 
-const dummyIdeaHeader: {
-  upvotes: number;
-  downVotes: number;
-  ideaScore: number;
-  hasUpvoted: boolean;
-  hasDownVoted: boolean;
-  hasIdeaVoted: boolean;
-} = {
+const onBackMock = vi.fn();
+const onUpvoteMock = vi.fn();
+const onDownVoteMock = vi.fn();
+const onIdeaVoteMock = vi.fn();
+
+const dummyIdeaHeader = {
   upvotes: 2,
   downVotes: 4,
   ideaScore: 6,
   hasUpvoted: false,
   hasDownVoted: false,
   hasIdeaVoted: false,
+  onBack: onBackMock,
+  onUpvote: onUpvoteMock,
+  onDownVote: onDownVoteMock,
+  onIdeaVote: onIdeaVoteMock,
 };
 
 describe("IdeaHeader", () => {
+  beforeEach(() => {
+    onBackMock.mockClear();
+    onUpvoteMock.mockClear();
+    onDownVoteMock.mockClear();
+    onIdeaVoteMock.mockClear();
+  });
+
   it("renders", () => {
     render(<IdeaHeader {...dummyIdeaHeader} />);
   });
@@ -50,55 +59,25 @@ describe("IdeaHeader", () => {
     expect(getByText("6")).toBeInTheDocument();
   });
 
-  it("updates Upvote count", () => {
-    const { getByText } = render(
-      <IdeaHeader {...dummyIdeaHeader} upvotes={8} />
-    );
-    expect(getByText("8")).toBeInTheDocument();
+  it("calls onUpvote when Upvote button is clicked", () => {
+    render(<IdeaHeader {...dummyIdeaHeader} />);
 
     fireEvent.click(screen.getByTestId("thumbs-up"));
-    expect(getByText("9")).toBeInTheDocument();
+    expect(onUpvoteMock).toHaveBeenCalledTimes(1);
   });
 
-  it("updates DownVote count", () => {
-    const { getByText } = render(
-      <IdeaHeader {...dummyIdeaHeader} downVotes={10} />
-    );
-    expect(getByText("10")).toBeInTheDocument();
+  it("calls onDownVote when DownVote button is clicked", () => {
+    render(<IdeaHeader {...dummyIdeaHeader} />);
 
     fireEvent.click(screen.getByTestId("thumbs-down"));
-    expect(getByText("11")).toBeInTheDocument();
+    expect(onDownVoteMock).toHaveBeenCalledTimes(1);
   });
 
-  it("updates IdeaVote count", () => {
-    const { getByText } = render(
-      <IdeaHeader {...dummyIdeaHeader} ideaScore={12} />
-    );
-    expect(getByText("12")).toBeInTheDocument();
+  it("calls onIdeaVote when IdeaVote button is clicked", () => {
+    render(<IdeaHeader {...dummyIdeaHeader} />);
 
     fireEvent.click(screen.getByTestId("lightbulb"));
-    expect(getByText("13")).toBeInTheDocument();
-  });
-
-  //checking what happens when you vote with a vote already active, either clicking upvote then downvote, or downvote twice
-  it("handles voting collisions", () => {
-    const { getByText } = render(
-      <IdeaHeader {...dummyIdeaHeader} upvotes={14} downVotes={18} />
-    );
-    expect(getByText("14")).toBeInTheDocument();
-    expect(getByText("18")).toBeInTheDocument();
-
-    fireEvent.click(screen.getByTestId("thumbs-up"));
-    expect(getByText("15")).toBeInTheDocument();
-    expect(getByText("18")).toBeInTheDocument();
-
-    fireEvent.click(screen.getByTestId("thumbs-down"));
-    expect(getByText("14")).toBeInTheDocument();
-    expect(getByText("19")).toBeInTheDocument();
-
-    fireEvent.click(screen.getByTestId("thumbs-down"));
-    expect(getByText("14")).toBeInTheDocument();
-    expect(getByText("18")).toBeInTheDocument();
+    expect(onIdeaVoteMock).toHaveBeenCalledTimes(1);
   });
 
 

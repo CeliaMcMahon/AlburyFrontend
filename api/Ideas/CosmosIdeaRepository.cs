@@ -15,12 +15,12 @@ public class CosmosIdeaRepository : IIdeaRepository
     /// <summary>
     /// The name of the Cosmos DB database containing the Ideas container.
     /// </summary>
-    private const string databaseName = "InnovationDB";
+    private const string databaseName = "AlburyInnovationDB";
 
     /// <summary>
     /// The name of the container within the database that stores Idea entities.
     /// </summary>
-    private const string containerName = "Ideas";
+    private const string containerName = "Idea";
 
     /// <summary>
     /// Initializes a new instance of the CosmosIdeaRepository class.

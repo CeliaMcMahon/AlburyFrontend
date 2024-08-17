@@ -1,35 +1,44 @@
-using Albury.Clusters;
 using MediatR;
 
 namespace Albury.Ideas.Commands;
 
 /// <summary>
-/// Command handler to create an idea.
+/// Handles the creation of a new idea in the Albury system.
+/// This class implements IRequestHandler to process CreateIdeaCommand requests,
+/// integrating with MediatR for command-query separation.
 /// </summary>
 public class CreateIdeaCommandHandler : IRequestHandler<CreateIdeaCommand, IdeaResponse>
 {
     /// <summary>
-    /// Idea repository, used to access Idea data.
+    /// Repository for managing Idea entities in the data store.
     /// </summary>
     private readonly IIdeaRepository _repository;
 
     /// <summary>
-    /// Constructor.
+    /// Initializes a new instance of the CreateIdeaCommandHandler class.
     /// </summary>
-    /// <param name="repository"></param>
+    /// <param name="repository">The IIdeaRepository used for data access operations.</param>
     public CreateIdeaCommandHandler(IIdeaRepository repository)
     {
         _repository = repository;
     }
 
     /// <summary>
-    /// Handle the create idea command.
+    /// Handles the CreateIdeaCommand by creating a new Idea entity and persisting it to the data store.
     /// </summary>
-    /// <param name="command">Command to create the idea.</param>
-    /// <param name="cancellationToken"></param>
-    /// <returns>Idea response representing the created Idea.</returns>
+    /// <param name="command">The CreateIdeaCommand containing the data for the new idea.</param>
+    /// <param name="cancellationToken">A CancellationToken that can be used to cancel the operation if necessary.</param>
+    /// <returns>
+    /// A Task that represents the asynchronous operation, containing an IdeaResponse
+    /// which represents the newly created Idea.
+    /// </returns>
+    /// <exception cref="CreationException">
+    /// Thrown when an error occurs during the idea creation process.
+    /// The inner exception contains more details about the specific error.
+    /// </exception>
     public async Task<IdeaResponse> Handle(CreateIdeaCommand command, CancellationToken cancellationToken)
     {
+        // Create a new Idea instance from the command data
         var idea = new Idea(
             name: command.Name,
             description: command.Description,
@@ -42,14 +51,16 @@ public class CreateIdeaCommandHandler : IRequestHandler<CreateIdeaCommand, IdeaR
 
         try
         {
+            // Persist the new idea to the data store
             idea = await _repository.CreateAsync(idea);
 
+            // Convert the persisted idea to a response object
             return idea.ToResponse();
         }
         catch (Exception ex)
         {
-            throw new CreationException(ex.Message, ex);
+            // Wrap any exceptions in a CreationException for consistent error handling
+            throw new CreationException("An error occurred while creating the idea.", ex);
         }
-
     }
 }

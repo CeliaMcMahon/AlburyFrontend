@@ -1,4 +1,3 @@
-using Albury.Ideas;
 using Moq;
 
 namespace Albury.Ideas.Tests.Queries;

@@ -8,6 +8,7 @@ namespace Albury.Ideas;
 /// </summary>
 public class Idea : IResponseRepresentable<IdeaResponse>
 {
+    private readonly Guid DEFAULT_STAGE = Guid.Parse("6d129657-2a4c-473a-95cc-b44350d2863a");
     /// <summary>
     /// The unique identifier of the idea.
     /// </summary>
@@ -62,6 +63,12 @@ public class Idea : IResponseRepresentable<IdeaResponse>
     [JsonProperty("ideatorCluster")]
     public Guid? IdeatorClusterId { get; private set; }
 
+    [JsonProperty("stageId")]
+    public Guid? StageId { get; private set; }
+
+    [JsonProperty("innovationTypeId")]
+    public Guid? InnovationTypeId { get; private set; }
+
     [JsonProperty("towards2050")]
     public List<Guid> Towards2050Ids { get; private set; }
 
@@ -103,39 +110,36 @@ public class Idea : IResponseRepresentable<IdeaResponse>
         string name,
         string description,
         string benefit,
-        string progressUpdate,
-        string innovationMetric,
-        string keyStakeholders,
-        string strategyAlignment,
-        DateOnly? panelDate,
-        Guid? assignedClusterId,
-        Guid? ideatorClusterId,
+        Guid ideatorClusterId,
         List<Guid> towards2050Ids,
         List<Guid> successPillarIds,
         List<Guid> impactIds
     )
     {
+        // From user creating the idea.
         Id = Guid.NewGuid();
         Name = name;
         Description = description;
         Benefit = benefit;
-        ProgressUpdate = progressUpdate;
-        InnovationMetric = innovationMetric;
-        KeyStakeholders = keyStakeholders;
-        StrategyAlignment = strategyAlignment;
-        PanelDate = panelDate;
         CreatedDate = DateOnly.FromDateTime(DateTime.UtcNow);
-        InnovationScore = 0;
-        AssignedClusterId = assignedClusterId;
         IdeatorClusterId = ideatorClusterId;
         Towards2050Ids = towards2050Ids;
         SuccessPillarIds = successPillarIds;
         ImpactIds = impactIds;
-        Approval = new Approval();
+
+        // Defaults for a new Idea.
+        InnovationScore = 0;
+        Approval = new Approval(Guid.NewGuid(), false, null);
         Votes = new List<Vote>();
         Comments = new List<Comment>();
-        // TODO: Get the user id from the current user. Blocked until authentication is implemented.
-        UserId = null;
+        KeyStakeholders = "";
+        StrategyAlignment = "";
+        PanelDate = null;
+        AssignedClusterId = null;
+        StageId = DEFAULT_STAGE;
+        InnovationTypeId = null;
+        ProgressUpdate = "";
+        InnovationMetric = "";
     }
 
     /// <summary>
@@ -152,6 +156,7 @@ public class Idea : IResponseRepresentable<IdeaResponse>
     /// <param name="innovationScore">The innovation score of the idea.</param>
     [JsonConstructor]
     public Idea(
+        Guid id,
         string name,
         string description,
         string benefit,
@@ -172,7 +177,7 @@ public class Idea : IResponseRepresentable<IdeaResponse>
         List<Comment> comments
     )
     {
-        Id = Guid.NewGuid();
+        Id = id;
         Name = name;
         Description = description;
         Benefit = benefit;
@@ -207,7 +212,24 @@ public class Idea : IResponseRepresentable<IdeaResponse>
     /// <param name="innovationScore"></param>
     /// <param name="assignedClusterId"></param>
     /// <returns></returns>
-    public Idea Update(string name, string description, string benefit, string progressUpdate, string innovationMetric, string keyStakeholders, string strategyAlignment, DateOnly? panelDate, int innovationScore, Guid assignedClusterId)
+    public Idea Update(
+        string name,
+        string description,
+        string benefit,
+        string progressUpdate,
+        string innovationMetric,
+        string keyStakeholders,
+        string strategyAlignment,
+        DateOnly? panelDate,
+        int innovationScore,
+        Guid? assignedClusterId,
+        Guid? ideatorClusterId,
+        Guid? stageId,
+        Guid? innovationTypeId,
+        List<Guid> towards2050Ids,
+        List<Guid> successPillarIds,
+        List<Guid> impactIds
+    )
     {
         Name = name;
         Description = description;
@@ -219,6 +241,12 @@ public class Idea : IResponseRepresentable<IdeaResponse>
         PanelDate = panelDate;
         InnovationScore = innovationScore;
         AssignedClusterId = assignedClusterId;
+        IdeatorClusterId = ideatorClusterId;
+        StageId = stageId;
+        InnovationTypeId = innovationTypeId;
+        Towards2050Ids = towards2050Ids;
+        SuccessPillarIds = successPillarIds;
+        ImpactIds = impactIds;
 
         return this;
     }
@@ -243,6 +271,8 @@ public class Idea : IResponseRepresentable<IdeaResponse>
             InnovationScore,
             AssignedClusterId,
             IdeatorClusterId,
+            StageId,
+            InnovationTypeId,
             Towards2050Ids,
             SuccessPillarIds,
             ImpactIds,

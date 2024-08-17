@@ -25,7 +25,24 @@ public class UpdateIdeaCommandHandler : IRequestHandler<UpdateIdeaCommand, IdeaR
 
         try
         {
-            idea.Update(request.Name, request.Description, request.Benefit, request.ProgressUpdate, request.InnovationMetric, request.KeyStakeholders, request.StrategyAlignment, request.PanelDate, request.InnovationScore, request.AssignedClusterId);
+            idea.Update(
+                request.Name,
+                request.Description,
+                request.Benefit,
+                request.ProgressUpdate,
+                request.InnovationMetric,
+                request.KeyStakeholders,
+                request.StrategyAlignment,
+                request.PanelDate,
+                request.InnovationScore,
+                request.AssignedClusterId,
+                request.IdeatorClusterId,
+                request.StageId,
+                request.InnovationTypeId,
+                request.Towards2050Ids,
+                request.SuccessPillarIds,
+                request.ImpactIds
+            );
             await _repository.UpdateAsync(idea);
             return idea.ToResponse();
         }

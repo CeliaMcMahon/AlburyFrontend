@@ -8,8 +8,15 @@ namespace Albury.Ideas.Commands;
 /// </summary>
 public class CreateIdeaCommandHandler : IRequestHandler<CreateIdeaCommand, IdeaResponse>
 {
+    /// <summary>
+    /// Idea repository, used to access Idea data.
+    /// </summary>
     private readonly IIdeaRepository _repository;
 
+    /// <summary>
+    /// Constructor.
+    /// </summary>
+    /// <param name="repository"></param>
     public CreateIdeaCommandHandler(IIdeaRepository repository)
     {
         _repository = repository;
@@ -27,12 +34,6 @@ public class CreateIdeaCommandHandler : IRequestHandler<CreateIdeaCommand, IdeaR
             name: command.Name,
             description: command.Description,
             benefit: command.Benefit,
-            progressUpdate: command.ProgressUpdate,
-            innovationMetric: command.InnovationMetric,
-            keyStakeholders: command.KeyStakeholders,
-            strategyAlignment: command.StrategyAlignment,
-            panelDate: command.PanelDate,
-            assignedClusterId: command.AssignedClusterId,
             ideatorClusterId: command.IdeatorClusterId,
             towards2050Ids: command.Towards2050Ids,
             successPillarIds: command.SuccessPillarIds,

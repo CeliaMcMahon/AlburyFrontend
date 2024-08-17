@@ -1,3 +1,8 @@
+using System.Text.Json.Serialization;
+
+/// <summary>
+/// Represents the approval of an Idea.
+/// </summary>
 public class Approval
 {
     public Guid Id { get; private set; }
@@ -6,10 +11,11 @@ public class Approval
 
     public Guid? UserId { get; set; }
 
-    public Approval()
+    [JsonConstructor]
+    public Approval(Guid id, bool isApproved, Guid? userId)
     {
-        Id = Guid.NewGuid();
-        IsApproved = false;
-        UserId = null;
+        Id = id;
+        IsApproved = isApproved;
+        UserId = userId;
     }
 }

@@ -26,5 +26,11 @@ public record UpdateIdeaCommand(
     string StrategyAlignment,
     DateOnly? PanelDate,
     int InnovationScore,
-    Guid AssignedClusterId
+    Guid? AssignedClusterId,
+    Guid? IdeatorClusterId,
+    Guid? StageId,
+    Guid? InnovationTypeId,
+    List<Guid> Towards2050Ids,
+    List<Guid> SuccessPillarIds,
+    List<Guid> ImpactIds
 ) : IRequest<IdeaResponse>;

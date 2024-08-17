@@ -26,9 +26,7 @@ const Option = (props: OptionProps<SelectOption, true, GroupBase<SelectOption>>)
         <input
           type="checkbox"
           checked={isSelected}
-          onChange={(e) => {
-            e.preventDefault()
-          }}
+         
         />
         {/* Render a label element with the label text. */}
         <label htmlFor="checkbox-select">{label}</label>

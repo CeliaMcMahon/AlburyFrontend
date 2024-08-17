@@ -8,7 +8,7 @@ public class Comment
     /// <summary>
     /// Text content of the comment.
     /// </summary>
-    public string Content { get; private set; }
+    public string Content { get; private set; } = string.Empty;
 
     /// <summary>
     /// ID of the user who created the comment.

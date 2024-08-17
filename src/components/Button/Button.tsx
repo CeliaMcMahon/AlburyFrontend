@@ -8,7 +8,7 @@ import { ReactElement, ReactNode } from "react";
  * @param {string} [props.size] - The size of the button. Possible values: "sm", "lg". Default is "lg".
  * @param {string} [props.fontSize] - The size of the button font. Possible values: "sm", "lg". Default is "lg".
  * @param {string} [props.buttonColour] - The background colour of the button. Default is "bg-AlburyAqua".
- * @param {boolean} [probs.isDisabled] - Whether the button is disabled. Default is false.
+ * @param {boolean} [props.isVisible] - Whether the button is visible. Default is true. If set to false, the button isn't rendered.
  * @param {ReactNode} props.children - The content of the button.
  * @param {string} [props.className] - Extra className applied to the button.
  * @param {function} props.onClick - The function to call when the button is clicked.
@@ -18,7 +18,7 @@ const Button = ({
   size = "lg",
   fontSize = "lg",
   buttonColour = "bg-AlburyAqua",
-  isDisabled = false,
+  isVisible = true,
   children,
   className,
   onClick,
@@ -26,11 +26,11 @@ const Button = ({
   size?: "sm" | "lg";
   fontSize?: "sm" | "lg";
   buttonColour?: string;
-  isDisabled?: boolean;
+  isVisible?: boolean;
   children: ReactNode;
   className?: string;
   onClick: () => void;
-}): ReactElement => {
+}): ReactElement | null => {
   // Define different sizes for the buttons
   const sizeClasses = {
     sm: "w-36 h-12",
@@ -41,12 +41,15 @@ const Button = ({
     sm: "text-base",
     lg: "text-2xl",
   };
+ 
+  if(!isVisible){
+    return null;
+  }
 
   return (
     <button
       className={`${buttonColour} ${sizeClasses[size]} ${fontSizeClasses[fontSize]} text-AlburyNavy rounded shadow-buttonShadow font-bold ${className}`}
       onClick={onClick}
-      disabled={isDisabled}
     >
       {children}
     </button>

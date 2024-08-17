@@ -36,14 +36,14 @@ describe("Button Component", () => {
     expect(screen.getByRole("button")).toHaveClass("bg-green-500");
   });
 
-  it("doesn't render the button when it is disabled", () => {
+  it("doesn't render the button when isVisible is false", () => {
     render(
-      <Button onClick={() => {}} isDisabled={true}>
+      <Button onClick={() => {}} isVisible={false}>
         Click Me
       </Button>
     );
-    const actualButton = screen.getByRole("button");
-    expect(actualButton).toBeNull;
+    const actualButton = screen.queryByRole("button");
+    expect(actualButton).toBeNull();
   });
 
   it("renders the correct children inside the button", () => {
@@ -65,7 +65,7 @@ describe("Button Component", () => {
     render(<Button onClick={handleClick}>Click Me</Button>);
     const actualButton = screen.getByRole("button");
     fireEvent.click(actualButton);
-    expect(handleClick).toHaveBeenCalledOnce;
+    expect(handleClick).toHaveBeenCalledOnce();
   });
 
   it("matches snapshot", () => {

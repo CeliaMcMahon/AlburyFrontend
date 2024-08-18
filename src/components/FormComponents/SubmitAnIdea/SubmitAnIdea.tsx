@@ -22,6 +22,13 @@ interface FormState {
   benefitDescription: string;
 }
 
+/**
+ * SubmitAnIdeaForm Component
+ * A form component that allows users to submit their innovative ideas. The form includes fields for selecting a cluster, themes, success pillars, and impacts, along with text fields for the subject, innovation idea, problem description, and benefit description. The component also includes validation and displays a modal confirmation prompt when canceling the form submission.
+ * 
+ * @param {boolean} isAdmin - Determines whether the user has admin privileges. If true, the email field is editable; otherwise, it is disabled and slightly greyed out.
+ * @returns {ReactElement} The rendered SubmitAnIdeaForm component.
+ */
 const SubmitAnIdeaForm: React.FC<SubmitAnIdeaFormProps> = ({ isAdmin }) => {
   const [formState, setFormState] = useState<FormState>({
     email: "david.wong@alburycity.nsw.gov.au",
@@ -104,8 +111,11 @@ const SubmitAnIdeaForm: React.FC<SubmitAnIdeaFormProps> = ({ isAdmin }) => {
 
   const validateForm = () => {
     const newErrors: { [key in keyof FormState]?: boolean } = {};
+    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
-    if (!formState.email) newErrors.email = true;
+    if (!formState.email || !emailRegex.test(formState.email)) {
+      newErrors.email = true;
+    }
     if (!formState.selectedThemes.length) newErrors.selectedThemes = true;
     if (!formState.selectedPillars.length) newErrors.selectedPillars = true;
     if (!formState.selectedImpacts.length) newErrors.selectedImpacts = true;
@@ -120,8 +130,6 @@ const SubmitAnIdeaForm: React.FC<SubmitAnIdeaFormProps> = ({ isAdmin }) => {
   const handleSubmit = () => {
     if (validateForm()) {
       console.log("Form Data Submitted:", formState);
-      // TO DO: Once we have all pages in place this will navigate to the home page
-      // and show successful toast message -- pass as prop to the home page?
       showSuccessToast(
         "Thank you! Your idea has been submitted. It will appear in the list once it has been approved."
       );
@@ -148,10 +156,14 @@ const SubmitAnIdeaForm: React.FC<SubmitAnIdeaFormProps> = ({ isAdmin }) => {
         <h1 className="text-2xl font-bold mb-6">Submit an idea</h1>
 
         <div className="mb-4">
-          <label className="block text-sm font-medium text-gray-700">
+          <label
+            htmlFor="email"
+            className="block text-sm font-medium text-gray-700"
+          >
             Requester <span className="text-red-500">*</span>
           </label>
           <input
+            id="email"
             type="email"
             name="email"
             value={formState.email}
@@ -167,10 +179,14 @@ const SubmitAnIdeaForm: React.FC<SubmitAnIdeaFormProps> = ({ isAdmin }) => {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-4">
           <div className="w-full">
-            <label className="block text-sm font-medium text-gray-700">
+            <label
+              htmlFor="selectedCluster"
+              className="block text-sm font-medium text-gray-700"
+            >
               Cluster
             </label>
             <Select
+              id="selectedCluster"
               placeholder="Not specified"
               options={clusters}
               value={formState.selectedCluster}
@@ -182,10 +198,17 @@ const SubmitAnIdeaForm: React.FC<SubmitAnIdeaFormProps> = ({ isAdmin }) => {
           </div>
 
           <div className="w-full">
-            <label className="block text-sm font-medium text-gray-700">
+            <label
+              id="selectedThemesLabel"
+              className="block text-sm font-medium text-gray-700"
+            >
               Towards Albury 2050 Theme <span className="text-red-500">*</span>
             </label>
-            <div className="h-13 mt-1 w-full">
+            <div
+              id="selectedThemes"
+              className="h-13 mt-1 w-full"
+              aria-labelledby="selectedThemesLabel"
+            >
               <CheckBoxSelect
                 items={themes}
                 onSelectChange={handleMultiSelectChange("selectedThemes")}
@@ -197,11 +220,18 @@ const SubmitAnIdeaForm: React.FC<SubmitAnIdeaFormProps> = ({ isAdmin }) => {
           </div>
 
           <div className="w-full">
-            <label className="block text-sm font-medium text-gray-700">
+            <label
+              id="selectedPillarsLabel"
+              className="block text-sm font-medium text-gray-700"
+            >
               AlburyCity Corporate Success Pillars{" "}
               <span className="text-red-500">*</span>
             </label>
-            <div className="h-13 mt-1 w-full">
+            <div
+              id="selectedPillars"
+              className="h-13 mt-1 w-full"
+              aria-labelledby="selectedPillarsLabel"
+            >
               <CheckBoxSelect
                 items={pillars}
                 onSelectChange={handleMultiSelectChange("selectedPillars")}
@@ -213,10 +243,17 @@ const SubmitAnIdeaForm: React.FC<SubmitAnIdeaFormProps> = ({ isAdmin }) => {
           </div>
 
           <div className="w-full">
-            <label className="block text-sm font-medium text-gray-700">
+            <label
+              id="selectedImpactsLabel"
+              className="block text-sm font-medium text-gray-700"
+            >
               Who is impacted <span className="text-red-500">*</span>
             </label>
-            <div className="h-13 mt-1 w-full">
+            <div
+              id="selectedImpacts"
+              className="h-13 mt-1 w-full"
+              aria-labelledby="selectedImpactsLabel"
+            >
               <CheckBoxSelect
                 items={impacts}
                 onSelectChange={handleMultiSelectChange("selectedImpacts")}
@@ -229,10 +266,14 @@ const SubmitAnIdeaForm: React.FC<SubmitAnIdeaFormProps> = ({ isAdmin }) => {
         </div>
 
         <div className="mb-4 w-full">
-          <label className="block text-sm font-medium text-gray-700">
+          <label
+            htmlFor="subject"
+            className="block text-sm font-medium text-gray-700"
+          >
             Subject <span className="text-red-500">*</span>
           </label>
           <input
+            id="subject"
             type="text"
             name="subject"
             value={formState.subject}
@@ -247,10 +288,14 @@ const SubmitAnIdeaForm: React.FC<SubmitAnIdeaFormProps> = ({ isAdmin }) => {
         </div>
 
         <div className="mb-4 w-full">
-          <label className="block text-sm font-medium text-gray-700">
+          <label
+            htmlFor="innovationIdea"
+            className="block text-sm font-medium text-gray-700"
+          >
             What is your innovation idea?
           </label>
           <textarea
+            id="innovationIdea"
             name="innovationIdea"
             value={formState.innovationIdea}
             onChange={handleInputChange}
@@ -259,10 +304,14 @@ const SubmitAnIdeaForm: React.FC<SubmitAnIdeaFormProps> = ({ isAdmin }) => {
         </div>
 
         <div className="mb-4 w-full">
-          <label className="block text-sm font-medium text-gray-700">
+          <label
+            htmlFor="problemDescription"
+            className="block text-sm font-medium text-gray-700"
+          >
             Describe the problem or opportunity? Why is it important to solve?
           </label>
           <textarea
+            id="problemDescription"
             name="problemDescription"
             value={formState.problemDescription}
             onChange={handleInputChange}
@@ -271,10 +320,14 @@ const SubmitAnIdeaForm: React.FC<SubmitAnIdeaFormProps> = ({ isAdmin }) => {
         </div>
 
         <div className="mb-6 w-full">
-          <label className="block text-sm font-medium text-gray-700">
+          <label
+            htmlFor="benefitDescription"
+            className="block text-sm font-medium text-gray-700"
+          >
             Describe the Benefit <span className="text-red-500">*</span>
           </label>
           <textarea
+            id="benefitDescription"
             name="benefitDescription"
             value={formState.benefitDescription}
             onChange={handleInputChange}

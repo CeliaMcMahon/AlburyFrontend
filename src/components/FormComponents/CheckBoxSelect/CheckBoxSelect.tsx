@@ -83,6 +83,7 @@ export function CheckBoxSelect({
         components={{ Option }}
         value={selectedOptions}
         onChange={handleChange}
+        placeholder="Choose all applicable options..."
         styles={{
           option: (provided) => ({
             ...provided,

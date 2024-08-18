@@ -3,33 +3,19 @@ import { describe, expect, it, vi } from "vitest";
 import { fireEvent, render } from "@testing-library/react";
 import Modal from "./Modal";
 
-const dummyModal: {
-  header: string;
-  body: string;
-  submitButtonProperties: {
-    text: string;
-    onClick: () => void;
-  };
-  cancelButtonProperties: {
-    colour: string;
-    text: string;
-    onClick: () => void;
-  };
-  showModal: boolean;
-} = {
+const dummyModal = {
   header: "Test Header",
   body: "Test Body",
-  submitButtonProperties: {
-    text: "Test Submit",
-    onClick: () => {},
-  },
-  cancelButtonProperties: {
-    colour: "bg-AlburyCoral",
-    text: "Test Cancel",
-    onClick: () => {},
-  },
+  submitButtonText: "Test Submit",
+  cancelButtonText: "Test Cancel",
+  onSubmit: vi.fn(),
+  onCancel: vi.fn(),
   showModal: true,
-};
+  submitButtonSize: "lg",
+  cancelButtonSize: "sm",
+  submitButtonTextSize: "lg",
+  cancelButtonTextSize: "sm",
+} as const;
 
 describe("ModalComponent", () => {
   it("renders", () => {
@@ -62,26 +48,40 @@ describe("ModalComponent", () => {
   });
 
   it("runs Submit event", () => {
-    const onClick = vi.fn();
-    //even though dummyModal is constant, changing the content is fine, because it's the reference that is constant, not the content itself.
-    //full credit to daniel for this trick, since it's unfortunately the clearest way to write it.
-
-    dummyModal.submitButtonProperties.onClick = onClick;
-
     const { getByText } = render(<Modal {...dummyModal} />);
     fireEvent.click(getByText("Test Submit"));
 
-    expect(onClick).toHaveBeenCalled();
+    expect(dummyModal.onSubmit).toHaveBeenCalled();
   });
 
   it("runs Cancel event", () => {
-    const onClick = vi.fn();
-
-    dummyModal.cancelButtonProperties.onClick = onClick;
-
     const { getByText } = render(<Modal {...dummyModal} />);
     fireEvent.click(getByText("Test Cancel"));
 
-    expect(onClick).toHaveBeenCalled();
+    expect(dummyModal.onCancel).toHaveBeenCalled();
+  });
+
+  it("applies the correct submit button size", () => {
+    const { getByText } = render(<Modal {...dummyModal} />);
+    const submitButton = getByText("Test Submit");
+    expect(submitButton).toHaveClass("w-48 h-16");  // These classes correspond to 'lg' size
+  });
+
+  it("applies the correct cancel button size", () => {
+    const { getByText } = render(<Modal {...dummyModal} />);
+    const cancelButton = getByText("Test Cancel");
+    expect(cancelButton).toHaveClass("w-36 h-12");  // These classes correspond to 'sm' size
+  });
+
+  it("applies the correct submit button text size", () => {
+    const { getByText } = render(<Modal {...dummyModal} />);
+    const submitButton = getByText("Test Submit");
+    expect(submitButton).toHaveClass("text-2xl");  // This class corresponds to 'lg' text size
+  });
+
+  it("applies the correct cancel button text size", () => {
+    const { getByText } = render(<Modal {...dummyModal} />);
+    const cancelButton = getByText("Test Cancel");
+    expect(cancelButton).toHaveClass("text-base");  // This class corresponds to 'sm' text size
   });
 });

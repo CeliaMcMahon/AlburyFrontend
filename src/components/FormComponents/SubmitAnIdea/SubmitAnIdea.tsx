@@ -4,29 +4,44 @@ import CheckBoxSelect, { SelectOption } from "../CheckBoxSelect/CheckBoxSelect";
 import Button from "../../Button/Button";
 import Modal from "../../Modal/Modal";
 import { useNavigate } from "react-router-dom";
+import { showSuccessToast, showErrorToast } from "../../../utils/Toast";
 
-interface SubmitIdeaFormProps {
+interface SubmitAnIdeaFormProps {
   isAdmin: boolean;
 }
 
-const SubmitIdeaForm: React.FC<SubmitIdeaFormProps> = ({ isAdmin }) => {
-  const [formState, setFormState] = useState({
+interface FormState {
+  email: string;
+  selectedCluster: SelectOption | null;
+  selectedThemes: SelectOption[];
+  selectedPillars: SelectOption[];
+  selectedImpacts: SelectOption[];
+  subject: string;
+  innovationIdea: string;
+  problemDescription: string;
+  benefitDescription: string;
+}
+
+const SubmitAnIdeaForm: React.FC<SubmitAnIdeaFormProps> = ({ isAdmin }) => {
+  const [formState, setFormState] = useState<FormState>({
     email: "david.wong@alburycity.nsw.gov.au",
-    selectedCluster: null as SelectOption | null,
-    selectedThemes: [] as SelectOption[],
-    selectedPillars: [] as SelectOption[],
-    selectedImpacts: [] as SelectOption[],
+    selectedCluster: null,
+    selectedThemes: [],
+    selectedPillars: [],
+    selectedImpacts: [],
     subject: "",
     innovationIdea: "",
     problemDescription: "",
     benefitDescription: "",
   });
 
+  const [errors, setErrors] = useState<{ [key in keyof FormState]?: boolean }>(
+    {}
+  );
   const [showModal, setShowModal] = useState(false);
   const navigate = useNavigate();
 
   const clusters = [
-    { value: "cluster0", label: "Not specified" },
     { value: "cluster1", label: "Assets, Sustainability & Environment" },
     { value: "cluster2", label: "Business & Lifestyle" },
     { value: "cluster3", label: "City Development" },
@@ -62,6 +77,13 @@ const SubmitIdeaForm: React.FC<SubmitIdeaFormProps> = ({ isAdmin }) => {
       ...formState,
       [name]: value,
     });
+
+    if (value.trim() !== "") {
+      setErrors((prevErrors) => ({
+        ...prevErrors,
+        [name]: false,
+      }));
+    }
   };
 
   const handleMultiSelectChange =
@@ -70,12 +92,42 @@ const SubmitIdeaForm: React.FC<SubmitIdeaFormProps> = ({ isAdmin }) => {
         ...formState,
         [name]: selected as SelectOption[],
       });
-      // Return a resolved Promise with true if needed, otherwise return void
+
+      if (selected.length > 0) {
+        setErrors((prevErrors) => ({
+          ...prevErrors,
+          [name]: false,
+        }));
+      }
       return Promise.resolve(true);
     };
 
+  const validateForm = () => {
+    const newErrors: { [key in keyof FormState]?: boolean } = {};
+
+    if (!formState.email) newErrors.email = true;
+    if (!formState.selectedThemes.length) newErrors.selectedThemes = true;
+    if (!formState.selectedPillars.length) newErrors.selectedPillars = true;
+    if (!formState.selectedImpacts.length) newErrors.selectedImpacts = true;
+    if (!formState.subject) newErrors.subject = true;
+    if (!formState.benefitDescription) newErrors.benefitDescription = true;
+
+    setErrors(newErrors);
+
+    return Object.keys(newErrors).length === 0;
+  };
+
   const handleSubmit = () => {
-    console.log("Form Data Submitted:", formState);
+    if (validateForm()) {
+      console.log("Form Data Submitted:", formState);
+      // TO DO: Once we have all pages in place this will navigate to the home page
+      // and show successful toast message -- pass as prop to the home page?
+      showSuccessToast(
+        "Thank you! Your idea has been submitted. It will appear in the list once it has been approved."
+      );
+    } else {
+      showErrorToast("Please complete all required fields.");
+    }
   };
 
   const handleCancel = () => {
@@ -83,14 +135,12 @@ const SubmitIdeaForm: React.FC<SubmitIdeaFormProps> = ({ isAdmin }) => {
   };
 
   const handleConfirmCancel = () => {
-    navigate("/"); // Redirect to home page
+    navigate("/");
   };
 
   const handleCloseModal = () => {
     setShowModal(false);
   };
-
-  isAdmin = false; // For testing purposes
 
   return (
     <>
@@ -99,14 +149,16 @@ const SubmitIdeaForm: React.FC<SubmitIdeaFormProps> = ({ isAdmin }) => {
 
         <div className="mb-4">
           <label className="block text-sm font-medium text-gray-700">
-            Requester *
+            Requester <span className="text-red-500">*</span>
           </label>
           <input
             type="email"
             name="email"
             value={formState.email}
             onChange={handleInputChange}
-            className={`mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm ${
+            className={`h-13 mt-1 block w-full p-2 border ${
+              errors.email ? "border-red-500" : "border-gray-300"
+            } rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm ${
               !isAdmin ? "bg-gray-200" : "bg-white"
             }`}
             disabled={!isAdmin}
@@ -119,57 +171,79 @@ const SubmitIdeaForm: React.FC<SubmitIdeaFormProps> = ({ isAdmin }) => {
               Cluster
             </label>
             <Select
+              placeholder="Not specified"
               options={clusters}
               value={formState.selectedCluster}
               onChange={(option) =>
                 setFormState({ ...formState, selectedCluster: option })
               }
-              className="mt-1 w-full"
+              className="h-13 mt-1 w-full"
             />
           </div>
 
           <div className="w-full">
             <label className="block text-sm font-medium text-gray-700">
-              Towards Albury 2050 Theme *
+              Towards Albury 2050 Theme <span className="text-red-500">*</span>
             </label>
-            <CheckBoxSelect
-              items={themes}
-              onSelectChange={handleMultiSelectChange("selectedThemes")}
-            />
+            <div className="h-13 mt-1 w-full">
+              <CheckBoxSelect
+                items={themes}
+                onSelectChange={handleMultiSelectChange("selectedThemes")}
+              />
+            </div>
+            {errors.selectedThemes && (
+              <p className="text-red-500 text-sm">This field is required.</p>
+            )}
           </div>
 
           <div className="w-full">
             <label className="block text-sm font-medium text-gray-700">
-              AlburyCity Corporate Success Pillars *
+              AlburyCity Corporate Success Pillars{" "}
+              <span className="text-red-500">*</span>
             </label>
-            <CheckBoxSelect
-              items={pillars}
-              onSelectChange={handleMultiSelectChange("selectedPillars")}
-            />
+            <div className="h-13 mt-1 w-full">
+              <CheckBoxSelect
+                items={pillars}
+                onSelectChange={handleMultiSelectChange("selectedPillars")}
+              />
+            </div>
+            {errors.selectedPillars && (
+              <p className="text-red-500 text-sm">This field is required.</p>
+            )}
           </div>
 
           <div className="w-full">
             <label className="block text-sm font-medium text-gray-700">
-              Who is impacted *
+              Who is impacted <span className="text-red-500">*</span>
             </label>
-            <CheckBoxSelect
-              items={impacts}
-              onSelectChange={handleMultiSelectChange("selectedImpacts")}
-            />
+            <div className="h-13 mt-1 w-full">
+              <CheckBoxSelect
+                items={impacts}
+                onSelectChange={handleMultiSelectChange("selectedImpacts")}
+              />
+            </div>
+            {errors.selectedImpacts && (
+              <p className="text-red-500 text-sm">This field is required.</p>
+            )}
           </div>
         </div>
 
         <div className="mb-4 w-full">
           <label className="block text-sm font-medium text-gray-700">
-            Subject *
+            Subject <span className="text-red-500">*</span>
           </label>
           <input
             type="text"
             name="subject"
             value={formState.subject}
             onChange={handleInputChange}
-            className="mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+            className={`mt-1 h-13 block w-full p-2 border ${
+              errors.subject ? "border-red-500" : "border-gray-300"
+            } rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm`}
           />
+          {errors.subject && (
+            <p className="text-red-500 text-sm">This field is required.</p>
+          )}
         </div>
 
         <div className="mb-4 w-full">
@@ -180,7 +254,7 @@ const SubmitIdeaForm: React.FC<SubmitIdeaFormProps> = ({ isAdmin }) => {
             name="innovationIdea"
             value={formState.innovationIdea}
             onChange={handleInputChange}
-            className="mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+            className="mt-1 min-h-24 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
           />
         </div>
 
@@ -192,28 +266,43 @@ const SubmitIdeaForm: React.FC<SubmitIdeaFormProps> = ({ isAdmin }) => {
             name="problemDescription"
             value={formState.problemDescription}
             onChange={handleInputChange}
-            className="mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+            className="mt-1 min-h-32 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
           />
         </div>
 
         <div className="mb-6 w-full">
           <label className="block text-sm font-medium text-gray-700">
-            Describe the Benefit *
+            Describe the Benefit <span className="text-red-500">*</span>
           </label>
           <textarea
             name="benefitDescription"
             value={formState.benefitDescription}
             onChange={handleInputChange}
             placeholder="Describe the benefit from this idea. For example, financial saving, time saving, sustainability/environmental and/or wellbeing."
-            className="mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+            className={`h-24 mt-1 block w-full p-2 border ${
+              errors.benefitDescription ? "border-red-500" : "border-gray-300"
+            } rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm placeholder:text-sm sm:placeholder:text-xs`}
           />
+          {errors.benefitDescription && (
+            <p className="text-red-500 text-sm">This field is required.</p>
+          )}
         </div>
 
         <div className="flex justify-end gap-4">
-          <Button buttonColour="bg-AlburyCoral" onClick={handleCancel}>
+          <Button
+            size="sm"
+            fontSize="sm"
+            buttonColour="bg-AlburyCoral"
+            onClick={handleCancel}
+          >
             Cancel
           </Button>
-          <Button buttonColour="bg-AlburyAqua" onClick={handleSubmit}>
+          <Button
+            size="sm"
+            fontSize="sm"
+            buttonColour="bg-AlburyAqua"
+            onClick={handleSubmit}
+          >
             Submit
           </Button>
         </div>
@@ -223,20 +312,18 @@ const SubmitIdeaForm: React.FC<SubmitIdeaFormProps> = ({ isAdmin }) => {
       <Modal
         header="Cancel"
         body="Are you sure you want to cancel this idea submission? All changes will be lost."
-        submitButtonProperties={{
-          text: "Yes",
-          onClick: handleConfirmCancel,
-          colour: "bg-AlburyAqua",
-        }}
-        cancelButtonProperties={{
-          text: "No",
-          onClick: handleCloseModal,
-          colour: "bg-AlburyCoral",
-        }}
+        submitButtonText="Yes"
+        cancelButtonText="No"
+        submitButtonSize="sm"
+        cancelButtonSize="sm"
+        submitButtonTextSize="sm"
+        cancelButtonTextSize="sm"
+        onSubmit={handleConfirmCancel}
+        onCancel={handleCloseModal}
         showModal={showModal}
-      ></Modal>
+      />
     </>
   );
 };
 
-export default SubmitIdeaForm;
+export default SubmitAnIdeaForm;

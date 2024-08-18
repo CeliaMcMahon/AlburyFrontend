@@ -33,9 +33,8 @@ interface ModalButtonProperties {
  * @param {string} body - The body text of the modal prompt.
  * @param {ModalButtonProperties} submitButtonProperties - Button properties passed to the Submit button.
  * @param {ModalButtonProperties} cancelButtonProperties - Button properties passed to the Cancel button.
- *
+ * @param {boolean} showModal - Whether the modal is being shown or not.
  */
-
 
 const Modal = ({
   header,

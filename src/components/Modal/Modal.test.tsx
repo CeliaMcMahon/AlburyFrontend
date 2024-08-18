@@ -15,6 +15,7 @@ const dummyModal: {
     text: string;
     onClick: () => void;
   };
+  showModal: boolean;
 } = {
   header: "Test Header",
   body: "Test Body",
@@ -27,6 +28,7 @@ const dummyModal: {
     text: "Test Cancel",
     onClick: () => {},
   },
+  showModal: true,
 };
 
 describe("ModalComponent", () => {

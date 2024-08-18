@@ -62,7 +62,7 @@ function ViewIdeaLayout({
           {comments && commentCount && <Title>Comments({commentCount})</Title>}
           {comments}
         </div>
-        <div className="col-span-1 bg-AlburyAqua min-h-screen flex-col flex  gap-12 p-10">
+        <div className="col-span-1 bg-AlburyAqua min-h-screen flex-col flex  gap-5 p-10">
           {blueDrawerContent}
         </div>
       </div>

@@ -35,6 +35,7 @@ interface ModalProps {
  * @param {"sm" | "lg"} [cancelButtonTextSize="lg"] - The size of the cancel button text. Optional, defaults to "lg".
  * @returns {ReactElement} The rendered modal component.
  */
+
 const Modal = ({
   header,
   body,

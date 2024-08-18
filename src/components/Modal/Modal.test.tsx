@@ -3,20 +3,6 @@ import { describe, expect, it, vi } from "vitest";
 import { fireEvent, render } from "@testing-library/react";
 import Modal from "./Modal";
 
-const dummyModal = {
-  header: "Test Header",
-  body: "Test Body",
-  submitButtonText: "Test Submit",
-  cancelButtonText: "Test Cancel",
-  onSubmit: vi.fn(),
-  onCancel: vi.fn(),
-  showModal: true,
-  submitButtonSize: "lg",
-  cancelButtonSize: "sm",
-  submitButtonTextSize: "lg",
-  cancelButtonTextSize: "sm",
-} as const;
-
 describe("ModalComponent", () => {
   it("renders", () => {
     render(<Modal {...dummyModal} />);

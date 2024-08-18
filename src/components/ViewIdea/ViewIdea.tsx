@@ -70,6 +70,21 @@ function ViewIdeaLayout({
   );
 }
 
+function BlueDrawerContent({
+  title,
+  subtitle,
+}: {
+  title: string;
+  subtitle: string;
+}) {
+  return (
+    <div className="flex flex-col gap-1">
+      <SubTitle>{subtitle}</SubTitle>
+      <Text>{title}</Text>
+    </div>
+  );
+}
+
 //!todo: when types are added swap out for IDEA
 function ViewIdeaContent({ idea }: { idea: any; isAdmin: boolean }) {
   return {
@@ -87,64 +102,36 @@ function ViewIdeaContent({ idea }: { idea: any; isAdmin: boolean }) {
     ),
     _blueDrawerContent: (
       <>
-     
-          <div className="flex flex-col gap-1">
-            <SubTitle>Posted By</SubTitle>
-            <Text>{idea.assignee}</Text>
-          </div>
-          <div className="flex flex-col gap-1">
-            <SubTitle>Posted on</SubTitle>
-            <Text>{idea.date}</Text>
-          </div>
-          <div className="flex flex-col gap-1">
-            <SubTitle>Toward 2050</SubTitle>
-            <Text>{idea.toward2050}</Text>
-          </div>
-          <div className="flex flex-col gap-1">
-            <SubTitle>Success Pillars</SubTitle>
-            <Text>{idea.successPillars}</Text>
-          </div>
-          <div className="flex flex-col gap-1">
-            <SubTitle>Impact</SubTitle>
-            <Text>{idea.impact}</Text>
-          </div>
-          <div className="flex flex-col gap-1">
-            <SubTitle>Cluster (Ideator)</SubTitle>
-            <Text>{idea.cluster}</Text>
-          </div>
-          <div className="flex flex-col gap-1">
-            <SubTitle>Current State</SubTitle>
-            <Text>{idea.stage}</Text>
-          </div>
-          <div className="flex flex-col gap-1">
-            <SubTitle>Type Of Innovation</SubTitle>
-            <Text>{idea.innovationType}</Text>
-          </div>
-          <div className="flex flex-col gap-1">
-            <SubTitle>Cluster (Assigned)</SubTitle>
-            <Text>{idea.assignedCluster}</Text>
-          </div>
-          <div className="flex flex-col gap-1">
-            <SubTitle>Innovation Score</SubTitle>
-            <Text>{idea.innovationScore}</Text>
-          </div>
-          <div className="flex flex-col gap-1">
-            <SubTitle>Generated Score</SubTitle>
-            <Text>{idea.generatedScore}</Text>
-          </div>
-          <div className="flex flex-col gap-1">
-            <SubTitle>PanelDate</SubTitle>
-            <Text>{idea.panelDate}</Text>
-          </div>
+        <BlueDrawerContent title={idea.assignee} subtitle="Posted By" />
+        <BlueDrawerContent title={idea.date} subtitle="Posted on" />
+        <BlueDrawerContent title={idea.toward2050} subtitle="Toward 2050" />
+        <BlueDrawerContent
+          title={idea.successPillars}
+          subtitle="Success Pillars"
+        />
+        <BlueDrawerContent title={idea.impact} subtitle="Impact" />
+        <BlueDrawerContent title={idea.cluster} subtitle="Cluster (Ideator)" />
+        <BlueDrawerContent title={idea.stage} subtitle="Current State" />
+        <BlueDrawerContent
+          title={idea.innovationType}
+          subtitle="Type Of Innovation"
+        />
+        <BlueDrawerContent
+          title={idea.assignedCluster}
+          subtitle="Cluster (Assigned)"
+        />
+        <BlueDrawerContent
+          title={idea.innovationScore}
+          subtitle="Innovation Score"
+        />
+        <BlueDrawerContent
+          title={idea.generatedScore}
+          subtitle="Generated Score"
+        />
+        <BlueDrawerContent title={idea.panelDate} subtitle="PanelDate" />
 
-          <div className="flex flex-col gap-1">
-            <SubTitle>Approved By</SubTitle>
-            <Text>{idea.approver}</Text>
-          </div>
-          <div className="flex flex-col gap-1">
-            <SubTitle>Approval Date</SubTitle>
-            <Text>{idea.approvalDate}</Text>
-          </div>
+        <BlueDrawerContent title={idea.approver} subtitle="Approved By" />
+        <BlueDrawerContent title={idea.approvalDate} subtitle="Approval Date" />
       </>
     ),
     get blueDrawerContent() {

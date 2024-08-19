@@ -51,12 +51,12 @@ const IconButton = ({
 
   return (
     <button
-      className={`${sizeClasses[size]} border-2 flex items-center justify-center ${className??""}`}
+      className={`${sizeClasses[size]} flex items-center justify-center ${className??""}`}
       onClick={onClick}
     >
       {Icon && <Icon className={sizeClasses[size]}/>}
       {buttonText && (
-        <span className={`ml-2 ${textSizeClasses[textSize]}`}>
+        <span className={`ml-2 text-AlburyNavy ${textSizeClasses[textSize]}`}>
           {buttonText}
         </span>
       )}

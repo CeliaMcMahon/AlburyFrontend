@@ -102,10 +102,10 @@ const SubmitAnIdeaForm: React.FC<SubmitAnIdeaFormProps> = ({ isAdmin }) => {
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
     const { name, value } = e.target;
-    setFormState({
-      ...formState,
+    setFormState((prevState) => ({
+      ...prevState,
       [name]: value,
-    });
+    }));
 
     // Clear the error for this field if the input is now valid
     if (value.trim() !== "") {
@@ -126,10 +126,10 @@ const SubmitAnIdeaForm: React.FC<SubmitAnIdeaFormProps> = ({ isAdmin }) => {
    */
   const handleMultiSelectChange =
     (name: string) => async (selected: MultiValue<SelectOption>) => {
-      setFormState({
-        ...formState,
+      setFormState((prevState) => ({
+        ...prevState,
         [name]: selected as SelectOption[],
-      });
+      }));
 
       // Clear the error for this field if there are selected options
       if (selected.length > 0) {

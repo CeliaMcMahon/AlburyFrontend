@@ -8,6 +8,7 @@ export type Vote = {
   id: string;
   voteStatus: number;
   ideaId: string;
+  userId: string;
 };
 
 export type Comment = {

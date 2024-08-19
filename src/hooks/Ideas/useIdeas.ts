@@ -1,30 +1,48 @@
 import { useInfiniteQuery } from "@tanstack/react-query";
-import { fetchIdeasQuery } from "./queries/listIdeasQuery";
-import { useMemo } from "react";
+import { fetchIdeasQuery } from "./queries/fetchIdeasQuery";
+import { useEffect, useMemo } from "react";
 import { Idea } from "../../types";
+
+interface UseIdeasResult {
+  // Array of fetched ideas, or undefined if not yet loaded.
+  ideas?: Idea[];
+  // Indicates whether the ideas are currently being fetched.
+  isLoading: boolean;
+  // Indicates whether an error occurred during fetching.
+  isError: boolean;
+  // The error object if an error occurred, or null/undefined otherwise.
+  error?: Error | null;
+}
 
 /**
  * Custom hook for fetching ideas.
- *
- * @returns {Object} An object containing ideas and query status
- * @property {Idea[] | undefined} ideas - An array of fetched ideas, or undefined if not yet loaded
- * @property {boolean} isLoading - Indicates if the query is currently loading
- * @property {boolean} isError - Indicates if an error occurred during the query
- * @property {Error | null | undefined} error - The error object if an error occurred, or null/undefined otherwise
+ * TODO: Pagination should be added.
+ * @returns {UseIdeasResult} An object containing the fetched ideas and query state.
  */
-export function useIdeas(): {
-  ideas?: Idea[];
-  isLoading: boolean;
-  isError: boolean;
-  error?: Error | null;
-} {
-  const { data, isLoading, isError, error } = useInfiniteQuery({
+export function useIdeas(): UseIdeasResult {
+  const {
+    data,
+    isLoading,
+    isError,
+    error,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+  } = useInfiniteQuery({
     queryKey: ["ideas"],
     queryFn: fetchIdeasQuery,
     initialPageParam: 0,
-    getNextPageParam: () => null,
+    getNextPageParam: (lastPage) => lastPage.nextPage,
   });
 
+  // Fetch all pages
+  useEffect(() => {
+    if (hasNextPage && !isFetchingNextPage) {
+      fetchNextPage();
+    }
+  }, [hasNextPage, fetchNextPage, isFetchingNextPage]);
+
+  // Flatten the pages into a single array of ideas
   const ideas = useMemo(() => {
     return data?.pages.flatMap((page) => page.ideas);
   }, [data]);

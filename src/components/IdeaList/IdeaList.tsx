@@ -4,15 +4,14 @@ import IdeaCardSkeleton from "../IdeaCardSkeleton/IdeaCardSkeleton";
 import IdeaCard from "../IdeaCard/IdeaCard";
 
 interface IdeaListProps extends ComponentProps<"div"> {
+  // The number of loading skeletons to display while the component is fetching ideas.
   loadingSkeletonCount?: number;
 }
 
 /**
- * IdeaList component displays a list of ideas.
+ * Component that displays a list of ideas.
  *
  * @param {IdeaListProps} props - The component props.
- * @param {string} [props.className] - Tailwind CSS classes passed in from the parent to control layout styling.
- * @param {number} [props.loadingSkeletonCount=5] - Number of loading skeletons to show when loading. Default is 5.
  * @returns {JSX.Element} A list of ideas or loading skeletons.
  */
 export function IdeaList({
@@ -38,7 +37,7 @@ export function IdeaList({
   }
 
   const handleOnClick = () => {
-    // TODO
+    // TODO: Implement navigation to idea detail page.
     console.log("Idea Clicked");
   };
 

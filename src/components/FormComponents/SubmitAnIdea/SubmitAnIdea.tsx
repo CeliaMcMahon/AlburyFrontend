@@ -6,10 +6,12 @@ import Modal from "../../Modal/Modal";
 import { useNavigate } from "react-router-dom";
 import { showSuccessToast, showErrorToast } from "../../../utils/Toast";
 
+// Props interface specifying whether the user is an admin
 interface SubmitAnIdeaFormProps {
   isAdmin: boolean;
 }
 
+// State interface defining the structure of the form's state
 interface FormState {
   email: string;
   selectedCluster: SelectOption | null;
@@ -24,12 +26,15 @@ interface FormState {
 
 /**
  * SubmitAnIdeaForm Component
- * A form component that allows users to submit their innovative ideas. The form includes fields for selecting a cluster, themes, success pillars, and impacts, along with text fields for the subject, innovation idea, problem description, and benefit description. The component also includes validation and displays a modal confirmation prompt when canceling the form submission.
+ * This component renders a form that allows users to submit innovative ideas. 
+ * The form includes multiple select fields for choosing clusters, themes, success pillars, and impacts, as well as text areas for detailed descriptions.
+ * Validation is applied to required fields, and a confirmation modal is displayed if the user attempts to cancel the submission.
  * 
- * @param {boolean} isAdmin - Determines whether the user has admin privileges. If true, the email field is editable; otherwise, it is disabled and slightly greyed out.
- * @returns {ReactElement} The rendered SubmitAnIdeaForm component.
+ * @param {boolean} isAdmin - Indicates if the user has admin rights. Admins can edit the email field, while non-admins cannot.
+ * @returns {ReactElement} The SubmitAnIdeaForm component to be rendered.
  */
 const SubmitAnIdeaForm: React.FC<SubmitAnIdeaFormProps> = ({ isAdmin }) => {
+  // Initial state setup for the form, including default values for each field
   const [formState, setFormState] = useState<FormState>({
     email: "david.wong@alburycity.nsw.gov.au",
     selectedCluster: null,
@@ -42,12 +47,16 @@ const SubmitAnIdeaForm: React.FC<SubmitAnIdeaFormProps> = ({ isAdmin }) => {
     benefitDescription: "",
   });
 
-  const [errors, setErrors] = useState<{ [key in keyof FormState]?: boolean }>(
-    {}
-  );
+  // State to keep track of which form fields have validation errors
+  const [errors, setErrors] = useState<{ [key in keyof FormState]?: boolean }>({});
+
+  // State to control the visibility of the cancel confirmation modal
   const [showModal, setShowModal] = useState(false);
+
+  // React Router hook for programmatic navigation
   const navigate = useNavigate();
 
+  // Options for the Cluster select dropdown
   const clusters = [
     { value: "cluster1", label: "Assets, Sustainability & Environment" },
     { value: "cluster2", label: "Business & Lifestyle" },
@@ -61,21 +70,34 @@ const SubmitAnIdeaForm: React.FC<SubmitAnIdeaFormProps> = ({ isAdmin }) => {
     { value: "cluster10", label: "Water & Wastewater" },
     { value: "cluster11", label: "Ideathon" },
   ];
+
+  // Options for the Themes multi-select dropdown
   const themes = [
     { value: "theme1", label: "A caring community" },
     { value: "theme2", label: "A growing sustainable economy" },
     { value: "theme3", label: "A leading community" },
     { value: "theme4", label: "An enhanced natural environment" },
   ];
+
+  // Options for the Success Pillars multi-select dropdown
   const pillars = [
     { value: "Option 1", label: "Option 1" },
     { value: "Option 2", label: "Option 2" },
   ];
+
+  // Options for the Impacts multi-select dropdown
   const impacts = [
     { value: "Option A", label: "Option A" },
     { value: "Option B", label: "Option B" },
   ];
 
+  /**
+   * handleInputChange
+   * Updates the form state when the user types in an input or textarea field.
+   * This function is also responsible for clearing validation errors for the field if the input becomes valid.
+   * 
+   * @param {React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>} e - The event triggered by user input.
+   */
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
@@ -85,6 +107,7 @@ const SubmitAnIdeaForm: React.FC<SubmitAnIdeaFormProps> = ({ isAdmin }) => {
       [name]: value,
     });
 
+    // Clear the error for this field if the input is now valid
     if (value.trim() !== "") {
       setErrors((prevErrors) => ({
         ...prevErrors,
@@ -93,6 +116,14 @@ const SubmitAnIdeaForm: React.FC<SubmitAnIdeaFormProps> = ({ isAdmin }) => {
     }
   };
 
+  /**
+   * handleMultiSelectChange
+   * Updates the form state when the user selects or deselects options in a multi-select field.
+   * This function also clears validation errors for the field if a valid selection is made.
+   * 
+   * @param {string} name - The name of the field being updated.
+   * @returns {(selected: MultiValue<SelectOption>) => Promise<boolean>} - A function that updates the selected options in the form state.
+   */
   const handleMultiSelectChange =
     (name: string) => async (selected: MultiValue<SelectOption>) => {
       setFormState({
@@ -100,6 +131,7 @@ const SubmitAnIdeaForm: React.FC<SubmitAnIdeaFormProps> = ({ isAdmin }) => {
         [name]: selected as SelectOption[],
       });
 
+      // Clear the error for this field if there are selected options
       if (selected.length > 0) {
         setErrors((prevErrors) => ({
           ...prevErrors,
@@ -109,24 +141,42 @@ const SubmitAnIdeaForm: React.FC<SubmitAnIdeaFormProps> = ({ isAdmin }) => {
       return Promise.resolve(true);
     };
 
+  /**
+   * validateForm
+   * Performs validation checks on the required form fields.
+   * If any required fields are missing or invalid, this function updates the `errors` state with the relevant flags.
+   * 
+   * @returns {boolean} - Returns true if all required fields are valid, otherwise false.
+   */
   const validateForm = () => {
     const newErrors: { [key in keyof FormState]?: boolean } = {};
     const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
+    // Validate the email field
     if (!formState.email || !emailRegex.test(formState.email)) {
       newErrors.email = true;
     }
+    // Validate that themes, pillars, and impacts have been selected
     if (!formState.selectedThemes.length) newErrors.selectedThemes = true;
     if (!formState.selectedPillars.length) newErrors.selectedPillars = true;
     if (!formState.selectedImpacts.length) newErrors.selectedImpacts = true;
+
+    // Validate that the subject and benefit description fields are not empty
     if (!formState.subject) newErrors.subject = true;
     if (!formState.benefitDescription) newErrors.benefitDescription = true;
 
+    // Update the errors state
     setErrors(newErrors);
 
+    // Return true if there are no validation errors
     return Object.keys(newErrors).length === 0;
   };
 
+  /**
+   * handleSubmit
+   * Handles the form submission event. If the form passes validation, the form data is logged, and a success message is displayed.
+   * If validation fails, an error toast is shown prompting the user to complete all required fields.
+   */
   const handleSubmit = () => {
     if (validateForm()) {
       console.log("Form Data Submitted:", formState);
@@ -138,14 +188,26 @@ const SubmitAnIdeaForm: React.FC<SubmitAnIdeaFormProps> = ({ isAdmin }) => {
     }
   };
 
+  /**
+   * handleCancel
+   * Displays the confirmation modal when the user attempts to cancel the form submission.
+   */
   const handleCancel = () => {
     setShowModal(true);
   };
 
+  /**
+   * handleConfirmCancel
+   * Redirects the user to the home page if they confirm the cancellation of the form submission.
+   */
   const handleConfirmCancel = () => {
     navigate("/");
   };
 
+  /**
+   * handleCloseModal
+   * Closes the confirmation modal without taking any further action.
+   */
   const handleCloseModal = () => {
     setShowModal(false);
   };
@@ -155,6 +217,7 @@ const SubmitAnIdeaForm: React.FC<SubmitAnIdeaFormProps> = ({ isAdmin }) => {
       <div className="w-full mx-auto p-6 bg-white sm:px-28">
         <h1 className="text-2xl font-bold mb-6">Submit an idea</h1>
 
+        {/* Email input field */}
         <div className="mb-4">
           <label
             htmlFor="email"
@@ -177,6 +240,7 @@ const SubmitAnIdeaForm: React.FC<SubmitAnIdeaFormProps> = ({ isAdmin }) => {
           />
         </div>
 
+        {/* Cluster select field */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-4">
           <div className="w-full">
             <label
@@ -197,6 +261,7 @@ const SubmitAnIdeaForm: React.FC<SubmitAnIdeaFormProps> = ({ isAdmin }) => {
             />
           </div>
 
+          {/* Themes multi-select field */}
           <div className="w-full">
             <label
               id="selectedThemesLabel"
@@ -219,6 +284,7 @@ const SubmitAnIdeaForm: React.FC<SubmitAnIdeaFormProps> = ({ isAdmin }) => {
             )}
           </div>
 
+          {/* Pillars multi-select field */}
           <div className="w-full">
             <label
               id="selectedPillarsLabel"
@@ -242,6 +308,7 @@ const SubmitAnIdeaForm: React.FC<SubmitAnIdeaFormProps> = ({ isAdmin }) => {
             )}
           </div>
 
+          {/* Impacts multi-select field */}
           <div className="w-full">
             <label
               id="selectedImpactsLabel"
@@ -265,6 +332,7 @@ const SubmitAnIdeaForm: React.FC<SubmitAnIdeaFormProps> = ({ isAdmin }) => {
           </div>
         </div>
 
+        {/* Subject input field */}
         <div className="mb-4 w-full">
           <label
             htmlFor="subject"
@@ -287,6 +355,7 @@ const SubmitAnIdeaForm: React.FC<SubmitAnIdeaFormProps> = ({ isAdmin }) => {
           )}
         </div>
 
+        {/* Innovation Idea text area */}
         <div className="mb-4 w-full">
           <label
             htmlFor="innovationIdea"
@@ -303,6 +372,7 @@ const SubmitAnIdeaForm: React.FC<SubmitAnIdeaFormProps> = ({ isAdmin }) => {
           />
         </div>
 
+        {/* Problem Description text area */}
         <div className="mb-4 w-full">
           <label
             htmlFor="problemDescription"
@@ -319,6 +389,7 @@ const SubmitAnIdeaForm: React.FC<SubmitAnIdeaFormProps> = ({ isAdmin }) => {
           />
         </div>
 
+        {/* Benefit Description text area */}
         <div className="mb-6 w-full">
           <label
             htmlFor="benefitDescription"
@@ -341,6 +412,7 @@ const SubmitAnIdeaForm: React.FC<SubmitAnIdeaFormProps> = ({ isAdmin }) => {
           )}
         </div>
 
+        {/* Submit and Cancel buttons */}
         <div className="flex justify-end gap-4">
           <Button
             size="sm"
@@ -361,7 +433,7 @@ const SubmitAnIdeaForm: React.FC<SubmitAnIdeaFormProps> = ({ isAdmin }) => {
         </div>
       </div>
 
-      {/* Modal for confirmation */}
+      {/* Modal for cancelling submission */}
       <Modal
         header="Cancel"
         body="Are you sure you want to cancel this idea submission? All changes will be lost."

@@ -1,35 +1,42 @@
-import { ReactElement } from "react";
-import { Ban, LucideIcon } from 'lucide-react';
+import { ReactElement, ReactNode } from "react";
+import { Ban } from "lucide-react";
+import React from "react";
 
 /**
- * Button component
+ * IconButton component
  * Renders an icon button with different icons and sizes.
  *
  * @param {Object} props - The component properties.
  * @param {string} [props.size] - The size of the icon button. Possible values: "sm", "md" and "lg". Default is "md".
- * @param {string} [props.isVisible] - Whether the button is visible. Default is true. If set to false, the button isn't rendered. 
- * @param {LucideIcon} [props.buttonIcon] - The icon used for the button. Default is set to CircleHelp.
- * @param {string} [props.className] - Extra className applied to the button.
- * @param {string} [props.buttonText] - The text to display next to the icon.
+ * @param {boolean} [props.isVisible] - Whether the button is visible. Default is true. If set to false, the button isn't rendered.
+ * @param {boolean} [props.isDisabled] - Whether or not the button is disabled. Default is false.
+ * @param {ReactNode} [props.icon] - The icon used for the button. Default is set to Ban.
+ * @param {string} [tooltip] - The tooltip that appears next to the icon when hovering.
+ * @param {ReactNode} [props.children] - The text to display next to the button.
  * @param {string} [props.textSize] - The size of the text. Possible values: "sm, "md" and "lg". Default is "md".
+ * @param {string} [props.className] - Extra className applied to the button.
  * @param {function} props.onClick - The function to call when the button is clicked.
  * @returns {ReactElement} - The rendered icon button.
  */
 const IconButton = ({
   size = "md",
   isVisible = true,
-  buttonIcon : Icon = Ban,
-  buttonText,
+  isDisabled = false,
+  icon = <Ban />,
+  tooltip,
+  children,
   textSize = "md",
   className,
   onClick,
-} : {
-  size? : "sm" | "md" | "lg";
-  isVisible? : boolean;
-  buttonIcon? : LucideIcon;
-  buttonText? : string;
-  textSize? : "sm" | "md" | "lg";
-  className? : string;
+}: {
+  size?: "sm" | "md" | "lg";
+  isVisible?: boolean;
+  isDisabled?: boolean;
+  icon?: ReactNode;
+  tooltip?: string;
+  children?: ReactNode;
+  textSize?: "sm" | "md" | "lg";
+  className?: string;
   onClick: () => void;
 }): ReactElement | null => {
   //Define different sizes for the icon buttons
@@ -45,23 +52,34 @@ const IconButton = ({
     lg: "text-lg",
   };
 
-  if(!isVisible){
+  const disabledButtonClasses = isDisabled
+    ? "opacity-50"
+    : "hover:text-blue-500";
+  const disabledTextClasses = isDisabled
+    ? "text-gray-500"
+    : "text-AlburyNavy hover:text-blue-500";
+
+  const buttonClasses = `flex items-center justify-center border ${disabledButtonClasses} ${className}`;
+  const textClasses = `${textSizeClasses[textSize]} ml-2 ${disabledTextClasses}`;
+
+  if (!isVisible) {
     return null;
   }
 
   return (
     <button
-      className={`${sizeClasses[size]} flex items-center justify-center ${className??""}`}
+      title={tooltip}
+      disabled={isDisabled}
+      className={buttonClasses}
       onClick={onClick}
     >
-      {Icon && <Icon className={sizeClasses[size]}/>}
-      {buttonText && (
-        <span className={`ml-2 text-AlburyNavy ${textSizeClasses[textSize]}`}>
-          {buttonText}
-        </span>
-      )}
+      {icon &&
+        React.cloneElement(icon as ReactElement, {
+          className: sizeClasses[size],
+        })}
+      {children && <span className={textClasses}>{children}</span>}
     </button>
-  )
-}
+  );
+};
 
 export default IconButton;

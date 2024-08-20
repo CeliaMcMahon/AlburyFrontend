@@ -7,11 +7,11 @@ import { ThumbsUp } from "lucide-react";
 describe("IconButton Component", () => {
   it("applies the correct size class to the icon button", () => {
     render(<IconButton onClick={() => {}} size="lg"></IconButton>);
-    expect(screen.getByRole("button")).toHaveClass("w-fit h-9"); //size class for "lg"
+    expect(screen.getByRole("button").querySelector('svg')).toHaveClass("w-fit h-9"); //size class for "lg"
   });
 
   it("renders the correct icon inside the button", () => {
-    render(<IconButton onClick={() => {}} buttonIcon={ThumbsUp}></IconButton>);
+    render(<IconButton onClick={() => {}} icon={<ThumbsUp/>}></IconButton>);
     expect(screen.getByRole("button").querySelector("svg")).toBeInTheDocument();
   });
 
@@ -30,7 +30,7 @@ describe("IconButton Component", () => {
 
   it("renders the correct text next to the icon", () => {
     render(
-      <IconButton onClick={() => {}} buttonText="This is the text"></IconButton>
+      <IconButton onClick={() => {}} >This is the text</IconButton>
     );
     expect(screen.getByRole("button")).toHaveTextContent("This is the text");
   });
@@ -39,9 +39,8 @@ describe("IconButton Component", () => {
     render(
       <IconButton
         onClick={() => {}}
-        buttonText="Icon button text"
         textSize="sm"
-      ></IconButton>
+      >Icon button text</IconButton>
     );
     expect(screen.getByRole("button").getElementsByTagName("span")[0]).toHaveClass("text-xs");//size class for "sm"
   });

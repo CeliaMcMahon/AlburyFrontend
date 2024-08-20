@@ -59,7 +59,7 @@ const IconButton = ({
     ? "text-gray-500"
     : "text-AlburyNavy hover:text-blue-500";
 
-  const buttonClasses = `flex items-center justify-center border ${disabledButtonClasses} ${className}`;
+  const buttonClasses = `flex items-center justify-center ${disabledButtonClasses} ${className}`;
   const textClasses = `${textSizeClasses[textSize]} ml-2 ${disabledTextClasses}`;
 
   if (!isVisible) {

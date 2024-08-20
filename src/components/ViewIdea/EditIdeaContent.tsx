@@ -7,12 +7,14 @@ import { ViewIdeaLayout } from "./ViewIdeaLayout";
 export function EditIdeaContent({
   idea,
   isAdmin,
+  buttons,
   onInputChange,
   comments,
   commentCount,
 }: {
   idea: any;
   isAdmin: boolean;
+  buttons: ReactNode;
   onInputChange: (field: string, value: any) => void;
   comments?: ReactNode;
   commentCount?: number;
@@ -20,6 +22,7 @@ export function EditIdeaContent({
   const mainColumnContent = (
     <div className="flex flex-col gap-5">
       <div className="flex flex-col gap-2">
+        {buttons}
         <Title>
           <input
             type="text"
@@ -186,8 +189,11 @@ export function EditIdeaContent({
         }
         subtitle="Panel Date"
       />
-      <SideBarElement content={idea.approvalBy} subtitle="Approved By" />
-      <SideBarElement content={idea.approvalDate} subtitle="Approval Date" />
+      <SideBarElement content={idea.approvalBy ?? "-"} subtitle="Approved By" />
+      <SideBarElement
+        content={idea.approvalDate ?? "-"}
+        subtitle="Approval Date"
+      />
     </>
   );
 

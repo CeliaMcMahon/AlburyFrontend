@@ -1,22 +1,57 @@
 import { ReactNode, useState } from "react";
 import { EditIdeaContent } from "./EditIdeaContent";
 import { ViewIdeaContent } from "./viewIdeaContent";
+import IconButton from "../IconButton/IconButton";
+import { PencilLineIcon, Save, Trash2, X as XIcon } from "lucide-react";
+import Button from "../Button/Button";
 
-
-export default function ViewIdea({  
+export default function ViewIdea({
   isAdmin,
   //tbd comments
   comments,
   commentCount,
 }: {
-
   isAdmin: boolean;
   comments?: ReactNode;
   commentCount?: number;
 }) {
   const [isEditing, setIsEditing] = useState(false);
-  
-  
+
+  const buttons = isEditing ? (
+    <div className="flex  flex-row-reverse ">
+      <IconButton
+        buttonIcon={Trash2}
+        title="Delete Idea"
+        onClick={() => {
+          setIsEditing((old) => !old);
+        }}
+      />
+      <IconButton
+        buttonIcon={Save}
+        title="Save Changes"
+        onClick={() => {
+          setIsEditing((old) => !old);
+        }}
+      />
+      <IconButton
+        onClick={() => {}}
+        buttonIcon={XIcon}
+        title="Discard Changes"
+      />
+      {isAdmin && <Button onClick={() => {}}> Approve Idea</Button>}
+    </div>
+  ) : (
+    <div className="flex  flex-row-reverse ">
+      <IconButton onClick={() => {}} buttonIcon={Trash2} />
+      <IconButton
+        buttonIcon={PencilLineIcon}
+        onClick={() => {
+          setIsEditing((old) => !old);
+        }}
+      />
+    </div>
+  );
+
   const idea = {
     title: "Test Title",
     body: "Exposing new ways to evolve+ our design language green technology and climate change baseline the procedure and same page your department regroup i need to pee and then go to another meeting. Put it on the parking lot we need to make the new version clean and sexy, for killing it let's circle back to that, or you must be muted. Let's pressure test this low engagement we need to leverage our synergies, but strategic staircase, for don't over think it. Peel the onion quick win. Back-end of third quarter we need to touch base off-line before we fire the new ux experience we need distributors to evangelize the new line to local markets, nor cloud native container based, nail jelly to the hothouse wall time vampire.",
@@ -29,23 +64,30 @@ export default function ViewIdea({
     toward2050: "Reduce carbon footprint",
     successPillars: "Increase use of renewable energy",
     impact: "Reduce greenhouse gas emissions",
-    ProgressUpdates:null,
-    InnovationMetric:null,
-    KeyStakeholders:null,
-    strategyAlignment:null
+    ProgressUpdates: null,
+    InnovationMetric: null,
+    KeyStakeholders: null,
+    strategyAlignment: null,
   };
-  
+
   return (
     <>
-      {/* simple checkbox  */}
-      <input
-        type="checkbox"
-        checked={isEditing}
-        onChange={(e) => setIsEditing(e.target.checked)}
-      />
-   
-     {   isEditing ? <EditIdeaContent idea={idea} isAdmin={false} onInputChange={() => {}}  /> : <ViewIdeaContent idea={idea} isAdmin={false} comments={comments} commentCount={commentCount}  />}
+      {isEditing ? (
+        <EditIdeaContent
+          idea={idea}
+          isAdmin={false}
+          onInputChange={() => {}}
+          buttons={buttons}
+        />
+      ) : (
+        <ViewIdeaContent
+          idea={idea}
+          isAdmin={false}
+          comments={comments}
+          commentCount={commentCount}
+          buttons={buttons}
+        />
+      )}
     </>
   );
 }
-

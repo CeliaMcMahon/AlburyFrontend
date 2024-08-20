@@ -2,9 +2,12 @@ import { ReactNode } from "react";
 import { Title } from "../Typography";
 
 export function ViewIdeaLayout({
-    sideBarContent: sideBarContent, mainColumnContent, comments, commentCount,
+  sideBarContent: sideBarContent,
+  mainColumnContent,
+  comments,
+  commentCount,
 }: {
-    sideBarContent: ReactNode;
+  sideBarContent: ReactNode;
   mainColumnContent: ReactNode;
   comments?: ReactNode;
   commentCount?: number;
@@ -17,7 +20,7 @@ export function ViewIdeaLayout({
           {mainColumnContent}
           {comments && commentCount && <Title>Comments({commentCount})</Title>}
           {comments}
-        </div>        
+        </div>
         <div className="grid flex-grow-0 grid-cols-2 gap-2 p-10 md:min-h-screen max-h-fit gap-y-2 md:pt-10 md:px-5 md:flex md:flex-col md:gap-5 md:col-span-1 bg-AlburyAqua md:p-3">
           {sideBarContent}
         </div>
@@ -25,4 +28,3 @@ export function ViewIdeaLayout({
     </div>
   );
 }
-

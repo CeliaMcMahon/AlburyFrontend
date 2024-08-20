@@ -1,10 +1,12 @@
+import { ReactNode } from "react";
 import { Title, SubTitle } from "../Typography";
 import { SideBarElement } from "./SideBarElement";
+import { ViewIdeaLayout } from "./ViewIdeaLayout";
 
 //!todo: when types are added swap out for IDEA
-export function ViewIdeaContent({ idea, isAdmin }: { idea: any; isAdmin: boolean; }) {
-  return {
-    mainColumnContent: (
+export function ViewIdeaContent({ idea, isAdmin ,comments,commentCount}: { idea: any; isAdmin: boolean; comments: ReactNode, commentCount?: number}) {
+   
+  const  mainColumnContent= (
       <div className="flex flex-col gap-5">
         <div className="flex flex-col gap-2">
           <Title>{idea.title}</Title>
@@ -36,41 +38,50 @@ export function ViewIdeaContent({ idea, isAdmin }: { idea: any; isAdmin: boolean
               </div>
               <SubTitle>Strategy Alignment</SubTitle>
               <div className="whitespace-pre-wrap resize-y">
-                {idea.strategyAlignment}
+                {idea.strategyAlignment??"-"}
               </div>
             </div>
           </>
         )}
 
       </div>
-    ),
-    sideBarContent: (
+    );
+    const sideBarContent= (
       <>
-        <SideBarElement title={idea.assignee} subtitle="Posted By" />
-        <SideBarElement title={idea.date} subtitle="Posted on" />
-        <SideBarElement title={idea.toward2050} subtitle="Toward 2050" />
+        <SideBarElement content={idea.assignee} subtitle="Posted By" />
+        <SideBarElement content={idea.date} subtitle="Posted on" />
+        <SideBarElement content={idea.toward2050} subtitle="Toward 2050" />
         <SideBarElement
-          title={idea.successPillars}
+          content={idea.successPillars??"-"}
           subtitle="Success Pillars" />
-        <SideBarElement title={idea.impact} subtitle="Impact" />
-        <SideBarElement title={idea.cluster} subtitle="Cluster (Ideator)" />
-        <SideBarElement title={idea.stage} subtitle="Current State" />
+        <SideBarElement content={idea.impact??"-"} subtitle="Impact" />
+        <SideBarElement content={idea.cluster??"-"} subtitle="Cluster (Ideator)" />
+        <SideBarElement content={idea.stage??"-"} subtitle="Current State" />
         <SideBarElement
-          title={idea.innovationType}
+          content={idea.innovationType??"-"}
           subtitle="Type Of Innovation" />
         <SideBarElement
-          title={idea.assignedCluster}
+          content={idea.assignedCluster??"-"}
           subtitle="Cluster (Assigned)" />
         <SideBarElement
-          title={idea.innovationScore}
+          content={idea.innovationScore??"-"}
           subtitle="Innovation Score" />
         <SideBarElement
-          title={idea.generatedScore}
+          content={idea.generatedScore??0}
           subtitle="Generated Score" />
-        <SideBarElement title={idea.panelDate} subtitle="PanelDate" />
-        <SideBarElement title={idea.approver} subtitle="Approved By" />
-        <SideBarElement title={idea.approvalDate} subtitle="Approval Date" />
+        <SideBarElement content={idea.panelDate??"-"} subtitle="Panel Date" />
+        <SideBarElement content={idea.approver??"-"} subtitle="Approved By" />
+        <SideBarElement content={idea.approvalDate??"-"} subtitle="Approval Date" />
       </>
-    ),
+    );
+  
+    return <ViewIdeaLayout
+      sideBarContent={sideBarContent}
+      mainColumnContent={mainColumnContent}
+      commentCount={commentCount}
+      comments={comments}
+    />
+    
+
+
   };
-}

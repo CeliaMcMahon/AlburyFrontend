@@ -1,8 +1,7 @@
 import { ReactNode, useState } from "react";
-import { Text } from "../Typography";
-import { ViewIdeaContent } from "./ViewIdeaContent";
-import { ViewIdeaLayout } from "./ViewIdeaLayout";
-import {EditIdeaContent}  from "./EditIdeaContent";
+import { EditIdeaContent } from "./EditIdeaContent";
+import { ViewIdeaContent } from "./viewIdeaContent";
+
 
 export default function ViewIdea({  
   isAdmin,
@@ -16,6 +15,8 @@ export default function ViewIdea({
   commentCount?: number;
 }) {
   const [isEditing, setIsEditing] = useState(false);
+  
+  
   const idea = {
     title: "Test Title",
     body: "Exposing new ways to evolve+ our design language green technology and climate change baseline the procedure and same page your department regroup i need to pee and then go to another meeting. Put it on the parking lot we need to make the new version clean and sexy, for killing it let's circle back to that, or you must be muted. Let's pressure test this low engagement we need to leverage our synergies, but strategic staircase, for don't over think it. Peel the onion quick win. Back-end of third quarter we need to touch base off-line before we fire the new ux experience we need distributors to evangelize the new line to local markets, nor cloud native container based, nail jelly to the hothouse wall time vampire.",
@@ -33,11 +34,7 @@ export default function ViewIdea({
     KeyStakeholders:null,
     strategyAlignment:null
   };
-
-  const { mainColumnContent, sideBarContent } = isEditing
-    ? EditIdeaContent({ idea,isAdmin:true, onInputChange: () => {} })
-    : ViewIdeaContent({ idea, isAdmin:true });
-
+  
   return (
     <>
       {/* simple checkbox  */}
@@ -46,12 +43,8 @@ export default function ViewIdea({
         checked={isEditing}
         onChange={(e) => setIsEditing(e.target.checked)}
       />
-    <ViewIdeaLayout
-    sideBarContent={sideBarContent}
-      mainColumnContent={mainColumnContent}
-      comments={comments}
-      commentCount={commentCount}
-    />
+   
+     {   isEditing ? <EditIdeaContent idea={idea} isAdmin={false} onInputChange={() => {}}  /> : <ViewIdeaContent idea={idea} isAdmin={false} comments={comments} commentCount={commentCount}  />}
     </>
   );
 }

@@ -3,15 +3,15 @@ import { SubTitle,Text } from "../Typography";
 
 
 export function SideBarElement({
-  title, subtitle,
+   content, subtitle,
 }: {
-  title: ReactNode;
+  content: ReactNode;
   subtitle: string;
 }) {
   return (
     <div className="flex flex-col gap-1">
       <SubTitle>{subtitle}</SubTitle>
-      <Text>{title}</Text>
+      <Text>{content}</Text>
     </div>
   );
 }

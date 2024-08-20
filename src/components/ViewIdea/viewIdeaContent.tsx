@@ -2,14 +2,8 @@ import { ReactNode } from "react";
 import { Title, SubTitle } from "../Typography";
 import { SideBarElement } from "./SideBarElement";
 import { ViewIdeaLayout } from "./ViewIdeaLayout";
-import IconButton from "../IconButton/IconButton";
-import {
-  LucideTrash,
-  PencilIcon,
-  PencilLineIcon,
-  Trash,
-  Trash2,
-} from "lucide-react";
+import { Idea } from "./ViewIdea";
+
 
 //!todo: when types are added swap out for IDEA
 export function ViewIdeaContent({
@@ -19,7 +13,7 @@ export function ViewIdeaContent({
   comments,
   commentCount,
 }: {
-  idea: any;
+  idea: Idea;
   buttons: ReactNode;
   isAdmin: boolean;
   comments: ReactNode;
@@ -30,9 +24,9 @@ export function ViewIdeaContent({
       <div className="flex flex-col gap-2">
         {buttons}
 
-        <Title>{idea.title}</Title>
+        <Title>{idea.name}</Title>
         <div className="whitespace-pre-wrap resize-y max-h-1/4">
-          {idea.body}
+          {idea.description}
         </div>
       </div>
       <div className="flex flex-col gap-2 justify">
@@ -47,15 +41,15 @@ export function ViewIdeaContent({
           <div className="flex flex-col gap-2">
             <SubTitle>Progress Update</SubTitle>
             <div className="whitespace-pre-wrap resize-y">
-              {idea.ProgressUpdates ?? "-"}
+              {idea.progressUpdate ?? "-"}
             </div>
             <SubTitle>Innovation Metric</SubTitle>
             <div className="whitespace-pre-wrap resize-y">
-              {idea.InnovationMetric ?? "-"}
+              {idea.innovationMetric ?? "-"}
             </div>
             <SubTitle>Key Stakeholders</SubTitle>
             <div className="whitespace-pre-wrap resize-y">
-              {idea.KeyStakeholders ?? "-"}
+              {idea.keyStakeholders ?? "-"}
             </div>
             <SubTitle>Strategy Alignment</SubTitle>
             <div className="whitespace-pre-wrap resize-y">
@@ -68,25 +62,25 @@ export function ViewIdeaContent({
   );
   const sideBarContent = (
     <>
-      <SideBarElement content={idea.assignee} subtitle="Posted By" />
-      <SideBarElement content={idea.date} subtitle="Posted on" />
-      <SideBarElement content={idea.toward2050} subtitle="Toward 2050" />
+      <SideBarElement content={idea.userId??"-"} subtitle="Posted By" />
+      <SideBarElement content={idea.createdDate.toLocaleDateString()} subtitle="Posted on" />
+      <SideBarElement content={idea.towards2050Ids} subtitle="Toward 2050" />
       <SideBarElement
-        content={idea.successPillars ?? "-"}
+        content={idea.successPillarIds  ?? "-"}
         subtitle="Success Pillars"
       />
-      <SideBarElement content={idea.impact ?? "-"} subtitle="Impact" />
+      <SideBarElement content={idea.impactIds ?? "-"} subtitle="Impact" />
       <SideBarElement
-        content={idea.cluster ?? "-"}
+        content={idea.ideatorClusterId ?? "-"}
         subtitle="Cluster (Ideator)"
       />
-      <SideBarElement content={idea.stage ?? "-"} subtitle="Current State" />
+      <SideBarElement content={idea.stageId ?? "-"} subtitle="Current State" />
       <SideBarElement
-        content={idea.innovationType ?? "-"}
+        content={idea.innovationTypeId ?? "-"}
         subtitle="Type Of Innovation"
       />
       <SideBarElement
-        content={idea.assignedCluster ?? "-"}
+        content={idea.assignedClusterId ?? "-"}
         subtitle="Cluster (Assigned)"
       />
       <SideBarElement
@@ -94,13 +88,13 @@ export function ViewIdeaContent({
         subtitle="Innovation Score"
       />
       <SideBarElement
-        content={idea.generatedScore ?? 0}
+        content={ 0}
         subtitle="Generated Score"
       />
-      <SideBarElement content={idea.panelDate ?? "-"} subtitle="Panel Date" />
-      <SideBarElement content={idea.approver ?? "-"} subtitle="Approved By" />
+      <SideBarElement content={idea.panelDate?.toLocaleDateString() ?? "-"} subtitle="Panel Date" />
+      <SideBarElement content={idea.approval.userId ?? "-"} subtitle="Approved By" />
       <SideBarElement
-        content={idea.approvalDate ?? "-"}
+        content={idea.approval.userId ?? "-"}
         subtitle="Approval Date"
       />
     </>

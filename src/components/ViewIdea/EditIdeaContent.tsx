@@ -2,6 +2,7 @@ import { ReactNode } from "react";
 import { Title, SubTitle } from "../Typography";
 import { SideBarElement } from "./SideBarElement";
 import { ViewIdeaLayout } from "./ViewIdeaLayout";
+import { Idea } from "./ViewIdea";
 
 //!todo: when types are added swap out for IDEA
 export function EditIdeaContent({
@@ -12,7 +13,7 @@ export function EditIdeaContent({
   comments,
   commentCount,
 }: {
-  idea: any;
+  idea: Idea;
   isAdmin: boolean;
   buttons: ReactNode;
   onInputChange: (field: string, value: any) => void;
@@ -26,13 +27,13 @@ export function EditIdeaContent({
         <Title>
           <input
             type="text"
-            value={idea.title}
+            value={idea.name}
             onChange={(e) => onInputChange("title", e.target.value)}
             className="w-full p-2 border border-gray-300 rounded-sm focus:border-blue-500 focus:outline-none"
           />
         </Title>
         <textarea
-          value={idea.body}
+          value={idea.description}
           onChange={(e) => onInputChange("body", e.target.value)}
           className="w-full p-2 border border-gray-300 rounded-sm focus:border-blue-500 focus:outline-none resize-y min-h-[100px]"
         />
@@ -51,13 +52,13 @@ export function EditIdeaContent({
           <div className="flex flex-col gap-2">
             <SubTitle>Progress Update</SubTitle>
             <textarea
-              value={idea.ProgressUpdates ?? ""}
+              value={idea.progressUpdate ?? ""}
               onChange={(e) => onInputChange("ProgressUpdates", e.target.value)}
               className="w-full p-2 border border-gray-300 rounded-sm focus:border-blue-500 focus:outline-none resize-y min-h-[100px]"
             />
             <SubTitle>Innovation Metric</SubTitle>
             <textarea
-              value={idea.InnovationMetric ?? ""}
+              value={idea.innovationMetric ?? ""}
               onChange={(e) =>
                 onInputChange("InnovationMetric", e.target.value)
               }
@@ -65,7 +66,7 @@ export function EditIdeaContent({
             />
             <SubTitle>Key Stakeholders</SubTitle>
             <textarea
-              value={idea.KeyStakeholders ?? ""}
+              value={idea.keyStakeholders ?? ""}
               onChange={(e) => onInputChange("KeyStakeholders", e.target.value)}
               className="w-full p-2 border border-gray-300 rounded-sm focus:border-blue-500 focus:outline-none resize-y min-h-[100px]"
             />
@@ -84,13 +85,17 @@ export function EditIdeaContent({
   );
   const sideBarContent = (
     <>
-      <SideBarElement content={idea.assignee ?? "-"} subtitle="Posted By" />
-      <SideBarElement content={idea.date} subtitle="Posted on" />
+      <SideBarElement content={idea.userId ?? "-"} subtitle="Posted By" />
+      <SideBarElement
+        content={idea.createdDate.toLocaleDateString()}
+        subtitle="Posted on"
+      />
       <SideBarElement
         content={
           <input
             type="text"
-            value={idea.toward2050}
+            //todo get from table
+            value={idea.towards2050Ids}
             onChange={(e) => onInputChange("toward2050", e.target.value)}
             className="w-full p-2 border border-gray-300 rounded-sm focus:border-blue-500 focus:outline-none"
           />
@@ -101,7 +106,8 @@ export function EditIdeaContent({
         content={
           <input
             type="text"
-            value={idea.successPillars}
+            //todo get from table
+            value={idea.successPillarIds}
             onChange={(e) => onInputChange("successPillars", e.target.value)}
             className="w-full p-2 border border-gray-300 rounded-sm focus:border-blue-500 focus:outline-none"
           />
@@ -112,7 +118,7 @@ export function EditIdeaContent({
         content={
           <input
             type="text"
-            value={idea.impact}
+            value={idea.impactIds}
             onChange={(e) => onInputChange("impact", e.target.value)}
             className="w-full p-2 border border-gray-300 rounded-sm focus:border-blue-500 focus:outline-none"
           />
@@ -123,7 +129,7 @@ export function EditIdeaContent({
         content={
           <input
             type="text"
-            value={idea.cluster}
+            value={idea.ideatorClusterId}
             onChange={(e) => onInputChange("cluster", e.target.value)}
             className="w-full p-2 border border-gray-300 rounded-sm focus:border-blue-500 focus:outline-none"
           />
@@ -134,7 +140,7 @@ export function EditIdeaContent({
         content={
           <input
             type="text"
-            value={idea.stage}
+            value={idea.stageId}
             onChange={(e) => onInputChange("stage", e.target.value)}
             className="w-full p-2 border border-gray-300 rounded-sm focus:border-blue-500 focus:outline-none"
           />
@@ -145,7 +151,7 @@ export function EditIdeaContent({
         content={
           <input
             type="text"
-            value={idea.innovationType}
+            value={idea.innovationMetric}
             onChange={(e) => onInputChange("innovationType", e.target.value)}
             className="w-full p-2 border border-gray-300 rounded-sm focus:border-blue-500 focus:outline-none"
           />
@@ -156,7 +162,7 @@ export function EditIdeaContent({
         content={
           <input
             type="text"
-            value={idea.assignedCluster}
+            value={idea.assignedClusterId}
             onChange={(e) => onInputChange("assignedCluster", e.target.value)}
             className="w-full p-2 border border-gray-300 rounded-sm focus:border-blue-500 focus:outline-none"
           />
@@ -175,23 +181,29 @@ export function EditIdeaContent({
         subtitle="Innovation Score"
       />
       <SideBarElement
-        content={idea.generatedScore ?? 0}
+        //todo get logic for generating score
+        content={0}
         subtitle="Generated Score"
       />
       <SideBarElement
         content={
           <input
             type="text"
-            value={idea.panelDate}
+            value={idea.panelDate?.toLocaleDateString()}
             onChange={(e) => onInputChange("panelDate", e.target.value)}
             className="w-full p-2 border border-gray-300 rounded-sm focus:border-blue-500 focus:outline-none"
           />
         }
         subtitle="Panel Date"
       />
-      <SideBarElement content={idea.approvalBy ?? "-"} subtitle="Approved By" />
       <SideBarElement
-        content={idea.approvalDate ?? "-"}
+      //todo get friendly info
+        content={idea.approval.userId ?? "-"}
+        subtitle="Approved By"
+      />
+      <SideBarElement
+        //todo look into approval date
+        content={idea.approval.id ?? "-"}
         subtitle="Approval Date"
       />
     </>

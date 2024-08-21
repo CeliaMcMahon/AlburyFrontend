@@ -63,7 +63,7 @@ export function ViewIdeaContent({
   const sideBarContent = (
     <>
       <SideBarElement content={idea.userId??"-"} subtitle="Posted By" />
-      <SideBarElement content={idea.createdDate.toLocaleDateString()} subtitle="Posted on" />
+      <SideBarElement content={idea.createdDate.toISOString().slice(0, 10)} subtitle="Posted on" />
       <SideBarElement content={idea.towards2050Ids} subtitle="Toward 2050" />
       <SideBarElement
         content={idea.successPillarIds  ?? "-"}
@@ -91,7 +91,7 @@ export function ViewIdeaContent({
         content={ 0}
         subtitle="Generated Score"
       />
-      <SideBarElement content={idea.panelDate?.toLocaleDateString() ?? "-"} subtitle="Panel Date" />
+      <SideBarElement content={idea.panelDate?.toISOString().slice(0, 10) ?? "-"} subtitle="Panel Date" />
       <SideBarElement content={idea.approval.userId ?? "-"} subtitle="Approved By" />
       <SideBarElement
         content={idea.approval.userId ?? "-"}

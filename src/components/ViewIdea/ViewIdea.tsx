@@ -17,6 +17,15 @@ export default function ViewIdea({
 }) {
   const [isEditing, setIsEditing] = useState(false);
 
+  const logChange=(output:any, otherOutput:any)=>{
+    console.log("CALLED WITH:");
+    console.log(output,otherOutput);
+   
+    setUseIdea((old)=>{return {...old,[output]:otherOutput}
+    })
+    
+  }
+
   const buttons = isEditing ? (
     <div className="flex flex-row-reverse ">
       <IconButton
@@ -52,7 +61,7 @@ export default function ViewIdea({
     </div>
   );
 
-  const idea: Idea = {
+  const [idea,setUseIdea] =useState<Idea>( {
     id: "",
     name: "My Idea",
     description: "Lorem ipsum odor amet, consectetuer adipiscing elit. In at mollis efficitur nunc non primis litora. Inceptos morbi inceptos tempor a iaculis leo dui. Lacinia duis neque in hac nec himenaeos habitasse? Tincidunt curabitur torquent congue convallis ultrices adipiscing. Faucibus feugiat habitasse egestas gravida; per mattis scelerisque platea. Interdum vivamus dapibus tellus non, semper conubia ultricies ornare. Nisi magnis pretium mus enim curae vivamus rutrum ridiculus.\r\n\r\nAptent pulvinar parturient fames habitant mauris curae egestas sapien turpis. Integer tristique fusce dolor congue commodo quam suspendisse nisi. Primis potenti diam nostra suscipit vitae inceptos commodo. Vestibulum odio ultrices risus nunc porttitor ligula; tincidunt hac sagittis. Dolor praesent nam dolor massa nulla posuere dolor. Et nisi cras est tellus, eu nullam.\r\n\r\nAuctor massa enim eleifend dictum, sagittis proin euismod rutrum. Sed scelerisque litora eget vehicula velit a, ligula cubilia dapibus. Morbi blandit hac risus maximus; libero vel tellus. Tempus quis molestie nullam; quisque libero lectus. Venenatis bibendum interdum tellus sapien nunc cras torquent varius. Suspendisse quisque consectetur leo eros euismod scelerisque inceptos! Adipiscing purus vitae nulla class volutpat ac. Vehicula tellus sodales pharetra pretium curabitur, ante sed curabitur. Nec egestas commodo turpis ultrices fermentum.\r\n\r\n",
@@ -74,7 +83,7 @@ export default function ViewIdea({
     },
     votes: [],
     comments: []
-  };
+  });
 
   return (
     <>
@@ -82,7 +91,7 @@ export default function ViewIdea({
         <EditIdeaContent
           idea={idea}
           isAdmin={true}
-          onInputChange={() => {}}
+          onInputChange={logChange}
           buttons={buttons}
         />
       ) : (

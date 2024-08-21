@@ -17,43 +17,43 @@ export default function ViewIdea({
 }) {
   const [isEditing, setIsEditing] = useState(false);
 
-  const logChange=(output:any, otherOutput:any)=>{
+  const logChange = (output: any, otherOutput: any) => {
     console.log("CALLED WITH:");
-    console.log(output,otherOutput);
-   
-    setUseIdea((old)=>{return {...old,[output]:otherOutput}
-    })
-    
-  }
+    console.log(output, otherOutput);
+
+    setUseIdea((old) => {
+      return { ...old, [output]: otherOutput };
+    });
+  };
 
   const buttons = isEditing ? (
     <div className="flex flex-row-reverse ">
       <IconButton
-        buttonIcon={Trash2}
-        title="Delete Idea"
+        icon={<Trash2 />}
+        tooltip="Delete Idea"
         onClick={() => {
           setIsEditing((old) => !old);
         }}
       />
       <IconButton
-        buttonIcon={Save}
-        title="Save Changes"
+        icon={<Save />}
+        tooltip="Save Changes"
         onClick={() => {
           setIsEditing((old) => !old);
         }}
       />
       <IconButton
         onClick={() => {}}
-        buttonIcon={XIcon}
-        title="Discard Changes"
+        icon={<XIcon />}
+        tooltip="Discard Changes"
       />
       {isAdmin && <Button onClick={() => {}}> Approve Idea</Button>}
     </div>
   ) : (
     <div className="flex flex-row-reverse ">
-      <IconButton onClick={() => {}} buttonIcon={Trash2} />
+      <IconButton onClick={() => {}} icon={<Trash2 />} />
       <IconButton
-        buttonIcon={PencilLineIcon}
+        icon={<PencilLineIcon />}
         onClick={() => {
           setIsEditing((old) => !old);
         }}
@@ -61,15 +61,21 @@ export default function ViewIdea({
     </div>
   );
 
-  const [idea,setUseIdea] =useState<Idea>( {
+  const [idea, setUseIdea] = useState<Idea>({
     id: "",
     name: "My Idea",
-    description: "Lorem ipsum odor amet, consectetuer adipiscing elit. In at mollis efficitur nunc non primis litora. Inceptos morbi inceptos tempor a iaculis leo dui. Lacinia duis neque in hac nec himenaeos habitasse? Tincidunt curabitur torquent congue convallis ultrices adipiscing. Faucibus feugiat habitasse egestas gravida; per mattis scelerisque platea. Interdum vivamus dapibus tellus non, semper conubia ultricies ornare. Nisi magnis pretium mus enim curae vivamus rutrum ridiculus.\r\n\r\nAptent pulvinar parturient fames habitant mauris curae egestas sapien turpis. Integer tristique fusce dolor congue commodo quam suspendisse nisi. Primis potenti diam nostra suscipit vitae inceptos commodo. Vestibulum odio ultrices risus nunc porttitor ligula; tincidunt hac sagittis. Dolor praesent nam dolor massa nulla posuere dolor. Et nisi cras est tellus, eu nullam.\r\n\r\nAuctor massa enim eleifend dictum, sagittis proin euismod rutrum. Sed scelerisque litora eget vehicula velit a, ligula cubilia dapibus. Morbi blandit hac risus maximus; libero vel tellus. Tempus quis molestie nullam; quisque libero lectus. Venenatis bibendum interdum tellus sapien nunc cras torquent varius. Suspendisse quisque consectetur leo eros euismod scelerisque inceptos! Adipiscing purus vitae nulla class volutpat ac. Vehicula tellus sodales pharetra pretium curabitur, ante sed curabitur. Nec egestas commodo turpis ultrices fermentum.\r\n\r\n",
-    benefit: "Lorem ipsum odor amet, consectetuer adipiscing elit. Mus vestibulum dui felis vulputate tortor. Dis quis bibendum scelerisque ultrices quam litora. Egestas nulla ridiculus inceptos nibh mollis eleifend imperdiet fringilla. Facilisi diam praesent nisl porta nulla accumsan luctus turpis. Tempor quam interdum integer egestas urna montes nulla. Enim aptent facilisi duis vitae fames nec. Leo sit egestas vitae adipiscing ornare sollicitudin. Montes enim duis feugiat dictum penatibus eleifend malesuada orci. Nunc volutpat gravida suscipit ultricies vitae habitant?",
-    progressUpdate: "Lorem ipsum odor amet, consectetuer adipiscing elit. Mus vestibulum dui felis vulputate tortor. Dis quis bibendum scelerisque ultrices quam litora. Egestas nulla ridiculus inceptos nibh mollis eleifend imperdiet fringilla. Facilisi diam praesent nisl porta nulla accumsan luctus turpis. Tempor quam interdum integer egestas urna montes nulla. Enim aptent facilisi duis vitae fames nec. Leo sit egestas vitae adipiscing ornare sollicitudin. Montes enim duis feugiat dictum penatibus eleifend malesuada orci. Nunc volutpat gravida suscipit ultricies vitae habitant?",
-    innovationMetric: "Lorem ipsum odor amet, consectetuer adipiscing elit. Mus vestibulum dui felis vulputate tortor. Dis quis bibendum scelerisque ultrices quam litora. Egestas nulla ridiculus inceptos nibh mollis eleifend imperdiet fringilla. Facilisi diam praesent nisl porta nulla accumsan luctus turpis. Tempor quam interdum integer egestas urna montes nulla. Enim aptent facilisi duis vitae fames nec. Leo sit egestas vitae adipiscing ornare sollicitudin. Montes enim duis feugiat dictum penatibus eleifend malesuada orci. Nunc volutpat gravida suscipit ultricies vitae habitant?",
-    keyStakeholders: "Lorem ipsum odor amet, consectetuer adipiscing elit. Mus vestibulum dui felis vulputate tortor. Dis quis bibendum scelerisque ultrices quam litora. Egestas nulla ridiculus inceptos nibh mollis eleifend imperdiet fringilla. Facilisi diam praesent nisl porta nulla accumsan luctus turpis. Tempor quam interdum integer egestas urna montes nulla. Enim aptent facilisi duis vitae fames nec. Leo sit egestas vitae adipiscing ornare sollicitudin. Montes enim duis feugiat dictum penatibus eleifend malesuada orci. Nunc volutpat gravida suscipit ultricies vitae habitant?",
-    strategyAlignment: "Lorem ipsum odor amet, consectetuer adipiscing elit. Mus vestibulum dui felis vulputate tortor. Dis quis bibendum scelerisque ultrices quam litora. Egestas nulla ridiculus inceptos nibh mollis eleifend imperdiet fringilla. Facilisi diam praesent nisl porta nulla accumsan luctus turpis. Tempor quam interdum integer egestas urna montes nulla. Enim aptent facilisi duis vitae fames nec. Leo sit egestas vitae adipiscing ornare sollicitudin. Montes enim duis feugiat dictum penatibus eleifend malesuada orci. Nunc volutpat gravida suscipit ultricies vitae habitant?",
+    description:
+      "Lorem ipsum odor amet, consectetuer adipiscing elit. In at mollis efficitur nunc non primis litora. Inceptos morbi inceptos tempor a iaculis leo dui. Lacinia duis neque in hac nec himenaeos habitasse? Tincidunt curabitur torquent congue convallis ultrices adipiscing. Faucibus feugiat habitasse egestas gravida; per mattis scelerisque platea. Interdum vivamus dapibus tellus non, semper conubia ultricies ornare. Nisi magnis pretium mus enim curae vivamus rutrum ridiculus.\r\n\r\nAptent pulvinar parturient fames habitant mauris curae egestas sapien turpis. Integer tristique fusce dolor congue commodo quam suspendisse nisi. Primis potenti diam nostra suscipit vitae inceptos commodo. Vestibulum odio ultrices risus nunc porttitor ligula; tincidunt hac sagittis. Dolor praesent nam dolor massa nulla posuere dolor. Et nisi cras est tellus, eu nullam.\r\n\r\nAuctor massa enim eleifend dictum, sagittis proin euismod rutrum. Sed scelerisque litora eget vehicula velit a, ligula cubilia dapibus. Morbi blandit hac risus maximus; libero vel tellus. Tempus quis molestie nullam; quisque libero lectus. Venenatis bibendum interdum tellus sapien nunc cras torquent varius. Suspendisse quisque consectetur leo eros euismod scelerisque inceptos! Adipiscing purus vitae nulla class volutpat ac. Vehicula tellus sodales pharetra pretium curabitur, ante sed curabitur. Nec egestas commodo turpis ultrices fermentum.\r\n\r\n",
+    benefit:
+      "Lorem ipsum odor amet, consectetuer adipiscing elit. Mus vestibulum dui felis vulputate tortor. Dis quis bibendum scelerisque ultrices quam litora. Egestas nulla ridiculus inceptos nibh mollis eleifend imperdiet fringilla. Facilisi diam praesent nisl porta nulla accumsan luctus turpis. Tempor quam interdum integer egestas urna montes nulla. Enim aptent facilisi duis vitae fames nec. Leo sit egestas vitae adipiscing ornare sollicitudin. Montes enim duis feugiat dictum penatibus eleifend malesuada orci. Nunc volutpat gravida suscipit ultricies vitae habitant?",
+    progressUpdate:
+      "Lorem ipsum odor amet, consectetuer adipiscing elit. Mus vestibulum dui felis vulputate tortor. Dis quis bibendum scelerisque ultrices quam litora. Egestas nulla ridiculus inceptos nibh mollis eleifend imperdiet fringilla. Facilisi diam praesent nisl porta nulla accumsan luctus turpis. Tempor quam interdum integer egestas urna montes nulla. Enim aptent facilisi duis vitae fames nec. Leo sit egestas vitae adipiscing ornare sollicitudin. Montes enim duis feugiat dictum penatibus eleifend malesuada orci. Nunc volutpat gravida suscipit ultricies vitae habitant?",
+    innovationMetric:
+      "Lorem ipsum odor amet, consectetuer adipiscing elit. Mus vestibulum dui felis vulputate tortor. Dis quis bibendum scelerisque ultrices quam litora. Egestas nulla ridiculus inceptos nibh mollis eleifend imperdiet fringilla. Facilisi diam praesent nisl porta nulla accumsan luctus turpis. Tempor quam interdum integer egestas urna montes nulla. Enim aptent facilisi duis vitae fames nec. Leo sit egestas vitae adipiscing ornare sollicitudin. Montes enim duis feugiat dictum penatibus eleifend malesuada orci. Nunc volutpat gravida suscipit ultricies vitae habitant?",
+    keyStakeholders:
+      "Lorem ipsum odor amet, consectetuer adipiscing elit. Mus vestibulum dui felis vulputate tortor. Dis quis bibendum scelerisque ultrices quam litora. Egestas nulla ridiculus inceptos nibh mollis eleifend imperdiet fringilla. Facilisi diam praesent nisl porta nulla accumsan luctus turpis. Tempor quam interdum integer egestas urna montes nulla. Enim aptent facilisi duis vitae fames nec. Leo sit egestas vitae adipiscing ornare sollicitudin. Montes enim duis feugiat dictum penatibus eleifend malesuada orci. Nunc volutpat gravida suscipit ultricies vitae habitant?",
+    strategyAlignment:
+      "Lorem ipsum odor amet, consectetuer adipiscing elit. Mus vestibulum dui felis vulputate tortor. Dis quis bibendum scelerisque ultrices quam litora. Egestas nulla ridiculus inceptos nibh mollis eleifend imperdiet fringilla. Facilisi diam praesent nisl porta nulla accumsan luctus turpis. Tempor quam interdum integer egestas urna montes nulla. Enim aptent facilisi duis vitae fames nec. Leo sit egestas vitae adipiscing ornare sollicitudin. Montes enim duis feugiat dictum penatibus eleifend malesuada orci. Nunc volutpat gravida suscipit ultricies vitae habitant?",
     createdDate: new Date(),
     innovationScore: 0,
     towards2050Ids: [],
@@ -82,7 +88,7 @@ export default function ViewIdea({
       createdDate: new Date(),
     },
     votes: [],
-    comments: []
+    comments: [],
   });
 
   return (

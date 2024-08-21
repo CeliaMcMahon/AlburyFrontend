@@ -16,7 +16,7 @@ export function EditIdeaContent({
   idea: Idea;
   isAdmin: boolean;
   buttons: ReactNode;
-  onInputChange: (field: string, value: any) => void;
+  onInputChange: (field: string, value: Idea[keyof Idea]) => void;
   comments?: ReactNode;
   commentCount?: number;
 }) {
@@ -106,7 +106,6 @@ export function EditIdeaContent({
         content={
           <select
             value={idea.successPillarIds}
-
             onChange={(e) => onInputChange("successPillarIds", e.target.value)}
             className="w-full p-2 border border-gray-300 rounded-sm focus:border-blue-500 focus:outline-none"
           >
@@ -130,7 +129,7 @@ export function EditIdeaContent({
       <SideBarElement
         content={
           <select
-            value={idea.ideatorClusterId}            
+            value={idea.ideatorClusterId}
             onChange={(e) => onInputChange("ideatorClusterId", e.target.value)}
             className="w-full p-2 border border-gray-300 rounded-sm focus:border-blue-500 focus:outline-none"
           >
@@ -187,17 +186,16 @@ export function EditIdeaContent({
         }
         subtitle="Innovation Score"
       />
-      <SideBarElement
-        content={0}
-        subtitle="Generated Score"
-      />
+      <SideBarElement content={0} subtitle="Generated Score" />
       <SideBarElement
         content={
           <input
             type="date"
             min={new Date().toISOString().slice(0, 10)}
             value={idea.panelDate?.toISOString().slice(0, 10)}
-            onChange={(e) => onInputChange("panelDate", new Date(e.target.value))}
+            onChange={(e) =>
+              onInputChange("panelDate", new Date(e.target.value))
+            }
             className="w-full p-2 border border-gray-300 rounded-sm focus:border-blue-500 focus:outline-none"
           />
         }

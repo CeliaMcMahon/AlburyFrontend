@@ -3,7 +3,7 @@
 exports[`Subtitle > matches snapshot 1`] = `
 <div>
   <div
-    class="text-xl font-bold text-black font-neuton"
+    class="text-xl font-bold text-black"
   >
     Test
   </div>

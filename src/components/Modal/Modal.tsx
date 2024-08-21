@@ -39,7 +39,7 @@ const Modal = ({
   return (
     <ReactModal
       appElement={document.getElementById("root") as HTMLElement}
-      ariaHideApp={process.env.NODE_ENV !== "test"}
+      ariaHideApp={true}
       overlayClassName={"fixed inset-0 bg-black bg-opacity-25 flex items-center justify-center"}
       className={"relative rounded-md bg-white p-6 w-full max-w-lg mx-auto shadow-lg"}
       isOpen={showModal}

@@ -434,19 +434,29 @@ const SubmitAnIdeaForm: React.FC<SubmitAnIdeaFormProps> = ({ isAdmin }) => {
       </div>
 
       {/* Modal for cancelling submission */}
-      <Modal
-        header="Cancel"
-        body="Are you sure you want to cancel this idea submission? All changes will be lost."
-        submitButtonText="Yes"
-        cancelButtonText="No"
-        submitButtonSize="sm"
-        cancelButtonSize="sm"
-        submitButtonTextSize="sm"
-        cancelButtonTextSize="sm"
-        onSubmit={handleConfirmCancel}
-        onCancel={handleCloseModal}
-        showModal={showModal}
-      />
+      {showModal && (
+        <Modal
+          header="Confirmation"
+          body="Are you sure you want to proceed?"
+          buttons={[
+            {
+              buttonText: "No",
+              buttonColor: "bg-AlburyCoral",
+              size: "sm",
+              textSize: "sm",
+              onClick: () => handleCloseModal(),
+            },
+            {
+              buttonText: "Yes",
+              buttonColor: "bg-AlburyAqua",
+              size: "sm",
+              textSize: "sm",
+              onClick: () => handleConfirmCancel(),
+            },
+          ]}
+          showModal={true}
+        />
+      )}
     </>
   );
 };

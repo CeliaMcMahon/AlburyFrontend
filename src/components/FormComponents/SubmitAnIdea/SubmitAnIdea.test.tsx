@@ -36,6 +36,14 @@ describe("SubmitAnIdeaForm", () => {
     });
   });
 
+  it("matches the snapshot", () => {
+    const { asFragment } = render(
+      <MemoryRouter>
+        <SubmitAnIdeaForm isAdmin={true} />
+      </MemoryRouter>
+    );
+    expect(asFragment()).toMatchSnapshot();
+  });
+
   // TO DO: it navigates to the home page and then shows toast message and api call work
-  
 });

@@ -1,30 +1,35 @@
 import { ReactNode } from "react";
 import { SubTitle, Text } from "../../Typography";
-import { CheckBoxSelect, SelectOption } from "../../FormComponents/CheckBoxSelect/CheckBoxSelect";
-
+import {
+  CheckBoxSelect,
+  SelectOption,
+} from "../../FormComponents/CheckBoxSelect/CheckBoxSelect";
 
 /**
  * Side Bar Input
  * The required elements of the Idea sidebar input.
- * 
- * @param {string} subtitle - The subtitle of the sidebar element. 
- * @param {ReactNode} content - The content of the sidebar element. 
- * @param {(any) => void} onChange  - The function to call when the user changes the element.
- * @param {"text" | "select" | "checkboxSelect" | "date"} type - The display type to use for the element. 
- * @param { { value: string; label: string }[]} options - The list of options displayed to the user within the element. 
- * @param {boolean?} isEditable - Whether the element is editable while admin mode is active. 
+ *
+ * @param {string} name - The name of the original idea element to be modified.
+ * @param {string} subtitle - The subtitle of the sidebar element.
+ * @param {ReactNode} content - The content of the sidebar element.
+ * @param {(string, any) => void} onChange  - The function to call when the user changes the element.
+ * @param {"text" | "select" | "checkboxSelect" | "date"} type - The display type to use for the element.
+ * @param { { value: string; label: string }[]?} options - The list of options displayed to the user when the type is select or checkboxSelect.
+ * @param {boolean?} isEditable - Whether the element is editable while admin mode is active.
  */
 
 type SideBarInputProps = {
+  name: string;
   subtitle: string;
-  content: ReactNode
-  onChange: (value: any) => void;
+  content: string | number | Date | string[] | undefined;
+  onChange: (name: string, content: any) => void;
   type: "text" | "select" | "checkboxSelect" | "date";
   options?: { value: string; label: string }[];
   isEditable?: boolean;
 };
 
 export function SideBarInput({
+  name,
   subtitle,
   content,
   onChange,
@@ -33,77 +38,69 @@ export function SideBarInput({
   isEditable = true,
 }: SideBarInputProps) {
   let inputElement: ReactNode;
+    
+  if (isEditable) {
+    switch (type) {
+      case "text":
+        inputElement = (
+          <input
+            type="text"
+            content={content as string}
+            onChange={(event) => onChange(name, event.target.value)}
+            className="w-full p-2 border border-gray-300 rounded-sm focus:border-blue-500 focus:outline-none"
+          />
+        );
+        break;
 
-  if (!isEditable) {
-    return (
-        <div className="flex flex-col gap-1">
-        <SubTitle>{subtitle}</SubTitle>
-        <Text>{content}</Text>
-        </div>
-    )
+      case "select":
+        inputElement = (
+          <select
+            content={content as string}
+            onChange={(event) => onChange(name, event.target.value)}
+            className="w-full p-2 border border-gray-300 rounded-sm focus:border-blue-500 focus:outline-none"
+          >
+            {options?.map((option) => (
+              <option key={option.value} value={option.value}>
+                {option.label}
+              </option>
+            ))}
+          </select>
+        );
+        break;
+
+      case "checkboxSelect":
+        inputElement = (
+          <CheckBoxSelect
+            items={(options ?? []).map(
+              (opt) => ({ value: opt.value, label: opt.label } as SelectOption)
+            )}
+            onSelectChange={(selected) => {
+              const selectedValues = selected.map((item) => item.value);
+              onChange(name, selectedValues);
+            }}
+          />
+        );
+        break;
+
+      case "date":
+        inputElement = (
+          <input
+            type="date"
+            content={(content as Date)?.toISOString().slice(0, 10)}
+            onChange={(event) => onChange(name, new Date(event.target.value))}
+            className="w-full p-2 border border-gray-300 rounded-sm focus:border-blue-500 focus:outline-none"
+          />
+        );
+        break;
+
+      default:
+        inputElement = null;
+    }
   }
 
-  switch (type) {
-
-    case "text":
-      inputElement = (
-        <input
-          type="text"
-          content={content as string}
-          onChange={(e) => onChange(e.target.value)}
-          className="w-full p-2 border border-gray-300 rounded-sm focus:border-blue-500 focus:outline-none"
-          disabled={!isEditable}
-        />
-      );
-      break;
-
-    case "select":
-      inputElement = (
-        <select
-          content={content as string}
-          onChange={(e) => onChange(e.target.value)}
-          className="w-full p-2 border border-gray-300 rounded-sm focus:border-blue-500 focus:outline-none"
-          disabled={!isEditable}
-        >
-          {options?.map((option) => (
-            <option key={option.value} value={option.value}>
-              {option.label}
-            </option>
-          ))}
-        </select>
-      );
-      break;
-
-    case "checkboxSelect":
-      inputElement = (
-        <CheckBoxSelect
-          items={(options ?? []).map(
-            (opt) => ({ value: opt.value, label: opt.label } as SelectOption)
-          )}
-          onSelectChange={(selected) => {
-            const selectedValues = selected.map(
-              (item: { value: any }) => item.value
-            );
-            onChange(selectedValues);
-          }}
-        />
-      );
-      break;
-
-    case "date":
-      inputElement = (
-        <input
-          type="date"
-          content={(content?.toString())}
-          onChange={(e) => onChange(new Date(e.target.value))}
-          className="w-full p-2 border border-gray-300 rounded-sm focus:border-blue-500 focus:outline-none"
-          disabled={!isEditable}
-        />
-      );
-      break;
-
-    default:
-      inputElement = null;
+  else {
+    //we need to check for if the content is a date, because reactnodes and dates do not get along well together apparently
+    inputElement = content instanceof Date ? content.toISOString().slice(0, 10) : content
   }
 
   return (

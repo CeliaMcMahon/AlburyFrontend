@@ -3,7 +3,7 @@
 exports[`IconButton Component > matches snapshot 1`] = `
 <div>
   <button
-    class="flex items-center justify-center border hover:text-blue-500 undefined"
+    class="flex items-center justify-center hover:text-blue-500 undefined"
   >
     <svg
       class="lucide lucide-ban w-fit h-7"

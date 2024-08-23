@@ -82,6 +82,7 @@ describe("SideBarInput", () => {
     );
 
     expect(screen.getByText("Date Subtitle")).toBeInTheDocument;
+    //might need more testing here - but the date selector is weird to interact with...
   });
 
   it("renders content correctly when not editable", () => {

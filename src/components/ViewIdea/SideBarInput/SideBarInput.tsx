@@ -104,9 +104,9 @@ export function SideBarInput({
   }
 
   return (
-    <div className="flex flex-col gap-1">
+    <>
       <SubTitle>{subtitle}</SubTitle>
       <Text>{inputElement}</Text>
-    </div>
+    </>
   );
 }

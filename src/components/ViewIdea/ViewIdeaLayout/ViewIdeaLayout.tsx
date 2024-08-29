@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import { Title } from "../Typography";
+import { Title } from "../../Typography";
 
 export function ViewIdeaLayout({
   sideBarContent: sideBarContent,

@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import { SubTitle,Text } from "../Typography";
+import { SubTitle,Text } from "../../Typography";
 
 
 export function SideBarElement({

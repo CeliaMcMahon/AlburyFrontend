@@ -1,15 +1,17 @@
-import { ReactNode, useState } from "react";
-import { EditIdeaContent } from "./EditIdeaContent";
-import { ViewIdeaContent } from "./viewIdeaContent";
+import { ReactNode, useCallback, useState } from "react";
+import { EditIdeaContent } from "./EditIdeaContent/EditIdeaContent";
+import { ViewIdeaContent } from "./ViewIdeaContent/viewIdeaContent";
 import IconButton from "../IconButton/IconButton";
 import { PencilLineIcon, Save, Trash2, X as XIcon } from "lucide-react";
 import Button from "../Button/Button";
+import Modal from "../Modal/Modal";
 
 export default function ViewIdea({
   isAdmin,
   //tbd comments
   comments,
   commentCount,
+  
 }: {
   isAdmin: boolean;
   comments?: ReactNode;
@@ -17,14 +19,22 @@ export default function ViewIdea({
 }) {
   const [isEditing, setIsEditing] = useState(false);
 
-  const logChange = (output: any, otherOutput: any) => {
-    console.log("CALLED WITH:");
-    console.log(output, otherOutput);
 
-    setUseIdea((old) => {
-      return { ...old, [output]: otherOutput };
-    });
-  };
+  //Below is code that will need to be implemented once hooks exist to update the idea
+    /*
+    //fetch the idea 
+      const { idea } = useIdea(ideaId);
+    // get the mutations for the idea
+    const {mutateAsync: updateIdea} = useUpdateIdea();
+    const {mutateAsync: deleteIdea} = useDeleteIdea();
+
+    */
+
+    const deleteIdeaWithConfirmation = useCallback(async () => {
+      await deleteIdea(idea.id);
+    }, [idea.id, deleteIdea]);
+
+    
 
   const buttons = isEditing ? (
     <div className="flex flex-row-reverse ">
@@ -51,6 +61,7 @@ export default function ViewIdea({
     </div>
   ) : (
     <div className="flex flex-row-reverse ">
+      <Modal/>
       <IconButton onClick={() => {}} icon={<Trash2 />} />
       <IconButton
         icon={<PencilLineIcon />}
@@ -97,7 +108,7 @@ export default function ViewIdea({
         <EditIdeaContent
           idea={idea}
           isAdmin={true}
-          onInputChange={logChange}
+          onInputChange={()=>{}}
           buttons={buttons}
         />
       ) : (

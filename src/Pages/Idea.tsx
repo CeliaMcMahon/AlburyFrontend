@@ -1,4 +1,4 @@
-import ViewIdea from "../components/ViewIdea/ViewIdea";
+import ViewIdea from "../components/ViewIdea/IdeaPreview";
 
 export default function Idea() {
     return <div>

@@ -1,8 +1,8 @@
 import { ReactNode } from "react";
-import { Title, SubTitle } from "../Typography";
-import { SideBarElement } from "./SideBarElement";
-import { ViewIdeaLayout } from "./ViewIdeaLayout";
-import { Idea } from "./ViewIdea";
+import { Title, SubTitle } from "../../Typography";
+import { SideBarElement } from "../SideBarElement/SideBarElement";
+import { ViewIdeaLayout } from "../ViewIdeaLayout/ViewIdeaLayout";
+import { Idea } from "../IdeaPreview";
 
 
 //!todo: when types are added swap out for IDEA

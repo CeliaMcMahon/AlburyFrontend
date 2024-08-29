@@ -1,87 +1,92 @@
 import "@testing-library/jest-dom/vitest";
 import { describe, expect, it, vi } from "vitest";
 import { fireEvent, render } from "@testing-library/react";
-import Modal from "./Modal";
+import Modal, { ButtonProps } from "./Modal";
 
-const dummyModal: {
-  header: string;
-  body: string;
-  submitButtonProperties: {
-    text: string;
-    onClick: () => void;
-  };
-  cancelButtonProperties: {
-    colour: string;
-    text: string;
-    onClick: () => void;
-  };
-  showModal: boolean;
-} = {
+const dummyModalProps = {
   header: "Test Header",
   body: "Test Body",
-  submitButtonProperties: {
-    text: "Test Submit",
-    onClick: () => {},
-  },
-  cancelButtonProperties: {
-    colour: "bg-AlburyCoral",
-    text: "Test Cancel",
-    onClick: () => {},
-  },
+  buttons: [
+    {
+      buttonText: "Test Submit",
+      buttonColor: "blue",
+      size: "lg" as const,
+      textSize: "lg" as const,
+      onClick: vi.fn(),  // Required onClick
+    },
+    {
+      buttonText: "Test Cancel",
+      buttonColor: "red",
+      size: "lg" as const,
+      textSize: "lg" as const,
+      onClick: vi.fn(),  // Required onClick
+    },
+  ] as ButtonProps[],
   showModal: true,
 };
 
 describe("ModalComponent", () => {
-  it("renders", () => {
-    render(<Modal {...dummyModal} />);
+  it("renders without crashing", () => {
+    render(<Modal {...dummyModalProps} />);
   });
 
   it("renders Header", () => {
-    const { getByText } = render(<Modal {...dummyModal} />);
+    const { getByText } = render(<Modal {...dummyModalProps} />);
     expect(getByText("Test Header")).toBeInTheDocument();
   });
 
   it("renders Body", () => {
-    const { getByText } = render(<Modal {...dummyModal} />);
+    const { getByText } = render(<Modal {...dummyModalProps} />);
     expect(getByText("Test Body")).toBeInTheDocument();
   });
 
-  it("renders Submit Button", () => {
-    const { getByText } = render(<Modal {...dummyModal} />);
-    expect(getByText("Test Submit")).toBeInTheDocument();
+  it("renders Buttons", () => {
+    const { getAllByRole } = render(<Modal {...dummyModalProps} />);
+    const buttons = getAllByRole('button');
+    expect(buttons.length).toBe(2); // Expecting both Submit and Cancel buttons
+    expect(buttons[0].textContent).toBe("Test Submit");
+    expect(buttons[1].textContent).toBe("Test Cancel");
   });
 
-  it("renders Cancel Button", () => {
-    const { getByText } = render(<Modal {...dummyModal} />);
-    expect(getByText("Test Cancel")).toBeInTheDocument();
+  it("calls the correct button's onClick when clicked", () => {
+    const { getAllByRole } = render(<Modal {...dummyModalProps} />);
+    const buttons = getAllByRole('button');
+    
+    fireEvent.click(buttons[0]); // Click the first button
+    expect(dummyModalProps.buttons[0].onClick).toHaveBeenCalled();
+    
+    fireEvent.click(buttons[1]); // Click the second button
+    expect(dummyModalProps.buttons[1].onClick).toHaveBeenCalled();
   });
 
-  it("matches snapshot", () => {
-    const { container } = render(<Modal {...dummyModal} />);
-    expect(container).toMatchSnapshot();
+  it("renders only one button when there's only one button in the array", () => {
+    const singleButtonProps = {
+      ...dummyModalProps,
+      buttons: [
+        {
+          buttonText: "Single Button",
+          buttonColor: "green",
+          size: "lg" as const,
+          textSize: "lg" as const,
+          onClick: vi.fn(),  // Required onClick
+        },
+      ],
+    };
+
+    const { getAllByRole } = render(<Modal {...singleButtonProps} />);
+    const buttons = getAllByRole('button');
+    expect(buttons.length).toBe(1);
+    expect(buttons[0].textContent).toBe("Single Button");
   });
 
-  it("runs Submit event", () => {
-    const onClick = vi.fn();
-    //even though dummyModal is constant, changing the content is fine, because it's the reference that is constant, not the content itself.
-    //full credit to daniel for this trick, since it's unfortunately the clearest way to write it.
+  it("renders correctly when no buttons are provided", () => {
+    const noButtonProps = {
+      ...dummyModalProps,
+      buttons: [],
+    };
 
-    dummyModal.submitButtonProperties.onClick = onClick;
-
-    const { getByText } = render(<Modal {...dummyModal} />);
-    fireEvent.click(getByText("Test Submit"));
-
-    expect(onClick).toHaveBeenCalled();
-  });
-
-  it("runs Cancel event", () => {
-    const onClick = vi.fn();
-
-    dummyModal.cancelButtonProperties.onClick = onClick;
-
-    const { getByText } = render(<Modal {...dummyModal} />);
-    fireEvent.click(getByText("Test Cancel"));
-
-    expect(onClick).toHaveBeenCalled();
+    const { queryByRole } = render(<Modal {...noButtonProps} />);
+    const button = queryByRole('button');
+    expect(button).toBeNull(); // No buttons should be rendered
   });
 });

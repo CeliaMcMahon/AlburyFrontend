@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import { SubTitle, Text } from "../../Typography";
+import { SubTitle } from "../../Typography";
 import {
   CheckBoxSelect,
   SelectOption,
@@ -104,9 +104,9 @@ export function SideBarInput({
   }
 
   return (
-    <>
+    <div className="flex flex-col gap-1">
       <SubTitle>{subtitle}</SubTitle>
-      <Text>{inputElement}</Text>
-    </>
+      {inputElement}
+    </div>
   );
 }

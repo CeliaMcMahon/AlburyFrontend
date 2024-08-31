@@ -1,0 +1,1 @@
+public record SuccessPillarResponse(Guid Id, string Name, bool IsActive);

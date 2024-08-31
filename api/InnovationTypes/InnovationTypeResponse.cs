@@ -1,0 +1,1 @@
+public record InnovationTypeResponse(Guid Id, string Name, bool IsActive);

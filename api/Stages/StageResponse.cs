@@ -1,0 +1,1 @@
+public record StageResponse(Guid Id, string Name, string Colour, bool IsActive);

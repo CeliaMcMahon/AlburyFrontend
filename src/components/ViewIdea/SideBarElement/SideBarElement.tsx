@@ -3,11 +3,13 @@ import { SubTitle,Text } from "../../Typography";
 
 
 export function SideBarElement({
-   content, subtitle,
+   content, subtitle, hidden
 }: {
   content: ReactNode;
   subtitle: string;
+  hidden?: boolean
 }) {
+  if (hidden) return null;
   return (
     <div className="flex flex-col gap-1">
       <SubTitle>{subtitle}</SubTitle>

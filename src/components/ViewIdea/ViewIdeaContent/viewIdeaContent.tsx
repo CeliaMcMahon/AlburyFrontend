@@ -4,7 +4,6 @@ import { SideBarElement } from "../SideBarElement/SideBarElement";
 import { ViewIdeaLayout } from "../ViewIdeaLayout/ViewIdeaLayout";
 import { Idea } from "../IdeaPreview";
 
-
 //!todo: when types are added swap out for IDEA
 export function ViewIdeaContent({
   idea,
@@ -24,15 +23,15 @@ export function ViewIdeaContent({
       <div className="flex flex-col gap-2">
         {buttons}
 
-        <Title>{idea.name}</Title>
+        <Title>{idea?.name}</Title>
         <div className="whitespace-pre-wrap resize-y max-h-1/4">
-          {idea.description}
+          {idea?.description}
         </div>
       </div>
       <div className="flex flex-col gap-2 justify">
         <Title>Benefit</Title>
         <div className="whitespace-pre-wrap resize-y max-h-1/4">
-          {idea.benefit}
+          {idea?.benefit}
         </div>
       </div>
       {isAdmin && (
@@ -41,19 +40,19 @@ export function ViewIdeaContent({
           <div className="flex flex-col gap-2">
             <SubTitle>Progress Update</SubTitle>
             <div className="whitespace-pre-wrap resize-y">
-              {idea.progressUpdate ?? "-"}
+              {idea?.progressUpdate ?? "-"}
             </div>
             <SubTitle>Innovation Metric</SubTitle>
             <div className="whitespace-pre-wrap resize-y">
-              {idea.innovationMetric ?? "-"}
+              {idea?.innovationMetric ?? "-"}
             </div>
             <SubTitle>Key Stakeholders</SubTitle>
             <div className="whitespace-pre-wrap resize-y">
-              {idea.keyStakeholders ?? "-"}
+              {idea?.keyStakeholders ?? "-"}
             </div>
             <SubTitle>Strategy Alignment</SubTitle>
             <div className="whitespace-pre-wrap resize-y">
-              {idea.strategyAlignment ?? "-"}
+              {idea?.strategyAlignment ?? "-"}
             </div>
           </div>
         </>
@@ -62,40 +61,53 @@ export function ViewIdeaContent({
   );
   const sideBarContent = (
     <>
-      <SideBarElement content={idea.userId??"-"} subtitle="Posted By" />
-      <SideBarElement content={idea.createdDate.toISOString().slice(0, 10)} subtitle="Posted on" />
-      <SideBarElement content={idea.towards2050Ids} subtitle="Toward 2050" />
+      <SideBarElement content={idea?.userId ?? "-"} subtitle="Posted By " />
       <SideBarElement
-        content={idea.successPillarIds  ?? "-"}
+        content={idea?.createdDate?.toISOString().slice(0, 10)}
+        subtitle="Posted on"
+      />
+      <SideBarElement content={idea?.towards2050Ids} subtitle="Toward 2050" />
+      <SideBarElement
+        content={idea?.successPillarIds ?? "-"}
         subtitle="Success Pillars"
       />
-      <SideBarElement content={idea.impactIds ?? "-"} subtitle="Impact" />
+      <SideBarElement content={idea?.impactIds ?? "-"} subtitle="Impact" />
       <SideBarElement
-        content={idea.ideatorClusterId ?? "-"}
+        content={idea?.ideatorClusterId ?? "-"}
         subtitle="Cluster (Ideator)"
+        hidden={!isAdmin} 
       />
-      <SideBarElement content={idea.stageId ?? "-"} subtitle="Current State" />
-      <SideBarElement
-        content={idea.innovationTypeId ?? "-"}
+      <SideBarElement content={idea?.stageId ?? "-"} subtitle="Current State" hidden={!isAdmin} />
+      <SideBarElement      
+        content={idea?.innovationTypeId ?? "-"}
         subtitle="Type Of Innovation"
+        hidden={!isAdmin}
       />
       <SideBarElement
-        content={idea.assignedClusterId ?? "-"}
+        content={idea?.assignedClusterId ?? "-"}
         subtitle="Cluster (Assigned)"
+        hidden={!isAdmin}
       />
       <SideBarElement
-        content={idea.innovationScore ?? "-"}
+        content={idea?.innovationScore ?? "-"}
         subtitle="Innovation Score"
+        hidden={!isAdmin}
+      />
+      <SideBarElement content={0} subtitle="Generated Score"  hidden={!isAdmin}  />
+      <SideBarElement
+        content={idea?.panelDate?.toISOString().slice(0, 10) ?? "-"}
+        subtitle="Panel Date"
+        hidden={!isAdmin}
       />
       <SideBarElement
-        content={ 0}
-        subtitle="Generated Score"
+        content={idea?.approval?.userId ?? "-"}
+        subtitle="Approved By"
+        hidden={!isAdmin}
       />
-      <SideBarElement content={idea.panelDate?.toISOString().slice(0, 10) ?? "-"} subtitle="Panel Date" />
-      <SideBarElement content={idea.approval.userId ?? "-"} subtitle="Approved By" />
       <SideBarElement
-        content={idea.approval.userId ?? "-"}
+        content={idea?.approval?.userId ?? "-"}
         subtitle="Approval Date"
+        hidden={!isAdmin}
       />
     </>
   );

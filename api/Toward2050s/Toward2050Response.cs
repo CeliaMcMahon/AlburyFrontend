@@ -1,0 +1,1 @@
+public record Toward2050Response(Guid Id, string Name, bool IsActive);

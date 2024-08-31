@@ -1,4 +1,4 @@
-import { ReactNode, useCallback, useState } from "react";
+import { ReactNode, useState } from "react";
 import { EditIdeaContent } from "./EditIdeaContent/EditIdeaContent";
 import { ViewIdeaContent } from "./ViewIdeaContent/viewIdeaContent";
 import IconButton from "../IconButton/IconButton";
@@ -11,7 +11,6 @@ export default function ViewIdea({
   //tbd comments
   comments,
   commentCount,
-  
 }: {
   isAdmin: boolean;
   comments?: ReactNode;
@@ -19,9 +18,8 @@ export default function ViewIdea({
 }) {
   const [isEditing, setIsEditing] = useState(false);
 
-
   //Below is code that will need to be implemented once hooks exist to update the idea
-    /*
+  /*
     //fetch the idea 
       const { idea } = useIdea(ideaId);
     // get the mutations for the idea
@@ -30,21 +28,39 @@ export default function ViewIdea({
 
     */
 
-    const deleteIdeaWithConfirmation = useCallback(async () => {
-      await deleteIdea(idea.id);
-    }, [idea.id, deleteIdea]);
+  const [modalProps, setModalProps] = useState({
+    showModal: false,
+    body: "",
+    buttons: [
+      {
+        buttonText: "Cancel",
+        buttonColor: "bg-AlburyCoral",
+        size: "sm" as "sm" | "lg",
+        textSize: "sm" as "sm" | "lg",
+        onClick: () => {
+          setModalProps((old) => {
+            return { ...old, showModal: false };
+          });
+        },
+      },
+      {
+        buttonText: "Ok",
+        buttonColor: "bg-AlburyAqua",
+        size: "sm" as "sm" | "lg",
+        textSize: "sm" as "sm" | "lg",
+        onClick: () => {
+          setModalProps((old) => {
+            return { ...old, showModal: false };
+          });
+        },
+      },
+    ],
 
-    
+    header: "",
+  });
 
   const buttons = isEditing ? (
     <div className="flex flex-row-reverse ">
-      <IconButton
-        icon={<Trash2 />}
-        tooltip="Delete Idea"
-        onClick={() => {
-          setIsEditing((old) => !old);
-        }}
-      />
       <IconButton
         icon={<Save />}
         tooltip="Save Changes"
@@ -57,12 +73,23 @@ export default function ViewIdea({
         icon={<XIcon />}
         tooltip="Discard Changes"
       />
-      {isAdmin && <Button onClick={() => {}}> Approve Idea</Button>}
     </div>
   ) : (
     <div className="flex flex-row-reverse ">
-      <Modal/>
-      <IconButton onClick={() => {}} icon={<Trash2 />} />
+      <IconButton
+        icon={<Trash2 />}
+        tooltip="Delete Idea"
+        onClick={() => {
+          // setIsEditing((old) => !old);
+
+          setModalProps((old) => ({
+            ...old,
+            header: "Delete",
+            body: "Are you sure you wish to permanently delete this idea? Please note this action cannot be undone.",
+            showModal: true,
+          }));
+        }}
+      />
       <IconButton
         icon={<PencilLineIcon />}
         onClick={() => {
@@ -104,11 +131,12 @@ export default function ViewIdea({
 
   return (
     <>
+      <Modal {...modalProps} />
       {isEditing ? (
         <EditIdeaContent
           idea={idea}
           isAdmin={true}
-          onInputChange={()=>{}}
+          onInputChange={() => {}}
           buttons={buttons}
         />
       ) : (

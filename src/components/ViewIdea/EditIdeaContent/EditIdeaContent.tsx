@@ -1,6 +1,6 @@
 import { ReactNode } from "react";
 import { Title, SubTitle } from "../../Typography";
-import { SideBarElement } from "../SideBarElement/SideBarElement";
+import { SideBarInput } from "../SideBarInput/SideBarInput";
 import { ViewIdeaLayout } from "../ViewIdeaLayout/ViewIdeaLayout";
 import { Idea } from "../IdeaPreview";
 

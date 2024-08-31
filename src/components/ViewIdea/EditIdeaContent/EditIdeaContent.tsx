@@ -83,131 +83,119 @@ export function EditIdeaContent({
       )}
     </div>
   );
+
   const sideBarContent = (
     <>
-      <SideBarElement content={idea.userId ?? "-"} subtitle="Posted By" />
-      <SideBarElement
-        content={idea.createdDate.toISOString().slice(0, 10)}
+      <SideBarInput
+        name="userId"
+        subtitle="Posted By"
+        type="text"
+        content={idea.userId ?? "-"}
+        onChange={onInputChange}
+        isEditable={false}
+      />
+      <SideBarInput
+        name="createdDate"
         subtitle="Posted on"
+        type="date"
+        content={idea.createdDate}
+        onChange={onInputChange}
+        isEditable={false}
       />
-      <SideBarElement
-        content={
-          <select
-            value={idea.towards2050Ids}
-            onChange={(e) => onInputChange("towards2050Ids", e.target.value)}
-            className="w-full p-2 border border-gray-300 rounded-sm focus:border-blue-500 focus:outline-none"
-          >
-            <option value="">Select Toward 2050</option>
-          </select>
-        }
+      <SideBarInput
+        name="towards2050Ids"
         subtitle="Toward 2050"
+        type="select"
+        content={idea.towards2050Ids}
+        onChange={onInputChange}
+        options={[{ value: "", label: "Select Toward 2050" }]}
       />
-      <SideBarElement
-        content={
-          <select
-            value={idea.successPillarIds}
-            onChange={(e) => onInputChange("successPillarIds", e.target.value)}
-            className="w-full p-2 border border-gray-300 rounded-sm focus:border-blue-500 focus:outline-none"
-          >
-            <option value="">Select Success Pillars</option>
-          </select>
-        }
+      <SideBarInput
+        name="successPillarIds"
         subtitle="Success Pillars"
+        type="select"
+        content={idea.successPillarIds}
+        onChange={onInputChange}
+        options={[{ value: "", label: "Select Success Pillars" }]}
       />
-      <SideBarElement
-        content={
-          <select
-            value={idea.impactIds}
-            onChange={(e) => onInputChange("impactIds", e.target.value)}
-            className="w-full p-2 border border-gray-300 rounded-sm focus:border-blue-500 focus:outline-none"
-          >
-            <option value="">Select Impact</option>
-          </select>
-        }
+      <SideBarInput
+        name="impactIds"
         subtitle="Impact"
+        type="select"
+        content={idea.impactIds}
+        onChange={onInputChange}
+        options={[{ value: "", label: "Select Impact" }]}
       />
-      <SideBarElement
-        content={
-          <select
-            value={idea.ideatorClusterId}
-            onChange={(e) => onInputChange("ideatorClusterId", e.target.value)}
-            className="w-full p-2 border border-gray-300 rounded-sm focus:border-blue-500 focus:outline-none"
-          >
-            <option value="">Select Cluster (Ideator)</option>
-          </select>
-        }
+      <SideBarInput
+        name="ideatorClusterId"
         subtitle="Cluster (Ideator)"
+        type="select"
+        content={idea.ideatorClusterId}
+        onChange={onInputChange}
+        options={[{ value: "", label: "Select Cluster (Ideator)" }]}
       />
-      <SideBarElement
-        content={
-          <select
-            value={idea.stageId}
-            onChange={(e) => onInputChange("stageId", e.target.value)}
-            className="w-full p-2 border border-gray-300 rounded-sm focus:border-blue-500 focus:outline-none"
-          >
-            <option value="">Select Current State</option>
-          </select>
-        }
+      <SideBarInput
+        name="stageId"
         subtitle="Current State"
+        type="select"
+        content={idea.stageId}
+        onChange={onInputChange}
+        options={[{ value: "", label: "Select Current State" }]}
       />
-      <SideBarElement
-        content={
-          <select
-            value={idea.innovationMetric}
-            onChange={(e) => onInputChange("innovationMetric", e.target.value)}
-            className="w-full p-2 border border-gray-300 rounded-sm focus:border-blue-500 focus:outline-none"
-          >
-            <option value="">Select Type Of Innovation</option>
-          </select>
-        }
+      <SideBarInput
+        name="innovationMetric"
         subtitle="Type Of Innovation"
+        type="checkboxSelect"
+        content={idea.innovationMetric}
+        onChange={onInputChange}
+        options={[{ value: "", label: "Select Type Of Innovation" }]}
       />
-      <SideBarElement
-        content={
-          <select
-            value={idea.assignedClusterId}
-            onChange={(e) => onInputChange("assignedClusterId", e.target.value)}
-            className="w-full p-2 border border-gray-300 rounded-sm focus:border-blue-500 focus:outline-none"
-          >
-            <option value="">Select Cluster (Assigned)</option>
-          </select>
-        }
+      <SideBarInput
+        name="assignedClusterId"
         subtitle="Cluster (Assigned)"
+        type="checkboxSelect"
+        content={idea.assignedClusterId}
+        onChange={onInputChange}
+        options={[{ value: "", label: "Select Cluster (Assigned)" }]}
       />
-      <SideBarElement
-        content={
-          <select
-            value={idea.innovationScore}
-            onChange={(e) => onInputChange("innovationScore", e.target.value)}
-            className="w-full p-2 border border-gray-300 rounded-sm focus:border-blue-500 focus:outline-none"
-          >
-            <option value="">Select Innovation Score</option>
-          </select>
-        }
+      <SideBarInput
+        name="innovationScore"
         subtitle="Innovation Score"
+        type="text"
+        content={idea.innovationScore}
+        onChange={onInputChange}
+        options={[{ value: "", label: "Select Innovation Score" }]}
       />
-      <SideBarElement content={0} subtitle="Generated Score" />
-      <SideBarElement
-        content={
-          <input
-            type="date"
-            min={new Date().toISOString().slice(0, 10)}
-            value={idea.panelDate?.toISOString().slice(0, 10)}
-            onChange={(e) =>
-              onInputChange("panelDate", new Date(e.target.value))
-            }
-            className="w-full p-2 border border-gray-300 rounded-sm focus:border-blue-500 focus:outline-none"
-          />
-        }
+      <SideBarInput
+        name="generatedScore"
+        subtitle="Generated Score"
+        type="text"
+        content={idea.innovationScore.toString()}
+        onChange={onInputChange}
+        isEditable={false}
+      />
+      <SideBarInput
+        name="panelDate"
         subtitle="Panel Date"
+        type="date"
+        content={idea.panelDate}
+        onChange={onInputChange}
       />
-      <SideBarElement
-        content={idea.approval.userId ?? "-"}
+      <SideBarInput
+        name="approvalUserId"
         subtitle="Approved By"
+        type="text"
+        content={idea.approval.userId ?? "-"}
+        onChange={onInputChange}
+        isEditable={false}
       />
-      <SideBarElement
-        content={idea.approval.id ?? "-"}
+      <SideBarInput
+        name="approvalDate"
         subtitle="Approval Date"
+        type="date"
+        content={idea.approval.id ? new Date(idea.approval.id) : undefined}
+        onChange={onInputChange}
+        isEditable={false}
       />
     </>
   );

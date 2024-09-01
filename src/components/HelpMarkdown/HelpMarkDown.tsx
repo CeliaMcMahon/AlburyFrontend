@@ -24,12 +24,12 @@ function HelpMarkDown() {
   }, []);
 
   return (
-    <div className="max-w-4xl p-4 mx-auto">
+    <div className="p-4 mx-auto max-w-7xl">
       <h1 className="mb-6 text-4xl font-semibold">Help Topics</h1>
       <div className="space-y-4 markdown-body">
         {helpFiles.map((file) => (
           <details key={file.filename} className="bg-white border border-gray-200 rounded-lg shadow-md">
-            <summary className="px-4 py-2 text-lg font-medium transition-colors bg-gray-100 cursor-pointer hover:bg-gray-200">
+            <summary className="px-4 py-2 text-xl font-medium transition-colors bg-gray-100 cursor-pointer hover:bg-gray-200">
               {file.filename.replace(/\.md$/, "")}
             </summary>
             <div className="px-4 py-2 prose-sm prose max-w-none">

@@ -50,7 +50,7 @@ public class Comment
     /// <param name="userId"></param>
     /// <param name="createdAt"></param>
     [JsonConstructor]
-    public Comment(Guid id, string content, Guid userId, DateTime createdAt)
+    public Comment(Guid id, string content, Guid? userId, DateTime createdAt)
     {
         Id = id;
         Content = content;

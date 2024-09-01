@@ -13,9 +13,9 @@ public class Cluster : IResponseRepresentable<ClusterResponse>
     [JsonProperty("isVisible")]
     public bool IsVisible { get; private set; }
 
-    public Cluster(string name, bool isVisible)
+    public Cluster(Guid id, string name, bool isVisible)
     {
-        Id = Guid.NewGuid();
+        Id = id;
         Name = name;
         IsVisible = isVisible;
     }

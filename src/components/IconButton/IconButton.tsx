@@ -32,7 +32,7 @@ const IconButton = ({
   size?: "sm" | "md" | "lg";
   isVisible?: boolean;
   isDisabled?: boolean;
-  icon?: ReactNode;
+  icon?: ReactElement;
   tooltip?: string;
   children?: ReactNode;
   textSize?: "sm" | "md" | "lg";
@@ -74,8 +74,8 @@ const IconButton = ({
       onClick={onClick}
     >
       {icon &&
-        React.cloneElement(icon as ReactElement, {
-          className: sizeClasses[size],
+        React.cloneElement(icon , {
+          className: `${icon?.props.className} ${sizeClasses[size]}`,
         })}
       {children && <span className={textClasses}>{children}</span>}
     </button>

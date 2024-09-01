@@ -53,7 +53,7 @@ const IdeaHeader = ({
   const { buttonProps: ideaVoteButtonProps } = useButton({ onPress: onIdeaVote }, ideaVoteButtonRef);
 
   return (
-    <div className="flex flex-col sm:flex-row sm:justify-between items-center">
+    <div className="flex flex-col items-center sm:flex-row sm:justify-between">
 
       <button
         {...backButtonProps}
@@ -68,8 +68,7 @@ const IdeaHeader = ({
 
         <div className="flex gap-1 font-bold">
           <button {...upvoteButtonProps} ref={upvoteButtonRef}>
-            <ThumbsUp
-              fill={hasUpvoted ? "#000000" : "none"}
+            <ThumbsUp            
               data-testid="thumbs-up"
             />
           </button>
@@ -77,9 +76,11 @@ const IdeaHeader = ({
         </div>
 
         <div className="flex gap-1 font-bold">
-          <button {...downvoteButtonProps} ref={downvoteButtonRef}>
-            <ThumbsDown
+          <button {...downvoteButtonProps} ref={downvoteButtonRef}     className={`${hasDownVoted?"!stroke-white":" "}`}>
+            <ThumbsDown                          
+          
               fill={hasDownVoted ? "#000000" : "none"}
+              fillOpacity={0.1}
               data-testid="thumbs-down"
             />
           </button>

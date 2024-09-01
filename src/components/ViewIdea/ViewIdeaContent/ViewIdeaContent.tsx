@@ -2,7 +2,7 @@ import { ReactNode } from "react";
 import { Title, SubTitle } from "../../Typography";
 import { SideBarElement } from "../SideBarElement/SideBarElement";
 import { ViewIdeaLayout } from "../ViewIdeaLayout/ViewIdeaLayout";
-import { Idea } from "../IdeaPreview";
+import { Idea, Vote } from "../IdeaPreview";
 import IdeaVoteButtons from "../../IdeaHeader/IdeaVoteButtons/IdeaVoteButtons";
 
 //!todo: when types are added swap out for IDEA
@@ -12,12 +12,16 @@ export function ViewIdeaContent({
   buttons,
   comments,
   commentCount,
+  userId,
+  handleVote,
 }: {
   idea: Idea;
   buttons: ReactNode;
   isAdmin: boolean;
   comments: ReactNode;
   commentCount?: number;
+  userId: string;
+  handleVote: (vote:Vote) => void;
 }) {
   const mainColumnContent = (
     <div className="flex flex-col gap-5">
@@ -29,7 +33,7 @@ export function ViewIdeaContent({
           {idea?.description}
         </div>
       </div>
-      <div className="flex flex-col gap-2 justify">
+      <div className="flex flex-col gap-2 justify">false
         <Title>Benefit</Title>
         <div className="whitespace-pre-wrap resize-y max-h-1/4">
           {idea?.benefit}
@@ -63,7 +67,7 @@ export function ViewIdeaContent({
   const sideBarContent = (
 
     <>
-      <IdeaVoteButtons upVotes={12} downVotes={10} ideaScore={0} hasUpvoted={false} hasDownVoted={true}  onUpVote={()=>{}} onDownVote={()=>{}} showIdeaScore={isAdmin}/>
+      <IdeaVoteButtons upVotes={idea.votes.filter((id)=>{id.voteStatus>1}).length} downVotes={idea.votes.filter((id)=>{id.voteStatus<1}).length} ideaScore={0} hasUpvoted={!!idea.votes.find((id)=>{id.userId===userId && id.voteStatus>1})} hasDownVoted={!!idea.votes.find((id)=>{id.userId===userId && id.voteStatus>1})}  onUpVote={()=>{handleVote({ideaId: idea.id, userId: userId, voteStatus: 1}as Vote)}} onDownVote={()=>{handleVote({ideaId: idea.id, userId: userId, voteStatus: -1}as Vote)}} showIdeaScore={isAdmin}/>
 
       <SideBarElement content={idea?.userId ?? "-"} subtitle="Posted By " />
       <SideBarElement

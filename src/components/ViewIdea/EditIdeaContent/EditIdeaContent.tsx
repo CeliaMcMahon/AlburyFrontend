@@ -2,7 +2,8 @@ import { ReactNode } from "react";
 import { Title, SubTitle } from "../../Typography";
 import { SideBarInput } from "../SideBarInput/SideBarInput";
 import { ViewIdeaLayout } from "../ViewIdeaLayout/ViewIdeaLayout";
-import { Idea } from "../IdeaPreview";
+import { Idea, Vote } from "../IdeaPreview";
+import IdeaVoteButtons from "../../IdeaHeader/IdeaVoteButtons/IdeaVoteButtons";
 
 //!todo: when types are added swap out for IDEA
 export function EditIdeaContent({
@@ -12,13 +13,18 @@ export function EditIdeaContent({
   onInputChange,
   comments,
   commentCount,
+  userId,
+  handleVote
 }: {
   idea: Idea;
   isAdmin: boolean;
   buttons: ReactNode;
   onInputChange: (field: keyof Idea, value: Idea[keyof Idea]) => void;
+  userId: string;
+  handleVote: (vote:Vote) => void
   comments?: ReactNode;
   commentCount?: number;
+  
 }) {
   const mainColumnContent = (
     <div className="flex flex-col gap-5">
@@ -28,13 +34,13 @@ export function EditIdeaContent({
           <input
             type="text"
             value={idea.name}
-            onChange={(e) => onInputChange("title", e.target.value)}
+            onChange={(e) => onInputChange("name", e.target.value)}
             className="w-full p-2 border border-gray-300 rounded-sm focus:border-blue-500 focus:outline-none"
           />
         </Title>
         <textarea
           value={idea.description}
-          onChange={(e) => onInputChange("body", e.target.value)}
+          onChange={(e) => onInputChange("description", e.target.value)}
           className="w-full p-2 border border-gray-300 rounded-sm focus:border-blue-500 focus:outline-none resize-y min-h-[100px]"
         />
       </div>
@@ -53,21 +59,21 @@ export function EditIdeaContent({
             <SubTitle>Progress Update</SubTitle>
             <textarea
               value={idea.progressUpdate ?? ""}
-              onChange={(e) => onInputChange("ProgressUpdates", e.target.value)}
+              onChange={(e) => onInputChange("progressUpdate", e.target.value)}
               className="w-full p-2 border border-gray-300 rounded-sm focus:border-blue-500 focus:outline-none resize-y min-h-[100px]"
             />
             <SubTitle>Innovation Metric</SubTitle>
             <textarea
               value={idea.innovationMetric ?? ""}
               onChange={(e) =>
-                onInputChange("InnovationMetric", e.target.value)
+                onInputChange("innovationMetric", e.target.value)
               }
               className="w-full p-2 border border-gray-300 rounded-sm focus:border-blue-500 focus:outline-none resize-y min-h-[100px]"
             />
             <SubTitle>Key Stakeholders</SubTitle>
             <textarea
               value={idea.keyStakeholders ?? ""}
-              onChange={(e) => onInputChange("KeyStakeholders", e.target.value)}
+              onChange={(e) => onInputChange("keyStakeholders", e.target.value)}
               className="w-full p-2 border border-gray-300 rounded-sm focus:border-blue-500 focus:outline-none resize-y min-h-[100px]"
             />
             <SubTitle>Strategy Alignment</SubTitle>
@@ -86,6 +92,7 @@ export function EditIdeaContent({
 
   const sideBarContent = (
     <>
+     <IdeaVoteButtons upVotes={idea.votes.filter((id)=>{id.voteStatus>1}).length} downVotes={idea.votes.filter((id)=>{id.voteStatus<1}).length} ideaScore={0} hasUpvoted={!!idea.votes.find((id)=>{id.userId===userId && id.voteStatus>1})} hasDownVoted={!!idea.votes.find((id)=>{id.userId===userId && id.voteStatus>1})}  onUpVote={()=>{handleVote({ideaId: idea.id, userId: userId, voteStatus: 1}as Vote)}} onDownVote={()=>{handleVote({ideaId: idea.id, userId: userId, voteStatus: -1}as Vote)}} showIdeaScore={isAdmin}/>
       <SideBarInput
         name="userId"
         subtitle="Posted By"

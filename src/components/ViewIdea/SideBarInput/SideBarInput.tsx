@@ -4,6 +4,7 @@ import {
   CheckBoxSelect,
   SelectOption,
 } from "../../FormComponents/CheckBoxSelect/CheckBoxSelect";
+import { Idea } from "../IdeaPreview";
 
 /**
  * Side Bar Input
@@ -21,8 +22,8 @@ import {
 type SideBarInputProps = {
   name: string;
   subtitle: string;
-  content: string | number | Date | string[] | undefined;
-  onChange: (name: string, content: any) => void;
+  content: Idea[keyof Idea];
+  onChange: (field: keyof Idea, content: Idea[keyof Idea]) => void;
   type: "text" | "select" | "checkboxSelect" | "date";
   options?: { value: string; label: string }[];
   isEditable?: boolean;
@@ -75,8 +76,8 @@ export function SideBarInput({
               (opt) => ({ value: opt.value, label: opt.label } as SelectOption)
             )}
             onSelectChange={(selected) => {
-              const selectedValues = selected.map((item) => item.value);
-              onChange(name, selectedValues);
+              const selectedValues = selected.map((item) => item.value.toLocaleString());
+              onChange(name, selectedValues as string[]);
             }}
           />
         );

@@ -3,14 +3,12 @@ import { EditIdeaContent } from "./EditIdeaContent/EditIdeaContent";
 import { ViewIdeaContent } from "./ViewIdeaContent/ViewIdeaContent";
 import IconButton from "../IconButton/IconButton";
 import { PencilLineIcon, Save, Trash2, X as XIcon } from "lucide-react";
-import Modal from "../Modal/Modal";
+import Modal, { ButtonProps } from "../Modal/Modal";
 import { useNavigate } from "react-router-dom";
 import Button from "../Button/Button";
 
 /**
  * Renders a page for viewing an idea. The page includes a title, description, and optional fields for benefits, innovation metrics, key stakeholders, and strategy alignment.
- *  There are also buttons for editing and deleting the idea. If the user is an admin, they can edit the email field, while non-admins cannot.
- * internally handles contact the database via hooks to update, approve, and delete ideas
  * 
  * @param {boolean} isAdmin - Indicates if the user has admin rights. Admins can edit the email field, while non-admins cannot.
  * @param {ReactNode} [comments] - Optional comments react node to be rendered on the page.
@@ -20,15 +18,16 @@ import Button from "../Button/Button";
 export default function ViewIdea({
   isAdmin,
   comments,
-  commentCount,  
+  commentCount,
 }: {
   isAdmin: boolean;
   comments?: ReactNode;
   commentCount?: number;
 }) {
   const [isEditing, setIsEditing] = useState(false);
-  //Todo replace when backend in place with useIdea(id);
-  const [idea,setIdea] = useState({
+
+  // Todo replace with backend integration
+  const [idea, setIdea] = useState<Idea>({
     id: "",
     name: "My Idea",
     description:
@@ -43,246 +42,144 @@ export default function ViewIdea({
       "Lorem ipsum odor amet, consectetuer adipiscing elit. Mus vestibulum dui felis vulputate tortor. Dis quis bibendum scelerisque ultrices quam litora. Egestas nulla ridiculus inceptos nibh mollis eleifend imperdiet fringilla. Facilisi diam praesent nisl porta nulla accumsan luctus turpis. Tempor quam interdum integer egestas urna montes nulla. Enim aptent facilisi duis vitae fames nec. Leo sit egestas vitae adipiscing ornare sollicitudin. Montes enim duis feugiat dictum penatibus eleifend malesuada orci. Nunc volutpat gravida suscipit ultricies vitae habitant?",
     strategyAlignment:
       "Lorem ipsum odor amet, consectetuer adipiscing elit. Mus vestibulum dui felis vulputate tortor. Dis quis bibendum scelerisque ultrices quam litora. Egestas nulla ridiculus inceptos nibh mollis eleifend imperdiet fringilla. Facilisi diam praesent nisl porta nulla accumsan luctus turpis. Tempor quam interdum integer egestas urna montes nulla. Enim aptent facilisi duis vitae fames nec. Leo sit egestas vitae adipiscing ornare sollicitudin. Montes enim duis feugiat dictum penatibus eleifend malesuada orci. Nunc volutpat gravida suscipit ultricies vitae habitant?",
+   
     createdDate: new Date(),
     innovationScore: 0,
     towards2050Ids: [],
     successPillarIds: [],
     impactIds: [],
-    approval: {
-      id: "",
-      isApproved: false,
-      userId: "",
-      createdDate: new Date(),
-    },
+    approval: { id: "", isApproved: false, userId: "", createdDate: new Date() },
     votes: [],
     comments: [],
-  })
+  });
 
-  //Todo replace when backend in place with useUpdateIdea();
-  const updateIdea = (idea:idea) => {console.log("Updating Idea", idea)};
-
-  //Todo replace when backend in place with useDeleteIdea;
-  const deleteIdea = (ideaId: string) => {console.log("Deleting Idea", ideaId)};
-
-  //Todo replace when backend in place with useApproveIdea();
-  const approveIdea = (ideaId: string) => {console.log("Approving Idea", ideaId)};
-
-  //Todo replace when backend in place with useVoteIdea();
-  const voteIdea = (ideaId: string) => {console.log("Voting Idea", ideaId)};
-
-
-  const onFormChange = (field: keyof Idea, value: Idea[keyof Idea]) => {
-    setIdea((old) => {
-      return { ...old, [field]: value };
-    });
-  };
-  //Todo: form reset function when backend in place and state is updated for form
-  const resetForm = () => {console.log("Resetting Form")};
-
-  
   const navigate = useNavigate();
 
   const [modalProps, setModalProps] = useState({
     showModal: false,
-    body: "",
-    buttons: [
-      {
-        buttonText: "Cancel",
-        buttonColor: "bg-AlburyCoral",
-        size: "sm" as "sm" | "lg",
-        textSize: "sm" as "sm" | "lg",
-        onClick: () => {
-          setModalProps((old) => {
-            return { ...old, showModal: false };
-          });
-        },
-      },
-      {
-        buttonText: "Yes",
-        buttonColor: "bg-AlburyAqua",
-        size: "sm" as "sm" | "lg",
-        textSize: "sm" as "sm" | "lg",
-        onClick: () => {
-          resetForm();
-          setModalProps((old) => {
-            return { ...old, showModal: false };
-          });
-        },
-      },
-    ],
-
     header: "",
+    body: "",
+    buttons: [] as ButtonProps[],
   });
 
-  const buttons =
-    isAdmin &&
-    (isEditing ? (
-      <div className="flex flex-row-reverse gap-4 ">
-        <IconButton
-          icon={<Save />}
-          tooltip="Save Changes"
-          onClick={() => {
-            updateIdea(idea);
-            setIsEditing((old) => !old);
-          }}
-        />
-        <IconButton
-          onClick={() => {
-            setModalProps((old) => ({
-              ...old,
-              header: "Cancel",
-              body: "Are you sure you want to cancel? All unsaved progress will be lost.",
-              showModal: true,
-              buttons: [
-                {
-                  buttonText: "Cancel",
-                  buttonColor: "bg-AlburyCoral",
-                  size: "sm" as "sm" | "lg",
-                  textSize: "sm" as "sm" | "lg",
-                  onClick: () => {
-                    setModalProps((old) => {    
-                      return { ...old, showModal: false };
-                    });
-                  },
-                },
-                {
-                  buttonText: "Yes",
-                  buttonColor: "bg-AlburyAqua",
-                  size: "sm" as "sm" | "lg",
-                  textSize: "sm" as "sm" | "lg",
-                  onClick: () => {
-                    
-                      setModalProps((old) => {
-                      return { ...old, showModal: false };
-                    });
-                    setIsEditing((old) => !old);
-          
-                  },
-                },
-              ],
-            }));
-            
-          }}
-          icon={<XIcon />}
-          tooltip="Discard Changes"
-        />
-        <div className="mx-5">
-          <Button size="sm" fontSize="sm" onClick={() => {
-                setModalProps((old) => ({
-                  ...old,
-                  header: "Approve",
-                  body: "Are you sure you want to approve this idea and save all progress? Once an idea has been approved, it will be visible to all users.",
-                  showModal: true,
-                  buttons: [
-                    {
-                      buttonText: "Cancel",
-                      buttonColor: "bg-AlburyCoral",
-                      size: "sm" as "sm" | "lg",
-                      textSize: "sm" as "sm" | "lg",
-                      onClick: () => {
-                        setModalProps((old) => {    
-                          return { ...old, showModal: false };
-                        });
-                      },
-                    },
-                    {
-                      buttonText: "Yes",
-                      buttonColor: "bg-AlburyAqua",
-                      size: "sm" as "sm" | "lg",
-                      textSize: "sm" as "sm" | "lg",
-                      onClick: () => {
-                        approveIdea(idea.id);
-                        updateIdea(idea);
-                        setModalProps((old) => {
-                          return { ...old, showModal: false };
-                        });
-                        setIsEditing((old) => !old);
-              
-                      },
-                    },
-                  ],
-                }));
-              
-            
-          }}>
+  // Todo replace with backend integration
+  const updateIdea = (idea: Idea) => console.log("Updating Idea", idea);
+  const deleteIdea = (ideaId: string) => console.log("Deleting Idea", ideaId);
+  const approveIdea = (ideaId: string) => console.log("Approving Idea", ideaId);
+  const handleVote = (vote: Vote) => console.log("Voting on Idea",  vote);
+  const userId = "asdasjdioajodjaosidjaos"
+  
+
+  // Function to handle form changes
+  const onFormChange = (field: keyof Idea, value: Idea[keyof Idea]) => {
+    setIdea((old) => ({ ...old, [field]: value }));
+  };
+
+  // Modal button generators
+  const generateModalButtons: (confirmCallback: () => void) => ButtonProps[] = (confirmCallback: () => void) => [
+    {
+      buttonText: "Cancel",
+      buttonColor: "bg-AlburyCoral",
+      size: "sm",
+      textSize: "sm",
+      onClick: () => setModalProps((old) => ({ ...old, showModal: false })),
+    },
+    {
+      buttonText: "Yes",
+      buttonColor: "bg-AlburyAqua",
+      size: "sm",
+      textSize: "sm",
+      onClick: () => {
+        confirmCallback();
+        setModalProps((old) => ({ ...old, showModal: false }));
+      },
+    },
+  ];
+
+  const showModal = (header: string, body: string, confirmCallback: () => void) => {
+    setModalProps({
+      showModal: true,
+      header,
+      body,
+      buttons: generateModalButtons(confirmCallback),
+    });
+  };
+
+  const buttons = isAdmin && (
+    <div className="flex flex-row-reverse gap-4">
+      {isEditing ? (
+        <>
+          <IconButton
+            icon={<Save />}
+            tooltip="Save Changes"
+            onClick={() => {
+              updateIdea(idea);
+              setIsEditing(false);
+            }}
+          />
+          <IconButton
+            icon={<XIcon />}
+            tooltip="Discard Changes"
+            onClick={() =>
+              showModal("Cancel", "Are you sure you want to cancel? All unsaved progress will be lost.", () => setIsEditing(false))
+            }
+          />
+          <Button
+            size="sm"
+            fontSize="sm"
+            onClick={() =>
+              showModal(
+                "Approve",
+                "Are you sure you want to approve this idea and save all progress? Once an idea has been approved, it will be visible to all users.",
+                () => {
+                  approveIdea(idea.id);
+                  updateIdea(idea);
+                  setIsEditing(false);
+                }
+              )
+            }
+          >
             Approve Idea
           </Button>
-        </div>
-      </div>
-    ) : (
-      <div className="flex flex-row-reverse gap-4">
-        <IconButton
-          icon={<Trash2 />}
-          tooltip="Delete Idea"
-          onClick={() => {
-            setModalProps((old) => ({
-              ...old,
-              header: "Delete",
-              body: "Are you sure you wish to permanently delete this idea? Please note this action cannot be undone.",
-              showModal: true,
-              buttons: [
-                {
-                  buttonText: "Cancel",
-                  buttonColor: "bg-AlburyCoral",
-                  size: "sm" as "sm" | "lg",
-                  textSize: "sm" as "sm" | "lg",
-                  onClick: () => {
-                    setModalProps((old) => {
-                      return { ...old, showModal: false };
-                    });
-                  },
-                },
-                {
-                  buttonText: "Yes",
-                  buttonColor: "bg-AlburyAqua",
-                  size: "sm" as "sm" | "lg",
-                  textSize: "sm" as "sm" | "lg",
-                  onClick: () => {
-                    deleteIdea(idea.id);
-                    navigate("/");
-
-                    setModalProps((old) => {
-                      return { ...old, showModal: false };
-                    });
-
-                  },
-                },
-              ],
-            }));
-          }}
-        />
-        <IconButton
-          icon={<PencilLineIcon />}
-          onClick={() => {
-            setIsEditing((old) => !old);
-          }}
-        />
-      </div>
-    ));
+        </>
+      ) : (
+        <>
+          <IconButton
+            icon={<Trash2 />}
+            tooltip="Delete Idea"
+            onClick={() =>
+              showModal(
+                "Delete",
+                "Are you sure you wish to permanently delete this idea? Please note this action cannot be undone.",
+                () => {
+                  deleteIdea(idea.id);
+                  navigate("/");
+                }
+              )
+            }
+          />
+          <IconButton
+            icon={<PencilLineIcon />}
+            onClick={() => setIsEditing(true)}
+          />
+        </>
+      )}
+    </div>
+  );
 
   return (
     <>
       <Modal {...modalProps} />
       {isEditing ? (
-        <EditIdeaContent
-          idea={idea}
-          isAdmin={isAdmin}
-          onInputChange={onFormChange}
-          buttons={buttons}
-        />
+        <EditIdeaContent idea={idea} isAdmin={isAdmin} onInputChange={onFormChange} buttons={buttons} handleVote={handleVote} userId={userId} />
       ) : (
-        <ViewIdeaContent
-          idea={idea}
-          isAdmin={isAdmin}
-          comments={comments}
-          commentCount={commentCount}
-          buttons={buttons}
-        />
+        <ViewIdeaContent idea={idea} isAdmin={isAdmin} comments={comments} commentCount={commentCount} buttons={buttons}  handleVote={handleVote} userId={userId}/>
       )}
     </>
   );
 }
 
+// Types
 export type Approval = {
   id: string;
   isApproved: boolean;
@@ -327,3 +224,4 @@ export type Idea = {
   comments: Comment[];
   userId?: string;
 };
+

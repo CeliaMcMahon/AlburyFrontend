@@ -16,7 +16,7 @@ export function EditIdeaContent({
   idea: Idea;
   isAdmin: boolean;
   buttons: ReactNode;
-  onInputChange: (field: string, value: Idea[keyof Idea]) => void;
+  onInputChange: (field: keyof Idea, value: Idea[keyof Idea]) => void;
   comments?: ReactNode;
   commentCount?: number;
 }) {

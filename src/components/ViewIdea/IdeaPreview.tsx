@@ -1,15 +1,26 @@
 import { ReactNode, useState } from "react";
 import { EditIdeaContent } from "./EditIdeaContent/EditIdeaContent";
-import { ViewIdeaContent } from "./ViewIdeaContent/viewIdeaContent";
+import { ViewIdeaContent } from "./ViewIdeaContent/ViewIdeaContent";
 import IconButton from "../IconButton/IconButton";
 import { PencilLineIcon, Save, Trash2, X as XIcon } from "lucide-react";
 import Modal from "../Modal/Modal";
 import { useNavigate } from "react-router-dom";
+import Button from "../Button/Button";
 
+/**
+ * Renders a page for viewing an idea. The page includes a title, description, and optional fields for benefits, innovation metrics, key stakeholders, and strategy alignment.
+ *  There are also buttons for editing and deleting the idea. If the user is an admin, they can edit the email field, while non-admins cannot.
+ * internally handles contact the database via hooks to update, approve, and delete ideas
+ * 
+ * @param {boolean} isAdmin - Indicates if the user has admin rights. Admins can edit the email field, while non-admins cannot.
+ * @param {ReactNode} [comments] - Optional comments react node to be rendered on the page.
+ * @param {number} [commentCount] - Optional comment count to be displayed on the page.
+ * @returns {ReactElement} The ViewIdea component to be rendered.
+ */
 export default function ViewIdea({
   isAdmin,
   comments,
-  commentCount,
+  commentCount,  
 }: {
   isAdmin: boolean;
   comments?: ReactNode;
@@ -17,7 +28,7 @@ export default function ViewIdea({
 }) {
   const [isEditing, setIsEditing] = useState(false);
   //Todo replace when backend in place with useIdea(id);
-  const idea = {
+  const [idea,setIdea] = useState({
     id: "",
     name: "My Idea",
     description:
@@ -45,14 +56,30 @@ export default function ViewIdea({
     },
     votes: [],
     comments: [],
-  };
+  })
+
   //Todo replace when backend in place with useUpdateIdea();
-  const updateIdea = (idea: Idea) => {};
+  const updateIdea = (idea:idea) => {console.log("Updating Idea", idea)};
+
   //Todo replace when backend in place with useDeleteIdea;
-  const deleteIdea = (ideaId: string) => {};
+  const deleteIdea = (ideaId: string) => {console.log("Deleting Idea", ideaId)};
+
+  //Todo replace when backend in place with useApproveIdea();
+  const approveIdea = (ideaId: string) => {console.log("Approving Idea", ideaId)};
+
+  //Todo replace when backend in place with useVoteIdea();
+  const voteIdea = (ideaId: string) => {console.log("Voting Idea", ideaId)};
+
+
+  const onFormChange = (field: keyof Idea, value: Idea[keyof Idea]) => {
+    setIdea((old) => {
+      return { ...old, [field]: value };
+    });
+  };
+  //Todo: form reset function when backend in place and state is updated for form
+  const resetForm = () => {console.log("Resetting Form")};
+
   
-
-
   const navigate = useNavigate();
 
   const [modalProps, setModalProps] = useState({
@@ -71,11 +98,12 @@ export default function ViewIdea({
         },
       },
       {
-        buttonText: "Ok",
+        buttonText: "Yes",
         buttonColor: "bg-AlburyAqua",
         size: "sm" as "sm" | "lg",
         textSize: "sm" as "sm" | "lg",
         onClick: () => {
+          resetForm();
           setModalProps((old) => {
             return { ...old, showModal: false };
           });
@@ -89,15 +117,21 @@ export default function ViewIdea({
   const buttons =
     isAdmin &&
     (isEditing ? (
-      <div className="flex flex-row-reverse ">
+      <div className="flex flex-row-reverse gap-4 ">
         <IconButton
           icon={<Save />}
           tooltip="Save Changes"
           onClick={() => {
+            updateIdea(idea);
+            setIsEditing((old) => !old);
+          }}
+        />
+        <IconButton
+          onClick={() => {
             setModalProps((old) => ({
               ...old,
-              header: "Delete",
-              body: "Are you sure you wish to permanently delete this idea? Please note this action cannot be undone.",
+              header: "Cancel",
+              body: "Are you sure you want to cancel? All unsaved progress will be lost.",
               showModal: true,
               buttons: [
                 {
@@ -106,41 +140,77 @@ export default function ViewIdea({
                   size: "sm" as "sm" | "lg",
                   textSize: "sm" as "sm" | "lg",
                   onClick: () => {
-                    setModalProps((old) => {
+                    setModalProps((old) => {    
                       return { ...old, showModal: false };
                     });
                   },
                 },
                 {
-                  buttonText: "Ok",
+                  buttonText: "Yes",
                   buttonColor: "bg-AlburyAqua",
                   size: "sm" as "sm" | "lg",
                   textSize: "sm" as "sm" | "lg",
                   onClick: () => {
-                    deleteIdea(idea.id);
-
-                    setModalProps((old) => {
+                    
+                      setModalProps((old) => {
                       return { ...old, showModal: false };
                     });
-
-                    navigate("/");
+                    setIsEditing((old) => !old);
+          
                   },
                 },
               ],
             }));
-            setIsEditing((old) => !old);
-          }}
-        />
-        <IconButton
-          onClick={() => {
-            setIsEditing((old) => !old);
+            
           }}
           icon={<XIcon />}
           tooltip="Discard Changes"
         />
+        <div className="mx-5">
+          <Button size="sm" fontSize="sm" onClick={() => {
+                setModalProps((old) => ({
+                  ...old,
+                  header: "Approve",
+                  body: "Are you sure you want to approve this idea and save all progress? Once an idea has been approved, it will be visible to all users.",
+                  showModal: true,
+                  buttons: [
+                    {
+                      buttonText: "Cancel",
+                      buttonColor: "bg-AlburyCoral",
+                      size: "sm" as "sm" | "lg",
+                      textSize: "sm" as "sm" | "lg",
+                      onClick: () => {
+                        setModalProps((old) => {    
+                          return { ...old, showModal: false };
+                        });
+                      },
+                    },
+                    {
+                      buttonText: "Yes",
+                      buttonColor: "bg-AlburyAqua",
+                      size: "sm" as "sm" | "lg",
+                      textSize: "sm" as "sm" | "lg",
+                      onClick: () => {
+                        approveIdea(idea.id);
+                        updateIdea(idea);
+                        setModalProps((old) => {
+                          return { ...old, showModal: false };
+                        });
+                        setIsEditing((old) => !old);
+              
+                      },
+                    },
+                  ],
+                }));
+              
+            
+          }}>
+            Approve Idea
+          </Button>
+        </div>
       </div>
     ) : (
-      <div className="flex flex-row-reverse ">
+      <div className="flex flex-row-reverse gap-4">
         <IconButton
           icon={<Trash2 />}
           tooltip="Delete Idea"
@@ -163,18 +233,18 @@ export default function ViewIdea({
                   },
                 },
                 {
-                  buttonText: "Ok",
+                  buttonText: "Yes",
                   buttonColor: "bg-AlburyAqua",
                   size: "sm" as "sm" | "lg",
                   textSize: "sm" as "sm" | "lg",
                   onClick: () => {
                     deleteIdea(idea.id);
+                    navigate("/");
 
                     setModalProps((old) => {
                       return { ...old, showModal: false };
                     });
 
-                    navigate("/");
                   },
                 },
               ],
@@ -197,7 +267,7 @@ export default function ViewIdea({
         <EditIdeaContent
           idea={idea}
           isAdmin={isAdmin}
-          onInputChange={() => {}}
+          onInputChange={onFormChange}
           buttons={buttons}
         />
       ) : (

@@ -3,6 +3,7 @@ import { Title, SubTitle } from "../../Typography";
 import { SideBarElement } from "../SideBarElement/SideBarElement";
 import { ViewIdeaLayout } from "../ViewIdeaLayout/ViewIdeaLayout";
 import { Idea } from "../IdeaPreview";
+import IdeaVoteButtons from "../../IdeaHeader/IdeaVoteButtons/IdeaVoteButtons";
 
 //!todo: when types are added swap out for IDEA
 export function ViewIdeaContent({
@@ -60,7 +61,10 @@ export function ViewIdeaContent({
     </div>
   );
   const sideBarContent = (
+
     <>
+      <IdeaVoteButtons upVotes={12} downVotes={10} ideaScore={0} hasUpvoted={false} hasDownVoted={true}  onUpVote={()=>{}} onDownVote={()=>{}} showIdeaScore={isAdmin}/>
+
       <SideBarElement content={idea?.userId ?? "-"} subtitle="Posted By " />
       <SideBarElement
         content={idea?.createdDate?.toISOString().slice(0, 10)}

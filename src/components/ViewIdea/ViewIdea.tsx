@@ -154,7 +154,7 @@ export default function ViewIdea({
                 "Are you sure you wish to permanently delete this idea? Please note this action cannot be undone.",
                 () => {
                   deleteIdea(idea.id);
-                  navigate("/");
+                  // navigate("/");
                 }
               )
             }

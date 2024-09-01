@@ -1,0 +1,509 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`SubmitAnIdeaForm > matches the snapshot 1`] = `
+<DocumentFragment>
+  <div
+    class="w-full mx-auto p-6 bg-white sm:px-28"
+  >
+    <h1
+      class="text-2xl font-bold mb-6"
+    >
+      Submit an idea
+    </h1>
+    <div
+      class="mb-4"
+    >
+      <label
+        class="block text-sm font-medium text-gray-700"
+        for="email"
+      >
+        Requester 
+        <span
+          class="text-red-500"
+        >
+          *
+        </span>
+      </label>
+      <input
+        class="h-13 mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm bg-white"
+        id="email"
+        name="email"
+        type="email"
+        value="david.wong@alburycity.nsw.gov.au"
+      />
+    </div>
+    <div
+      class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-4"
+    >
+      <div
+        class="w-full"
+      >
+        <label
+          class="block text-sm font-medium text-gray-700"
+          for="selectedCluster"
+        >
+          Cluster
+        </label>
+        <div
+          class="h-13 mt-1 w-full css-b62m3t-container"
+          id="selectedCluster"
+        >
+          <span
+            class="css-1f43avz-a11yText-A11yText"
+            id="react-select-10-live-region"
+          />
+          <span
+            aria-atomic="false"
+            aria-live="polite"
+            aria-relevant="additions text"
+            class="css-1f43avz-a11yText-A11yText"
+            role="log"
+          />
+          <div
+            class=" css-13cymwt-control"
+          >
+            <div
+              class=" css-hlgwow"
+            >
+              <div
+                class=" css-1jqq78o-placeholder"
+                id="react-select-10-placeholder"
+              >
+                Not specified
+              </div>
+              <div
+                class=" css-19bb58m"
+                data-value=""
+              >
+                <input
+                  aria-activedescendant=""
+                  aria-autocomplete="list"
+                  aria-describedby="react-select-10-placeholder"
+                  aria-expanded="false"
+                  aria-haspopup="true"
+                  autocapitalize="none"
+                  autocomplete="off"
+                  autocorrect="off"
+                  class=""
+                  id="react-select-10-input"
+                  role="combobox"
+                  spellcheck="false"
+                  style="opacity: 1; width: 100%; grid-area: 1 / 2; min-width: 2px; border: 0px; margin: 0px; outline: 0; padding: 0px;"
+                  tabindex="0"
+                  type="text"
+                  value=""
+                />
+              </div>
+            </div>
+            <div
+              class=" css-1wy0on6"
+            >
+              <span
+                class=" css-1u9des2-indicatorSeparator"
+              />
+              <div
+                aria-hidden="true"
+                class=" css-1xc3v61-indicatorContainer"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="css-tj5bde-Svg"
+                  focusable="false"
+                  height="20"
+                  viewBox="0 0 20 20"
+                  width="20"
+                >
+                  <path
+                    d="M4.516 7.548c0.436-0.446 1.043-0.481 1.576 0l3.908 3.747 3.908-3.747c0.533-0.481 1.141-0.446 1.574 0 0.436 0.445 0.408 1.197 0 1.615-0.406 0.418-4.695 4.502-4.695 4.502-0.217 0.223-0.502 0.335-0.787 0.335s-0.57-0.112-0.789-0.335c0 0-4.287-4.084-4.695-4.502s-0.436-1.17 0-1.615z"
+                  />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        class="w-full"
+      >
+        <label
+          class="block text-sm font-medium text-gray-700"
+          id="selectedThemesLabel"
+        >
+          Towards Albury 2050 Theme 
+          <span
+            class="text-red-500"
+          >
+            *
+          </span>
+        </label>
+        <div
+          aria-labelledby="selectedThemesLabel"
+          class="h-13 mt-1 w-full"
+          id="selectedThemes"
+        >
+          <div
+            class=" css-b62m3t-container"
+            id="checkbox-select"
+          >
+            <span
+              class="css-1f43avz-a11yText-A11yText"
+              id="react-select-11-live-region"
+            />
+            <span
+              aria-atomic="false"
+              aria-live="polite"
+              aria-relevant="additions text"
+              class="css-1f43avz-a11yText-A11yText"
+              role="log"
+            />
+            <div
+              class=" css-wml7gm-control"
+            >
+              <div
+                class=" css-hlgwow"
+              >
+                <div
+                  class=" css-1jqq78o-placeholder"
+                  id="react-select-11-placeholder"
+                >
+                  Choose all applicable options...
+                </div>
+                <div
+                  class=" css-19bb58m"
+                  data-value=""
+                >
+                  <input
+                    aria-activedescendant=""
+                    aria-autocomplete="list"
+                    aria-describedby="react-select-11-placeholder"
+                    aria-expanded="false"
+                    aria-haspopup="true"
+                    autocapitalize="none"
+                    autocomplete="off"
+                    autocorrect="off"
+                    class=""
+                    id="react-select-11-input"
+                    role="combobox"
+                    spellcheck="false"
+                    style="opacity: 1; width: 100%; grid-area: 1 / 2; min-width: 2px; border: 0px; margin: 0px; outline: 0; padding: 0px;"
+                    tabindex="0"
+                    type="text"
+                    value=""
+                  />
+                </div>
+              </div>
+              <div
+                class=" css-1wy0on6"
+              >
+                <span
+                  class=" css-1u9des2-indicatorSeparator"
+                />
+                <div
+                  aria-hidden="true"
+                  class=" css-1xc3v61-indicatorContainer"
+                >
+                  <svg
+                    aria-hidden="true"
+                    class="css-tj5bde-Svg"
+                    focusable="false"
+                    height="20"
+                    viewBox="0 0 20 20"
+                    width="20"
+                  >
+                    <path
+                      d="M4.516 7.548c0.436-0.446 1.043-0.481 1.576 0l3.908 3.747 3.908-3.747c0.533-0.481 1.141-0.446 1.574 0 0.436 0.445 0.408 1.197 0 1.615-0.406 0.418-4.695 4.502-4.695 4.502-0.217 0.223-0.502 0.335-0.787 0.335s-0.57-0.112-0.789-0.335c0 0-4.287-4.084-4.695-4.502s-0.436-1.17 0-1.615z"
+                    />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        class="w-full"
+      >
+        <label
+          class="block text-sm font-medium text-gray-700"
+          id="selectedPillarsLabel"
+        >
+          AlburyCity Corporate Success Pillars 
+          <span
+            class="text-red-500"
+          >
+            *
+          </span>
+        </label>
+        <div
+          aria-labelledby="selectedPillarsLabel"
+          class="h-13 mt-1 w-full"
+          id="selectedPillars"
+        >
+          <div
+            class=" css-b62m3t-container"
+            id="checkbox-select"
+          >
+            <span
+              class="css-1f43avz-a11yText-A11yText"
+              id="react-select-12-live-region"
+            />
+            <span
+              aria-atomic="false"
+              aria-live="polite"
+              aria-relevant="additions text"
+              class="css-1f43avz-a11yText-A11yText"
+              role="log"
+            />
+            <div
+              class=" css-wml7gm-control"
+            >
+              <div
+                class=" css-hlgwow"
+              >
+                <div
+                  class=" css-1jqq78o-placeholder"
+                  id="react-select-12-placeholder"
+                >
+                  Choose all applicable options...
+                </div>
+                <div
+                  class=" css-19bb58m"
+                  data-value=""
+                >
+                  <input
+                    aria-activedescendant=""
+                    aria-autocomplete="list"
+                    aria-describedby="react-select-12-placeholder"
+                    aria-expanded="false"
+                    aria-haspopup="true"
+                    autocapitalize="none"
+                    autocomplete="off"
+                    autocorrect="off"
+                    class=""
+                    id="react-select-12-input"
+                    role="combobox"
+                    spellcheck="false"
+                    style="opacity: 1; width: 100%; grid-area: 1 / 2; min-width: 2px; border: 0px; margin: 0px; outline: 0; padding: 0px;"
+                    tabindex="0"
+                    type="text"
+                    value=""
+                  />
+                </div>
+              </div>
+              <div
+                class=" css-1wy0on6"
+              >
+                <span
+                  class=" css-1u9des2-indicatorSeparator"
+                />
+                <div
+                  aria-hidden="true"
+                  class=" css-1xc3v61-indicatorContainer"
+                >
+                  <svg
+                    aria-hidden="true"
+                    class="css-tj5bde-Svg"
+                    focusable="false"
+                    height="20"
+                    viewBox="0 0 20 20"
+                    width="20"
+                  >
+                    <path
+                      d="M4.516 7.548c0.436-0.446 1.043-0.481 1.576 0l3.908 3.747 3.908-3.747c0.533-0.481 1.141-0.446 1.574 0 0.436 0.445 0.408 1.197 0 1.615-0.406 0.418-4.695 4.502-4.695 4.502-0.217 0.223-0.502 0.335-0.787 0.335s-0.57-0.112-0.789-0.335c0 0-4.287-4.084-4.695-4.502s-0.436-1.17 0-1.615z"
+                    />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        class="w-full"
+      >
+        <label
+          class="block text-sm font-medium text-gray-700"
+          id="selectedImpactsLabel"
+        >
+          Who is impacted 
+          <span
+            class="text-red-500"
+          >
+            *
+          </span>
+        </label>
+        <div
+          aria-labelledby="selectedImpactsLabel"
+          class="h-13 mt-1 w-full"
+          id="selectedImpacts"
+        >
+          <div
+            class=" css-b62m3t-container"
+            id="checkbox-select"
+          >
+            <span
+              class="css-1f43avz-a11yText-A11yText"
+              id="react-select-13-live-region"
+            />
+            <span
+              aria-atomic="false"
+              aria-live="polite"
+              aria-relevant="additions text"
+              class="css-1f43avz-a11yText-A11yText"
+              role="log"
+            />
+            <div
+              class=" css-wml7gm-control"
+            >
+              <div
+                class=" css-hlgwow"
+              >
+                <div
+                  class=" css-1jqq78o-placeholder"
+                  id="react-select-13-placeholder"
+                >
+                  Choose all applicable options...
+                </div>
+                <div
+                  class=" css-19bb58m"
+                  data-value=""
+                >
+                  <input
+                    aria-activedescendant=""
+                    aria-autocomplete="list"
+                    aria-describedby="react-select-13-placeholder"
+                    aria-expanded="false"
+                    aria-haspopup="true"
+                    autocapitalize="none"
+                    autocomplete="off"
+                    autocorrect="off"
+                    class=""
+                    id="react-select-13-input"
+                    role="combobox"
+                    spellcheck="false"
+                    style="opacity: 1; width: 100%; grid-area: 1 / 2; min-width: 2px; border: 0px; margin: 0px; outline: 0; padding: 0px;"
+                    tabindex="0"
+                    type="text"
+                    value=""
+                  />
+                </div>
+              </div>
+              <div
+                class=" css-1wy0on6"
+              >
+                <span
+                  class=" css-1u9des2-indicatorSeparator"
+                />
+                <div
+                  aria-hidden="true"
+                  class=" css-1xc3v61-indicatorContainer"
+                >
+                  <svg
+                    aria-hidden="true"
+                    class="css-tj5bde-Svg"
+                    focusable="false"
+                    height="20"
+                    viewBox="0 0 20 20"
+                    width="20"
+                  >
+                    <path
+                      d="M4.516 7.548c0.436-0.446 1.043-0.481 1.576 0l3.908 3.747 3.908-3.747c0.533-0.481 1.141-0.446 1.574 0 0.436 0.445 0.408 1.197 0 1.615-0.406 0.418-4.695 4.502-4.695 4.502-0.217 0.223-0.502 0.335-0.787 0.335s-0.57-0.112-0.789-0.335c0 0-4.287-4.084-4.695-4.502s-0.436-1.17 0-1.615z"
+                    />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      class="mb-4 w-full"
+    >
+      <label
+        class="block text-sm font-medium text-gray-700"
+        for="subject"
+      >
+        Subject 
+        <span
+          class="text-red-500"
+        >
+          *
+        </span>
+      </label>
+      <input
+        class="mt-1 h-13 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+        id="subject"
+        name="subject"
+        type="text"
+        value=""
+      />
+    </div>
+    <div
+      class="mb-4 w-full"
+    >
+      <label
+        class="block text-sm font-medium text-gray-700"
+        for="innovationIdea"
+      >
+        What is your innovation idea?
+      </label>
+      <textarea
+        class="mt-1 min-h-24 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+        id="innovationIdea"
+        name="innovationIdea"
+      />
+    </div>
+    <div
+      class="mb-4 w-full"
+    >
+      <label
+        class="block text-sm font-medium text-gray-700"
+        for="problemDescription"
+      >
+        Describe the problem or opportunity? Why is it important to solve?
+      </label>
+      <textarea
+        class="mt-1 min-h-32 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+        id="problemDescription"
+        name="problemDescription"
+      />
+    </div>
+    <div
+      class="mb-6 w-full"
+    >
+      <label
+        class="block text-sm font-medium text-gray-700"
+        for="benefitDescription"
+      >
+        Describe the Benefit 
+        <span
+          class="text-red-500"
+        >
+          *
+        </span>
+      </label>
+      <textarea
+        class="h-24 mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm placeholder:text-sm sm:placeholder:text-xs"
+        id="benefitDescription"
+        name="benefitDescription"
+        placeholder="Describe the benefit from this idea. For example, financial saving, time saving, sustainability/environmental and/or wellbeing."
+      />
+    </div>
+    <div
+      class="flex justify-end gap-4"
+    >
+      <button
+        class="bg-AlburyCoral w-36 h-12 text-base text-AlburyNavy rounded shadow-buttonShadow font-bold undefined"
+      >
+        Cancel
+      </button>
+      <button
+        class="bg-AlburyAqua w-36 h-12 text-base text-AlburyNavy rounded shadow-buttonShadow font-bold undefined"
+      >
+        Submit
+      </button>
+    </div>
+  </div>
+</DocumentFragment>
+`;

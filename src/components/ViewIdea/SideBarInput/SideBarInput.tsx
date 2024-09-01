@@ -41,7 +41,7 @@ export function SideBarInput({
 }: SideBarInputProps) {
   let inputElement: ReactNode;
     
-  if (isEditable) {
+  if (isEditable && name !== "approvalDate" && name !== "approvalUserId" && name !== "generatedScore") {
     switch (type) {
       case "text":
         inputElement = (

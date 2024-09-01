@@ -6,6 +6,7 @@ import { PencilLineIcon, Save, Trash2, X as XIcon } from "lucide-react";
 import Modal, { ButtonProps } from "../Modal/Modal";
 import { useNavigate } from "react-router-dom";
 import Button from "../Button/Button";
+import IdeaHeader from "../IdeaHeader/IdeaHeader";
 
 /**
  * Renders a page for viewing an idea. The page includes a title, description, and optional fields for benefits, innovation metrics, key stakeholders, and strategy alignment.
@@ -107,64 +108,67 @@ export default function ViewIdea({
   };
 
   const buttons = isAdmin && (
-    <div className="flex flex-row-reverse gap-4">
-      {isEditing ? (
-        <>
-          <IconButton
-            icon={<Save />}
-            tooltip="Save Changes"
-            onClick={() => {
-              updateIdea(idea);
-              setIsEditing(false);
-            }}
-          />
-          <IconButton
-            icon={<XIcon />}
-            tooltip="Discard Changes"
-            onClick={() =>
-              showModal("Cancel", "Are you sure you want to cancel? All unsaved progress will be lost.", () => setIsEditing(false))
-            }
-          />
-          <Button
-            size="sm"
-            fontSize="sm"
-            onClick={() =>
-              showModal(
-                "Approve",
-                "Are you sure you want to approve this idea and save all progress? Once an idea has been approved, it will be visible to all users.",
-                () => {
-                  approveIdea(idea.id);
-                  updateIdea(idea);
-                  setIsEditing(false);
-                }
-              )
-            }
-          >
-            Approve Idea
-          </Button>
-        </>
-      ) : (
-        <>
-          <IconButton
-            icon={<Trash2 />}
-            tooltip="Delete Idea"
-            onClick={() =>
-              showModal(
-                "Delete",
-                "Are you sure you wish to permanently delete this idea? Please note this action cannot be undone.",
-                () => {
-                  deleteIdea(idea.id);
-                  // navigate("/");
-                }
-              )
-            }
-          />
-          <IconButton
-            icon={<PencilLineIcon />}
-            onClick={() => setIsEditing(true)}
-          />
-        </>
-      )}
+    <div className="grid grid-cols-2">
+      <div><IdeaHeader/></div>
+      <div className="flex flex-row-reverse gap-4">
+        {isEditing ? (
+          <>
+            <IconButton
+              icon={<Save />}
+              tooltip="Save Changes"
+              onClick={() => {
+                updateIdea(idea);
+                setIsEditing(false);
+              }}
+            />
+            <IconButton
+              icon={<XIcon />}
+              tooltip="Discard Changes"
+              onClick={() =>
+                showModal("Cancel", "Are you sure you want to cancel? All unsaved progress will be lost.", () => setIsEditing(false))
+              }
+            />
+            <Button
+              size="sm"
+              fontSize="sm"
+              onClick={() =>
+                showModal(
+                  "Approve",
+                  "Are you sure you want to approve this idea and save all progress? Once an idea has been approved, it will be visible to all users.",
+                  () => {
+                    approveIdea(idea.id);
+                    updateIdea(idea);
+                    setIsEditing(false);
+                  }
+                )
+              }
+            >
+              Approve Idea
+            </Button>
+          </>
+        ) : (
+          <>
+            <IconButton
+              icon={<Trash2 />}
+              tooltip="Delete Idea"
+              onClick={() =>
+                showModal(
+                  "Delete",
+                  "Are you sure you wish to permanently delete this idea? Please note this action cannot be undone.",
+                  () => {
+                    deleteIdea(idea.id);
+                    // navigate("/");
+                  }
+                )
+              }
+            />
+            <IconButton
+              icon={<PencilLineIcon />}
+              onClick={() => setIsEditing(true)}
+            />
+          </>
+        )}
+      </div>
     </div>
   );
 

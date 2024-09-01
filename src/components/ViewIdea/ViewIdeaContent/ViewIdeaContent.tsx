@@ -2,7 +2,7 @@ import { ReactNode } from "react";
 import { Title, SubTitle } from "../../Typography";
 import { SideBarElement } from "../SideBarElement/SideBarElement";
 import { ViewIdeaLayout } from "../ViewIdeaLayout/ViewIdeaLayout";
-import { Idea, Vote } from "../IdeaPreview";
+import { Idea, Vote } from "../ViewIdea";
 import IdeaVoteButtons from "../../IdeaHeader/IdeaVoteButtons/IdeaVoteButtons";
 
 //!todo: when types are added swap out for IDEA

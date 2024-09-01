@@ -2,7 +2,7 @@ import "@testing-library/jest-dom";
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { ViewIdeaContent } from "./ViewIdeaContent";
-import { Idea } from "../IdeaPreview";
+import { Idea } from "../ViewIdea";
 
 const mockIdea: Idea = {
   name: "Sample Idea",
@@ -40,6 +40,9 @@ describe("ViewIdeaContent", () => {
         isAdmin={false}
         comments={<div>Comments Here</div>}
         commentCount={5}
+         handleVote={() => {}}
+         userId=""
+         
       />
     );
 
@@ -56,7 +59,10 @@ describe("ViewIdeaContent", () => {
         isAdmin={true}
         comments={<div>Comments Here</div>}
         commentCount={5}
+        handleVote={() => {}}
+         userId=""
       />
+
     );
 
     expect(screen.getByText("Progress Update")).toBeInTheDocument();
@@ -73,6 +79,8 @@ describe("ViewIdeaContent", () => {
         isAdmin={false}
         comments={<div>Comments Here</div>}
         commentCount={5}
+        handleVote={() => {}}
+         userId=""
       />
     );
 

@@ -53,7 +53,8 @@ export default function ViewIdea({
     comments: [],
   });
 
-  const navigate = useNavigate();
+  //Todo once Routing is complete and idea is on a routed page
+  //const navigate = useNavigate();
 
   const [modalProps, setModalProps] = useState({
     showModal: false,

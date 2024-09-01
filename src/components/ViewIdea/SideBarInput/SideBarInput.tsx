@@ -4,7 +4,7 @@ import {
   CheckBoxSelect,
   SelectOption,
 } from "../../FormComponents/CheckBoxSelect/CheckBoxSelect";
-import { Idea } from "../IdeaPreview";
+import { Idea } from "../ViewIdea";
 
 /**
  * Side Bar Input
@@ -20,7 +20,8 @@ import { Idea } from "../IdeaPreview";
  */
 
 type SideBarInputProps = {
-  name: string;
+  //special carve-outs for nested properties that are read only.
+  name: keyof Idea|"approvalDate"|"approvalUserId"|"generatedScore";
   subtitle: string;
   content: Idea[keyof Idea];
   onChange: (field: keyof Idea, content: Idea[keyof Idea]) => void;
@@ -101,7 +102,18 @@ export function SideBarInput({
 
   else {
     //we need to check for if the content is a date, because reactnodes and dates do not get along well together apparently
-    inputElement = content instanceof Date ? content.toISOString().slice(0, 10) : content
+    inputElement = content instanceof Date ? (
+      content.toISOString().slice(0, 10)
+    ) : typeof content === "string" || typeof content === "number" ? (
+      content
+    ) : (
+      <div>
+        {content &&
+          Object.entries(content).map(([key, value]) => (
+            <p key={key}>{`${key}: ${value}`}</p>
+          ))}
+      </div>
+    );
   }
 
   return (

@@ -1,34 +1,42 @@
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import text from "./test.md?raw";
 import "github-markdown-css/github-markdown-light.css";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 function HelpMarkDown() {
-  // simple onload useeffect to read any md files in the md files dir and load them into strings for later rendering
-  useEffect(() => {
-    // get the file names in the ./md directory
-    const fileNames = import.meta.glob("./md/*.md", { as: "raw" });
-    let text = "";
-    // loop through the file names
-    for (const key in fileNames) {
-      // read the file
-      const file = fileNames[key];
-      // add it to the text variable
-      text += file;
-      console.log(file);
-      console.log(text);
-      console.log(key);
+  const [helpFiles, setHelpFiles] = useState<{ filename: string; content: string }[]>([]);
 
-    }
+  useEffect(() => {
+    // Dynamically import markdown files
+    const fileNames = import.meta.glob("./helpFiles/*.md", { as: "raw" });
+
+    const fetchHelpFiles = async () => {
+      const helpFiles = await Promise.all(
+        Object.entries(fileNames).map(async ([key, value]) => {
+          const filename = key.split("/").pop()!;
+          return { filename, content: await value() };
+        })
+      );
+      setHelpFiles(helpFiles);
+    };
+
+    fetchHelpFiles();
   }, []);
 
-
   return (
-    <div>
-      {/* Rest of app to go here */}
-      <div className="markdown-body">
-        <Markdown remarkPlugins={[remarkGfm]}>{text}</Markdown>
+    <div className="max-w-4xl p-4 mx-auto">
+      <h1 className="mb-6 text-4xl font-semibold">Help Topics</h1>
+      <div className="space-y-4 markdown-body">
+        {helpFiles.map((file) => (
+          <details key={file.filename} className="bg-white border border-gray-200 rounded-lg shadow-md">
+            <summary className="px-4 py-2 text-lg font-medium transition-colors bg-gray-100 cursor-pointer hover:bg-gray-200">
+              {file.filename.replace(/\.md$/, "")}
+            </summary>
+            <div className="px-4 py-2 prose-sm prose max-w-none">
+              <Markdown remarkPlugins={[remarkGfm]}>{file.content}</Markdown>
+            </div>
+          </details>
+        ))}
       </div>
     </div>
   );

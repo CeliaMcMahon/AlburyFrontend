@@ -17,30 +17,25 @@ import Text from "../Typography/Text";
 const Comment = ({
   id,
   name,
-  userId,
   timePosted,
   message,
 }: {
   id: string;
   name: string;
-  userId: string;
   timePosted: Date;
   message: string;
 }): ReactElement => {
 
-  //this div assumes that the accounts will be located in a specific branch - if this is to be added, update this to match the format!
-  //const referenceLink = "users/" + id;
-  //add to <a>: href={referenceLink}
 
   return (
-    <div key={id} className="p-6 box-border">
-      <div className="flex justify-start items-center space-x-40">
+    <div key={id} className="box-border p-6">
+      <div className="flex items-center justify-start space-x-40">
         <a className="underline">
           {name}
         </a>
         <TimeAgo datetime={timePosted} />
       </div>
-      <div className="text-left break-words text-sm py-1">
+      <div className="py-1 text-sm text-left break-words">
         <Text>{message}</Text>
       </div>
     </div>

@@ -44,7 +44,8 @@ describe("EditIdeaContent", () => {
         buttons={mockButtons}
         onInputChange={mockOnInputChange}
         comments={<div>Comment Section</div>}
-        commentCount={3}
+        commentCount={3} userId={""} 
+        handleVote={()=>{}}
       />
     );
 
@@ -63,7 +64,8 @@ describe("EditIdeaContent", () => {
         isAdmin={true}
         buttons={mockButtons}
         onInputChange={mockOnInputChange}
-      />
+        handleVote={() => { } } 
+        userId={""}      />
     );
 
     // Check for 'Additional Information' section
@@ -81,6 +83,8 @@ describe("EditIdeaContent", () => {
         isAdmin={false}
         buttons={mockButtons}
         onInputChange={mockOnInputChange}
+        handleVote={() => { } } 
+        userId={""}      
       />
     );
 

@@ -9,7 +9,7 @@ describe("SideBarInput", () => {
   it("renders correctly with 'text' type", () => {
     render(
       <SideBarInput
-        name="testName"
+        name="approval"
         subtitle="Test Subtitle"
         content="Test Content"
         onChange={onChangeMock}
@@ -21,7 +21,7 @@ describe("SideBarInput", () => {
     const input = screen.getByRole("textbox");
 
     fireEvent.change(input, { target: { value: "New Content" } });
-    expect(onChangeMock).toHaveBeenCalledWith("testName", "New Content");
+    expect(onChangeMock).toHaveBeenCalledWith("approval", "New Content");
   });
 
   it("renders correctly with 'select' type", () => {
@@ -32,7 +32,7 @@ describe("SideBarInput", () => {
 
     render(
       <SideBarInput
-        name="testSelect"
+        name="approval"
         subtitle="Select Subtitle"
         content="option1"
         onChange={onChangeMock}
@@ -46,7 +46,7 @@ describe("SideBarInput", () => {
     expect(select).toHaveValue("option1");
 
     fireEvent.change(select, { target: { value: "option2" } });
-    expect(onChangeMock).toHaveBeenCalledWith("testSelect", "option2");
+    expect(onChangeMock).toHaveBeenCalledWith("approval", "option2");
   });
 
   it("renders correctly with 'checkboxSelect' type", () => {
@@ -57,7 +57,7 @@ describe("SideBarInput", () => {
 
     render(
       <SideBarInput
-        name="testCheckboxSelect"
+        name="approval"
         subtitle="Checkbox Select Subtitle"
         content={["checkbox1"]}
         onChange={onChangeMock}
@@ -73,7 +73,7 @@ describe("SideBarInput", () => {
 
     render(
       <SideBarInput
-        name="testDate"
+        name="approval"
         subtitle="Date Subtitle"
         content={new Date()}
         onChange={onChangeMock}
@@ -90,7 +90,7 @@ describe("SideBarInput", () => {
 
     render(
       <SideBarInput
-        name="testNonEditable"
+        name="approval"
         subtitle="Non-editable Subtitle"
         content={testContent}
         onChange={onChangeMock}

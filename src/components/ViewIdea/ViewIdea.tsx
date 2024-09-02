@@ -4,7 +4,8 @@ import { ViewIdeaContent } from "./ViewIdeaContent/ViewIdeaContent";
 import IconButton from "../IconButton/IconButton";
 import { PencilLineIcon, Save, Trash2, X as XIcon } from "lucide-react";
 import Modal, { ButtonProps } from "../Modal/Modal";
-import { useNavigate } from "react-router-dom";
+// todo: when backend is in place, and routing complete re-enable 
+// import { useNavigate } from "react-router-dom";
 import Button from "../Button/Button";
 import IdeaHeader from "../IdeaHeader/IdeaHeader";
 

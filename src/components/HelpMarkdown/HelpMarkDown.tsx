@@ -8,7 +8,7 @@ function HelpMarkDown() {
 
   useEffect(() => {
     // Dynamically import markdown files
-    const fileNames = import.meta.glob("../../assets/HelpArticles/*.md", { as: "raw" });
+    const fileNames = import.meta.glob("../../assets/HelpArticles/*.md", { query: { raw: '' }, import: 'default' });
 
     const fetchHelpFiles = async () => {
       const helpFiles = await Promise.all(
@@ -17,7 +17,7 @@ function HelpMarkDown() {
           return { filename, content: await value() };
         })
       );
-      setHelpFiles(helpFiles);
+      setHelpFiles(helpFiles as { filename: string; content: string }[]);
     };
 
     fetchHelpFiles();

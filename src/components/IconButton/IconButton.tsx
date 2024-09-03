@@ -10,7 +10,7 @@ import React from "react";
  * @param {string} [props.size] - The size of the icon button. Possible values: "sm", "md" and "lg". Default is "md".
  * @param {boolean} [props.isVisible] - Whether the button is visible. Default is true. If set to false, the button isn't rendered.
  * @param {boolean} [props.isDisabled] - Whether or not the button is disabled. Default is false.
- * @param {ReactNode} [props.icon] - The icon used for the button. Default is set to Ban.
+ * @param {ReactElement} [props.icon] - The icon used for the button. Default is set to Ban.
  * @param {string} [tooltip] - The tooltip that appears next to the icon when hovering.
  * @param {ReactNode} [props.children] - The text to display next to the button.
  * @param {string} [props.textSize] - The size of the text. Possible values: "sm, "md" and "lg". Default is "md".
@@ -74,8 +74,10 @@ const IconButton = ({
       onClick={onClick}
     >
       {icon &&
-        React.cloneElement(icon , {
-          className: `${icon?.props.className} ${sizeClasses[size]}`,
+        React.cloneElement(icon as ReactElement, {
+          className: `${(icon as ReactElement).props.className || ""} ${
+            sizeClasses[size]
+          }`,
         })}
       {children && <span className={textClasses}>{children}</span>}
     </button>

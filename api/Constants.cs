@@ -14,5 +14,6 @@ public struct Constants
         public const string Cluster = "Cluster";
         public const string Toward2050 = "Toward2050";
         public const string SuccessPillar = "SuccessPillar";
+        public const string InnovationType = "InnovationType";
     }
 }

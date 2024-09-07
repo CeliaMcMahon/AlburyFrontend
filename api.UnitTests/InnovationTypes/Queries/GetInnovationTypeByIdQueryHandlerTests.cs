@@ -20,7 +20,7 @@ namespace Albury.InnovationTypes.Tests.Queries
             var expectedInnovationTypeId = Guid.NewGuid();
             var expectedInnovationType = new InnovationType(expectedInnovationTypeId, "Test InnovationType", true);
 
-            _mockRepository.Setup(r => r.GetAsync(expectedInnovationTypeId))
+            _mockRepository.Setup(r => r.GetByIdAsync(expectedInnovationTypeId))
                 .ReturnsAsync(expectedInnovationType);
 
             // Act
@@ -30,7 +30,7 @@ namespace Albury.InnovationTypes.Tests.Queries
             Assert.NotNull(result);
             Assert.Equal(expectedInnovationTypeId, result.Id);
             Assert.Equal(expectedInnovationType.Name, result.Name);
-            _mockRepository.Verify(r => r.GetAsync(expectedInnovationTypeId), Times.Once);
+            _mockRepository.Verify(r => r.GetByIdAsync(expectedInnovationTypeId), Times.Once);
         }
 
         [Fact]
@@ -39,7 +39,7 @@ namespace Albury.InnovationTypes.Tests.Queries
             // Arrange
             var invalidId = Guid.NewGuid();
 
-            _mockRepository.Setup(r => r.GetAsync(invalidId))
+            _mockRepository.Setup(r => r.GetByIdAsync(invalidId))
                 .ThrowsAsync(new NotFoundException($"InnovationType with id {invalidId} not found."));
 
             var query = new GetInnovationTypeByIdQuery(invalidId);
@@ -47,7 +47,7 @@ namespace Albury.InnovationTypes.Tests.Queries
             // Act & Assert
             await Assert.ThrowsAsync<NotFoundException>(() =>
                 _handler.Handle(query, CancellationToken.None));
-            _mockRepository.Verify(r => r.GetAsync(invalidId), Times.Once);
+            _mockRepository.Verify(r => r.GetByIdAsync(invalidId), Times.Once);
         }
     }
 }

@@ -6,19 +6,40 @@ using Microsoft.Extensions.Logging;
 
 namespace Albury.Function
 {
+    /// <summary>
+    /// Endpoints for innovationTypes.
+    /// </summary>
     public class InnovationTypeEndpoints
     {
+        /// <summary>
+        /// The logger.
+        /// </summary>
         private readonly ILogger<InnovationTypeEndpoints> _logger;
+        
+        /// <summary>
+        /// The sender.
+        /// </summary>
         private readonly ISender _sender;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="InnovationTypeEndpoints"/> class.
+        /// </summary>
+        /// <param name="logger"></param>
+        /// <param name="sender"></param>
         public InnovationTypeEndpoints(ILogger<InnovationTypeEndpoints> logger, ISender sender)
         {
             _logger = logger;
             _sender = sender;
         }
 
+        /// <summary>
+        /// Function to handle requests to the innovationTypes endpoint.
+        /// </summary>
+        /// <param name="req">Request object</param>
+        /// <param name="id">The unique identifier of the innovationType to retrieve.</param>
+        /// <returns>Result of executing the function.</returns>
         [Function("innovationTypes")]
-        public async Task<IActionResult> Run([HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "innovationTypes/{id:guid?}")] HttpRequest req, Guid? id)
+        public async Task<IActionResult> Run([HttpTrigger(AuthorizationLevel.Anonymous, "get", "post", Route = "innovationTypes/{id:guid?}")] HttpRequest req, Guid? id)
         {
             switch (req.Method)
             {

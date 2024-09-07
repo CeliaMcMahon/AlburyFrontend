@@ -1,4 +1,4 @@
-using Albury.Clusters;
+using Albury.Comments;
 using Newtonsoft.Json;
 
 namespace Albury.Ideas;
@@ -175,7 +175,7 @@ public class Idea : IResponseRepresentable<IdeaResponse>
 
         // Defaults for a new Idea.
         InnovationScore = 0;
-        Approval = new Approval(Guid.NewGuid(), false, null);
+        Approval = new Approval();
         Votes = new List<Vote>();
         Comments = new List<Comment>();
         KeyStakeholders = "";

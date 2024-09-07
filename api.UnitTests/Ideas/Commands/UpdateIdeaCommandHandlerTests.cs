@@ -49,7 +49,7 @@ public class UpdateIdeaCommandHandlerTests
             impactIds: command.ImpactIds
         );
 
-        _mockRepository.Setup(r => r.GetAsync(ideaId)).ReturnsAsync(existingIdea);
+        _mockRepository.Setup(r => r.GetByIdAsync(ideaId)).ReturnsAsync(existingIdea);
         _mockRepository.Setup(r => r.UpdateAsync(It.IsAny<Idea>())).Returns(Task.FromResult(existingIdea));
 
         // Act
@@ -58,7 +58,7 @@ public class UpdateIdeaCommandHandlerTests
         // Assert
         Assert.NotNull(result);
         Assert.IsType<IdeaResponse>(result);
-        _mockRepository.Verify(r => r.GetAsync(ideaId), Times.Once);
+        _mockRepository.Verify(r => r.GetByIdAsync(ideaId), Times.Once);
         _mockRepository.Verify(r => r.UpdateAsync(It.IsAny<Idea>()), Times.Once);
 
         // Verify that the Idea.Update method was called with correct parameters
@@ -101,7 +101,7 @@ public class UpdateIdeaCommandHandlerTests
             ImpactIds: new List<Guid> { Guid.NewGuid() }
         );
 
-        _mockRepository.Setup(r => r.GetAsync(ideaId)).ThrowsAsync(new Exception("Not found"));
+        _mockRepository.Setup(r => r.GetByIdAsync(ideaId)).ThrowsAsync(new Exception("Not found"));
 
         // Act & Assert
         await Assert.ThrowsAsync<NotFoundException>(() =>
@@ -144,7 +144,7 @@ public class UpdateIdeaCommandHandlerTests
         impactIds: command.ImpactIds
     );
 
-        _mockRepository.Setup(r => r.GetAsync(ideaId)).ReturnsAsync(existingIdea);
+        _mockRepository.Setup(r => r.GetByIdAsync(ideaId)).ReturnsAsync(existingIdea);
         _mockRepository.Setup(r => r.UpdateAsync(It.IsAny<Idea>())).ThrowsAsync(new Exception("Update failed"));
 
         // Act & Assert

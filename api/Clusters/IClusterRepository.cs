@@ -1,10 +1,11 @@
 using Albury.Clusters;
 
+/// <summary>
+/// Repository for clusters.
+/// </summary>
 public interface IClusterRepository
 {
-    Task<Cluster> CreateAsync(Cluster cluster);
-
-    Task<Cluster> GetAsync(Guid id);
+    Task<Cluster> GetByIdAsync(Guid id);
 
     Task<IEnumerable<Cluster>> GetAllAsync();
 }

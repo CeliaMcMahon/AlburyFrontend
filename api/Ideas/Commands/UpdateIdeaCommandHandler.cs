@@ -46,7 +46,7 @@ public class UpdateIdeaCommandHandler : IRequestHandler<UpdateIdeaCommand, IdeaR
         // Retrieve the existing idea from the repository
         try
         {
-            idea = await _repository.GetAsync(request.Id);
+            idea = await _repository.GetByIdAsync(request.Id);
         }
         catch (Exception ex)
         {

@@ -6,19 +6,40 @@ using Microsoft.Extensions.Logging;
 
 namespace Albury.Function
 {
+    /// <summary>
+    /// Endpoints for stages.
+    /// </summary>
     public class StageEndpoints
     {
+        /// <summary>
+        /// The logger.
+        /// </summary>
         private readonly ILogger<StageEndpoints> _logger;
+        
+        /// <summary>
+        /// The sender.
+        /// </summary>
         private readonly ISender _sender;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="StageEndpoints"/> class.
+        /// </summary>
+        /// <param name="logger"></param>
+        /// <param name="sender"></param>
         public StageEndpoints(ILogger<StageEndpoints> logger, ISender sender)
         {
             _logger = logger;
             _sender = sender;
         }
 
+        /// <summary>
+        /// Function to handle requests to the stages endpoint.
+        /// </summary>
+        /// <param name="req">Request object</param>
+        /// <param name="id">The unique identifier of the stage to retrieve.</param>
+        /// <returns>Result of executing the function.</returns>
         [Function("stages")]
-        public async Task<IActionResult> Run([HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "stages/{id:guid?}")] HttpRequest req, Guid? id)
+        public async Task<IActionResult> Run([HttpTrigger(AuthorizationLevel.Anonymous, "get", "post", Route = "stages/{id:guid?}")] HttpRequest req, Guid? id)
         {
             switch (req.Method)
             {

@@ -20,7 +20,7 @@ namespace Albury.Stages.Tests.Queries
             var expectedStageId = Guid.NewGuid();
             var expectedStage = new Stage(expectedStageId, "Test Stage", "#EAEAEA", true);
 
-            _mockRepository.Setup(r => r.GetAsync(expectedStageId))
+            _mockRepository.Setup(r => r.GetByIdAsync(expectedStageId))
                 .ReturnsAsync(expectedStage);
 
             // Act
@@ -30,7 +30,7 @@ namespace Albury.Stages.Tests.Queries
             Assert.NotNull(result);
             Assert.Equal(expectedStageId, result.Id);
             Assert.Equal(expectedStage.Name, result.Name);
-            _mockRepository.Verify(r => r.GetAsync(expectedStageId), Times.Once);
+            _mockRepository.Verify(r => r.GetByIdAsync(expectedStageId), Times.Once);
         }
 
         [Fact]
@@ -39,7 +39,7 @@ namespace Albury.Stages.Tests.Queries
             // Arrange
             var invalidId = Guid.NewGuid();
 
-            _mockRepository.Setup(r => r.GetAsync(invalidId))
+            _mockRepository.Setup(r => r.GetByIdAsync(invalidId))
                 .ThrowsAsync(new NotFoundException($"Stage with id {invalidId} not found."));
 
             var query = new GetStageByIdQuery(invalidId);
@@ -47,7 +47,7 @@ namespace Albury.Stages.Tests.Queries
             // Act & Assert
             await Assert.ThrowsAsync<NotFoundException>(() =>
                 _handler.Handle(query, CancellationToken.None));
-            _mockRepository.Verify(r => r.GetAsync(invalidId), Times.Once);
+            _mockRepository.Verify(r => r.GetByIdAsync(invalidId), Times.Once);
         }
     }
 }

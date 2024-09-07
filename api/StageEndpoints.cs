@@ -39,7 +39,7 @@ namespace Albury.Function
         /// <param name="id">The unique identifier of the stage to retrieve.</param>
         /// <returns>Result of executing the function.</returns>
         [Function("stages")]
-        public async Task<IActionResult> Run([HttpTrigger(AuthorizationLevel.Anonymous, "get", "post", Route = "stages/{id:guid?}")] HttpRequest req, Guid? id)
+        public async Task<IActionResult> Run([HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "stages/{id:guid?}")] HttpRequest req, Guid? id)
         {
             switch (req.Method)
             {

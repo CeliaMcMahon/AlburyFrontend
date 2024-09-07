@@ -39,7 +39,7 @@ namespace Albury.Function
         /// <param name="id">The unique identifier of the toward2050 to retrieve.</param>
         /// <returns>Result of executing the function.</returns>
         [Function("toward2050s")]
-        public async Task<IActionResult> Run([HttpTrigger(AuthorizationLevel.Anonymous, "get", "post", Route = "toward2050s/{id:guid?}")] HttpRequest req, Guid? id)
+        public async Task<IActionResult> Run([HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "toward2050s/{id:guid?}")] HttpRequest req, Guid? id)
         {
             switch (req.Method)
             {

@@ -39,7 +39,7 @@ namespace Albury.Function
         /// <param name="id">The unique identifier of the cluster to retrieve.</param>
         /// <returns>Result of executing the function.</returns>
         [Function("clusters")]
-        public async Task<IActionResult> Run([HttpTrigger(AuthorizationLevel.Anonymous, "get", "post", Route = "clusters/{id:guid?}")] HttpRequest req, Guid? id)
+        public async Task<IActionResult> Run([HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "clusters/{id:guid?}")] HttpRequest req, Guid? id)
         {
             switch (req.Method)
             {

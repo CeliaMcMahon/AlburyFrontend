@@ -12,5 +12,6 @@ public struct Constants
     {
         public const string Idea = "Idea";
         public const string Cluster = "Cluster";
+        public const string Toward2050 = "Toward2050";
     }
 }

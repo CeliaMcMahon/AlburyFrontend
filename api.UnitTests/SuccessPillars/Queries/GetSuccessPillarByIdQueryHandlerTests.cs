@@ -20,7 +20,7 @@ namespace Albury.SuccessPillars.Tests.Queries
             var expectedSuccessPillarId = Guid.NewGuid();
             var expectedSuccessPillar = new SuccessPillar(expectedSuccessPillarId, "Test SuccessPillar", true);
 
-            _mockRepository.Setup(r => r.GetAsync(expectedSuccessPillarId))
+            _mockRepository.Setup(r => r.GetByIdAsync(expectedSuccessPillarId))
                 .ReturnsAsync(expectedSuccessPillar);
 
             // Act
@@ -30,7 +30,7 @@ namespace Albury.SuccessPillars.Tests.Queries
             Assert.NotNull(result);
             Assert.Equal(expectedSuccessPillarId, result.Id);
             Assert.Equal(expectedSuccessPillar.Name, result.Name);
-            _mockRepository.Verify(r => r.GetAsync(expectedSuccessPillarId), Times.Once);
+            _mockRepository.Verify(r => r.GetByIdAsync(expectedSuccessPillarId), Times.Once);
         }
 
         [Fact]
@@ -39,7 +39,7 @@ namespace Albury.SuccessPillars.Tests.Queries
             // Arrange
             var invalidId = Guid.NewGuid();
 
-            _mockRepository.Setup(r => r.GetAsync(invalidId))
+            _mockRepository.Setup(r => r.GetByIdAsync(invalidId))
                 .ThrowsAsync(new NotFoundException($"SuccessPillar with id {invalidId} not found."));
 
             var query = new GetSuccessPillarByIdQuery(invalidId);
@@ -47,7 +47,7 @@ namespace Albury.SuccessPillars.Tests.Queries
             // Act & Assert
             await Assert.ThrowsAsync<NotFoundException>(() =>
                 _handler.Handle(query, CancellationToken.None));
-            _mockRepository.Verify(r => r.GetAsync(invalidId), Times.Once);
+            _mockRepository.Verify(r => r.GetByIdAsync(invalidId), Times.Once);
         }
     }
 }

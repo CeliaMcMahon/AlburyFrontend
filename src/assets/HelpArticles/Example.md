@@ -6,7 +6,7 @@
 
 _image coming soon_
 
-## Step 2 Click on the "Sumit Your Idea" Button
+## Step 2 Click on the "Submit Your Idea" Button
 
 On to the right hand side of the ideas page click on the Submit Your Idea button, this will open a form for you to complete.
 

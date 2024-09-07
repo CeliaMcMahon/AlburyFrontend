@@ -20,7 +20,7 @@ namespace Albury.Toward2050s.Tests.Queries
             var expectedToward2050Id = Guid.NewGuid();
             var expectedToward2050 = new Toward2050(expectedToward2050Id, "Test Toward2050", true);
 
-            _mockRepository.Setup(r => r.GetAsync(expectedToward2050Id))
+            _mockRepository.Setup(r => r.GetByIdAsync(expectedToward2050Id))
                 .ReturnsAsync(expectedToward2050);
 
             // Act
@@ -30,7 +30,7 @@ namespace Albury.Toward2050s.Tests.Queries
             Assert.NotNull(result);
             Assert.Equal(expectedToward2050Id, result.Id);
             Assert.Equal(expectedToward2050.Name, result.Name);
-            _mockRepository.Verify(r => r.GetAsync(expectedToward2050Id), Times.Once);
+            _mockRepository.Verify(r => r.GetByIdAsync(expectedToward2050Id), Times.Once);
         }
 
         [Fact]
@@ -39,7 +39,7 @@ namespace Albury.Toward2050s.Tests.Queries
             // Arrange
             var invalidId = Guid.NewGuid();
 
-            _mockRepository.Setup(r => r.GetAsync(invalidId))
+            _mockRepository.Setup(r => r.GetByIdAsync(invalidId))
                 .ThrowsAsync(new NotFoundException($"Toward2050 with id {invalidId} not found."));
 
             var query = new GetToward2050ByIdQuery(invalidId);
@@ -47,7 +47,7 @@ namespace Albury.Toward2050s.Tests.Queries
             // Act & Assert
             await Assert.ThrowsAsync<NotFoundException>(() =>
                 _handler.Handle(query, CancellationToken.None));
-            _mockRepository.Verify(r => r.GetAsync(invalidId), Times.Once);
+            _mockRepository.Verify(r => r.GetByIdAsync(invalidId), Times.Once);
         }
     }
 }

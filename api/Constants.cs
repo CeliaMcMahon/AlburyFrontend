@@ -1,0 +1,17 @@
+public struct Constants
+{
+    /// <summary>
+    /// CosmosDB database name.
+    /// </summary>
+    public const string DatabaseName = "AlburyInnovationDB";
+
+    /// <summary>
+    /// Container names for the CosmosDB database.
+    /// </summary>
+    public struct ContainerNames
+    {
+        public const string Idea = "Idea";
+        public const string Cluster = "Cluster";
+        public const string Toward2050 = "Toward2050";
+    }
+}

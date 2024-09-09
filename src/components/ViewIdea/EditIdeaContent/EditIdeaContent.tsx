@@ -59,12 +59,14 @@ export function EditIdeaContent({
             <SubTitle>Progress Update</SubTitle>
             <textarea
               value={idea.progressUpdate ?? ""}
+              placeholder="Write your answer..."
               onChange={(e) => onInputChange("progressUpdate", e.target.value)}
               className="w-full p-2 border border-gray-300 rounded-sm focus:border-blue-500 focus:outline-none resize-y min-h-[100px]"
             />
             <SubTitle>Innovation Metric</SubTitle>
             <textarea
               value={idea.innovationMetric ?? ""}
+              placeholder="Write your answer..."
               onChange={(e) =>
                 onInputChange("innovationMetric", e.target.value)
               }
@@ -73,12 +75,14 @@ export function EditIdeaContent({
             <SubTitle>Key Stakeholders</SubTitle>
             <textarea
               value={idea.keyStakeholders ?? ""}
+              placeholder="Write your answer..."
               onChange={(e) => onInputChange("keyStakeholders", e.target.value)}
               className="w-full p-2 border border-gray-300 rounded-sm focus:border-blue-500 focus:outline-none resize-y min-h-[100px]"
             />
             <SubTitle>Strategy Alignment</SubTitle>
             <textarea
               value={idea.strategyAlignment ?? ""}
+              placeholder="Write your answer..."
               onChange={(e) =>
                 onInputChange("strategyAlignment", e.target.value)
               }
@@ -92,11 +96,7 @@ export function EditIdeaContent({
 
   const sideBarContent = (
     <>
-     <IdeaVoteButtons upVotes={idea.votes.filter((id)=>{id.voteStatus>1}).length} downVotes={idea.votes.filter((id)=>{id.voteStatus<1}).length} ideaScore={idea.innovationScore+(//
-    // sum of all votes
-   idea.votes.reduce((acc,curr)=>{return acc+curr.voteStatus},0)
-      
-     )} hasUpvoted={!!idea.votes.find((id)=>{id.userId===userId && id.voteStatus>1})} hasDownVoted={!!idea.votes.find((id)=>{id.userId===userId && id.voteStatus>1})}  onUpVote={()=>{handleVote({ideaId: idea.id, userId: userId, voteStatus: 1}as Vote)}} onDownVote={()=>{handleVote({ideaId: idea.id, userId: userId, voteStatus: -1}as Vote)}} showIdeaScore={isAdmin}/>
+     <IdeaVoteButtons upVotes={idea.votes.filter((id)=>{id.voteStatus>1}).length} downVotes={idea.votes.filter((id)=>{id.voteStatus<1}).length} ideaScore={idea.innovationScore} hasUpvoted={!!idea.votes.find((id)=>{id.userId===userId && id.voteStatus>1})} hasDownVoted={!!idea.votes.find((id)=>{id.userId===userId && id.voteStatus>1})}  onUpVote={()=>{handleVote({ideaId: idea.id, userId: userId, voteStatus: 1}as Vote)}} onDownVote={()=>{handleVote({ideaId: idea.id, userId: userId, voteStatus: -1}as Vote)}} showIdeaScore={isAdmin}/>
       <SideBarInput
         name="userId"
         subtitle="Posted By"
@@ -181,7 +181,11 @@ export function EditIdeaContent({
         name="generatedScore"
         subtitle="Generated Score"
         type="text"
-        content={idea.innovationScore.toString()}
+        content={idea.innovationScore+(//
+          // sum of all votes
+         idea.votes.reduce((acc,curr)=>{return acc+curr.voteStatus},0)
+            
+  )}
         onChange={onInputChange}
         isEditable={false}
       />

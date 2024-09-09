@@ -92,7 +92,11 @@ export function EditIdeaContent({
 
   const sideBarContent = (
     <>
-     <IdeaVoteButtons upVotes={idea.votes.filter((id)=>{id.voteStatus>1}).length} downVotes={idea.votes.filter((id)=>{id.voteStatus<1}).length} ideaScore={0} hasUpvoted={!!idea.votes.find((id)=>{id.userId===userId && id.voteStatus>1})} hasDownVoted={!!idea.votes.find((id)=>{id.userId===userId && id.voteStatus>1})}  onUpVote={()=>{handleVote({ideaId: idea.id, userId: userId, voteStatus: 1}as Vote)}} onDownVote={()=>{handleVote({ideaId: idea.id, userId: userId, voteStatus: -1}as Vote)}} showIdeaScore={isAdmin}/>
+     <IdeaVoteButtons upVotes={idea.votes.filter((id)=>{id.voteStatus>1}).length} downVotes={idea.votes.filter((id)=>{id.voteStatus<1}).length} ideaScore={idea.innovationScore+(//
+    // sum of all votes
+   idea.votes.reduce((acc,curr)=>{return acc+curr.voteStatus},0)
+      
+     )} hasUpvoted={!!idea.votes.find((id)=>{id.userId===userId && id.voteStatus>1})} hasDownVoted={!!idea.votes.find((id)=>{id.userId===userId && id.voteStatus>1})}  onUpVote={()=>{handleVote({ideaId: idea.id, userId: userId, voteStatus: 1}as Vote)}} onDownVote={()=>{handleVote({ideaId: idea.id, userId: userId, voteStatus: -1}as Vote)}} showIdeaScore={isAdmin}/>
       <SideBarInput
         name="userId"
         subtitle="Posted By"
@@ -143,11 +147,11 @@ export function EditIdeaContent({
       />
       <SideBarInput
         name="stageId"
-        subtitle="Current State"
+        subtitle="Current Stage"
         type="select"
         content={idea.stageId}
         onChange={onInputChange}
-        options={[{ value: "", label: "Select Current State" }]}
+        options={[{ value: "", label: "Select Current Stage" }]}
       />
       <SideBarInput
         name="innovationMetric"
@@ -192,7 +196,8 @@ export function EditIdeaContent({
         name="approvalUserId"
         subtitle="Approved By"
         type="text"
-        content={idea.approval.userId ?? "-"}
+        // Todo implement on backend
+        content={idea.approval.userId==="" ?  "-" : idea.approval.userId ?? "-"}
         onChange={onInputChange}
         isEditable={false}
       />
@@ -200,7 +205,7 @@ export function EditIdeaContent({
         name="approvalDate"
         subtitle="Approval Date"
         type="date"
-        content={idea.approval.id ? new Date(idea.approval.id) : undefined}
+        content={idea.approval.id ? new Date(idea.approval.createdDate) : undefined}
         onChange={onInputChange}
         isEditable={false}
       />

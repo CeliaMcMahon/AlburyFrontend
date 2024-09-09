@@ -4,14 +4,14 @@ import { ViewIdeaContent } from "./ViewIdeaContent/ViewIdeaContent";
 import IconButton from "../IconButton/IconButton";
 import { PencilLineIcon, Save, Trash2, X as XIcon } from "lucide-react";
 import Modal, { ButtonProps } from "../Modal/Modal";
-// todo: when backend is in place, and routing complete re-enable 
+// todo: when backend is in place, and routing complete re-enable
 // import { useNavigate } from "react-router-dom";
 import Button from "../Button/Button";
 import IdeaHeader from "../IdeaHeader/IdeaHeader";
 
 /**
  * Renders a page for viewing an idea. The page includes a title, description, and optional fields for benefits, innovation metrics, key stakeholders, and strategy alignment.
- * 
+ *
  * @param {boolean} isAdmin - Indicates if the user has admin rights. Admins can edit the email field, while non-admins cannot.
  * @param {ReactNode} [comments] - Optional comments react node to be rendered on the page.
  * @param {number} [commentCount] - Optional comment count to be displayed on the page.
@@ -44,13 +44,18 @@ export default function ViewIdea({
       "Lorem ipsum odor amet, consectetuer adipiscing elit. Mus vestibulum dui felis vulputate tortor. Dis quis bibendum scelerisque ultrices quam litora. Egestas nulla ridiculus inceptos nibh mollis eleifend imperdiet fringilla. Facilisi diam praesent nisl porta nulla accumsan luctus turpis. Tempor quam interdum integer egestas urna montes nulla. Enim aptent facilisi duis vitae fames nec. Leo sit egestas vitae adipiscing ornare sollicitudin. Montes enim duis feugiat dictum penatibus eleifend malesuada orci. Nunc volutpat gravida suscipit ultricies vitae habitant?",
     strategyAlignment:
       "Lorem ipsum odor amet, consectetuer adipiscing elit. Mus vestibulum dui felis vulputate tortor. Dis quis bibendum scelerisque ultrices quam litora. Egestas nulla ridiculus inceptos nibh mollis eleifend imperdiet fringilla. Facilisi diam praesent nisl porta nulla accumsan luctus turpis. Tempor quam interdum integer egestas urna montes nulla. Enim aptent facilisi duis vitae fames nec. Leo sit egestas vitae adipiscing ornare sollicitudin. Montes enim duis feugiat dictum penatibus eleifend malesuada orci. Nunc volutpat gravida suscipit ultricies vitae habitant?",
-   
+
     createdDate: new Date(),
     innovationScore: 0,
     towards2050Ids: [],
     successPillarIds: [],
     impactIds: [],
-    approval: { id: "", isApproved: false, userId: "", createdDate: new Date() },
+    approval: {
+      id: "asdoajsodajodasiod",
+      isApproved: false,
+      userId: "",
+      createdDate: new Date(),
+    },
     votes: [],
     comments: [],
   });
@@ -69,9 +74,8 @@ export default function ViewIdea({
   const updateIdea = (idea: Idea) => console.log("Updating Idea", idea);
   const deleteIdea = (ideaId: string) => console.log("Deleting Idea", ideaId);
   const approveIdea = (ideaId: string) => console.log("Approving Idea", ideaId);
-  const handleVote = (vote: Vote) => console.log("Voting on Idea",  vote);
-  const userId = "asdasjdioajodjaosidjaos"
-  
+  const handleVote = (vote: Vote) => console.log("Voting on Idea", vote);
+  const userId = "asdasjdioajodjaosidjaos";
 
   // Function to handle form changes
   const onFormChange = (field: keyof Idea, value: Idea[keyof Idea]) => {
@@ -79,7 +83,9 @@ export default function ViewIdea({
   };
 
   // Modal button generators
-  const generateModalButtons: (confirmCallback: () => void) => ButtonProps[] = (confirmCallback: () => void) => [
+  const generateModalButtons: (confirmCallback: () => void) => ButtonProps[] = (
+    confirmCallback: () => void
+  ) => [
     {
       buttonText: "Cancel",
       buttonColor: "bg-AlburyCoral",
@@ -99,7 +105,11 @@ export default function ViewIdea({
     },
   ];
 
-  const showModal = (header: string, body: string, confirmCallback: () => void) => {
+  const showModal = (
+    header: string,
+    body: string,
+    confirmCallback: () => void
+  ) => {
     setModalProps({
       showModal: true,
       header,
@@ -108,68 +118,84 @@ export default function ViewIdea({
     });
   };
 
-  const buttons = isAdmin && (
-    <div className="grid grid-cols-2">
-      <div><IdeaHeader/></div>
-      <div className="flex flex-row-reverse gap-4">
-        {isEditing ? (
-          <>
-            <IconButton
-              icon={<Save />}
-              tooltip="Save Changes"
-              onClick={() => {
-                updateIdea(idea);
-                setIsEditing(false);
-              }}
-            />
-            <IconButton
-              icon={<XIcon />}
-              tooltip="Discard Changes"
-              onClick={() =>
-                showModal("Cancel", "Are you sure you want to cancel? All unsaved progress will be lost.", () => setIsEditing(false))
-              }
-            />
-            <Button
-              size="sm"
-              fontSize="sm"
-              onClick={() =>
-                showModal(
-                  "Approve",
-                  "Are you sure you want to approve this idea and save all progress? Once an idea has been approved, it will be visible to all users.",
-                  () => {
-                    approveIdea(idea.id);
+  const buttons = (
+    <div className="flex justify-between py-2">
+      <div>
+        <IdeaHeader />
+      </div>
+      {isAdmin && (
+        <div className="grid items-stretch justify-end">
+          <div className="flex gap-4 ">
+            {isEditing ? (
+              <>
+               <Button
+                  size="sm"
+                  fontSize="sm"
+                  onClick={() =>
+                    showModal(
+                      "Approve",
+                      "Are you sure you want to approve this idea and save all progress? Once an idea has been approved, it will be visible to all users.",
+                      () => {
+                        approveIdea(idea.id);
+                        updateIdea(idea);
+                        setIsEditing(false);
+                      }
+                    )
+                  }
+                >
+                  Approve Idea
+                </Button>
+              
+              <IconButton
+                  icon={<XIcon />}
+                  tooltip="Discard Changes"
+                  onClick={() =>
+                    showModal(
+                      "Cancel",
+                      "Are you sure you want to cancel? All unsaved progress will be lost.",
+                      () => setIsEditing(false)
+                    )
+                  }
+                />
+                <IconButton
+                  icon={<Save />}
+                  tooltip="Save Changes"
+                  onClick={() => {
                     updateIdea(idea);
                     setIsEditing(false);
+                  }}
+                />
+            
+               
+                
+              </>
+            ) : (
+              <>
+               
+                <IconButton
+                  icon={<PencilLineIcon />}
+                  onClick={() => setIsEditing(true)}
+                />
+                 <IconButton
+                  icon={<Trash2 />}
+                  tooltip="Delete Idea"
+                  onClick={() =>
+                    showModal(
+                      "Delete",
+                      "Are you sure you wish to permanently delete this idea? Please note this action cannot be undone.",
+                      () => {
+                        deleteIdea(idea.id);
+                        // navigate("/");
+                      }
+                    )
                   }
-                )
-              }
-            >
-              Approve Idea
-            </Button>
-          </>
-        ) : (
-          <>
-            <IconButton
-              icon={<Trash2 />}
-              tooltip="Delete Idea"
-              onClick={() =>
-                showModal(
-                  "Delete",
-                  "Are you sure you wish to permanently delete this idea? Please note this action cannot be undone.",
-                  () => {
-                    deleteIdea(idea.id);
-                    // navigate("/");
-                  }
-                )
-              }
-            />
-            <IconButton
-              icon={<PencilLineIcon />}
-              onClick={() => setIsEditing(true)}
-            />
-          </>
-        )}
-      </div>
+                />
+              </>
+              
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 
@@ -177,9 +203,24 @@ export default function ViewIdea({
     <>
       <Modal {...modalProps} />
       {isEditing ? (
-        <EditIdeaContent idea={idea} isAdmin={isAdmin} onInputChange={onFormChange} buttons={buttons} handleVote={handleVote} userId={userId} />
+        <EditIdeaContent
+          idea={idea}
+          isAdmin={isAdmin}
+          onInputChange={onFormChange}
+          buttons={buttons}
+          handleVote={handleVote}
+          userId={userId}
+        />
       ) : (
-        <ViewIdeaContent idea={idea} isAdmin={isAdmin} comments={comments} commentCount={commentCount} buttons={buttons}  handleVote={handleVote} userId={userId}/>
+        <ViewIdeaContent
+          idea={idea}
+          isAdmin={isAdmin}
+          comments={comments}
+          commentCount={commentCount}
+          buttons={buttons}
+          handleVote={handleVote}
+          userId={userId}
+        />
       )}
     </>
   );
@@ -230,4 +271,3 @@ export type Idea = {
   comments: Comment[];
   userId?: string;
 };
-

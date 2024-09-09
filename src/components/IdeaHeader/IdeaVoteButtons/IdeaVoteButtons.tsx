@@ -46,7 +46,7 @@ const IdeaVoteButtons = ({
   return (
     <div
       className={`flex gap-5 align-right ${
-        !showIdeaScore ? "justify-start gap-10" : "justify-between"
+        !showIdeaScore ? "justify-start gap-[33%]" : "justify-between"
       }`}
     >
       <div className="flex items-center gap-1 font-bold">

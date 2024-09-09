@@ -21,13 +21,13 @@ export function ViewIdeaContent({
   comments: ReactNode;
   commentCount?: number;
   userId: string;
-  handleVote: (vote:Vote) => void;
+  handleVote: (vote: Vote) => void;
 }) {
   const mainColumnContent = (
     <div className="flex flex-col gap-5">
       <div className="flex flex-col gap-2">
         {buttons}
-
+        
         <Title>{idea?.name}</Title>
         <div className="whitespace-pre-wrap resize-y max-h-1/4">
           {idea?.description}
@@ -65,28 +65,75 @@ export function ViewIdeaContent({
     </div>
   );
   const sideBarContent = (
-
     <>
-      <IdeaVoteButtons upVotes={idea.votes.filter((id)=>{id.voteStatus>1}).length} downVotes={idea.votes.filter((id)=>{id.voteStatus<1}).length} ideaScore={0} hasUpvoted={!!idea.votes.find((id)=>{id.userId===userId && id.voteStatus>1})} hasDownVoted={!!idea.votes.find((id)=>{id.userId===userId && id.voteStatus>1})}  onUpVote={()=>{handleVote({ideaId: idea.id, userId: userId, voteStatus: 1}as Vote)}} onDownVote={()=>{handleVote({ideaId: idea.id, userId: userId, voteStatus: -1}as Vote)}} showIdeaScore={isAdmin}/>
+      <IdeaVoteButtons
+        upVotes={
+          idea.votes.filter((id) => {
+            id.voteStatus > 1;
+          }).length
+        }
+        downVotes={
+          idea.votes.filter((id) => {
+            id.voteStatus < 1;
+          }).length
+        }
+        ideaScore={0}
+        hasUpvoted={
+          !!idea.votes.find((id) => {
+            id.userId === userId && id.voteStatus > 1;
+          })
+        }
+        hasDownVoted={
+          !!idea.votes.find((id) => {
+            id.userId === userId && id.voteStatus > 1;
+          })
+        }
+        onUpVote={() => {
+          handleVote({
+            ideaId: idea.id,
+            userId: userId,
+            voteStatus: 1,
+          } as Vote);
+        }}
+        onDownVote={() => {
+          handleVote({
+            ideaId: idea.id,
+            userId: userId,
+            voteStatus: -1,
+          } as Vote);
+        }}
+        showIdeaScore={isAdmin}
+      />
 
-      <SideBarElement content={idea?.userId ?? "-"} subtitle="Posted By " />
+    <SideBarElement content={idea?.userId ?? "-"} subtitle="Posted By " />
       <SideBarElement
-        content={idea?.createdDate?.toISOString().slice(0, 10)}
+        content={idea?.createdDate?.toLocaleDateString() ?? "-"}
         subtitle="Posted on"
       />
-      <SideBarElement content={idea?.towards2050Ids} subtitle="Toward 2050" />
+      <SideBarElement 
+        // Todo: this needs to change on backend install.
+      content={idea?.towards2050Ids.length ? idea?.towards2050Ids : "-"} subtitle="Toward 2050" />
       <SideBarElement
-        content={idea?.successPillarIds ?? "-"}
+        // Todo: this needs to change on backend install.
+        content={idea?.successPillarIds.length ? idea?.successPillarIds :  "-"}
         subtitle="Success Pillars"
       />
-      <SideBarElement content={idea?.impactIds ?? "-"} subtitle="Impact" />
+      <SideBarElement
+        // Todo: this needs to change on backend install.
+        content={idea?.impactIds.length > 0 ? idea?.impactIds : "-"}
+        subtitle="Impact"
+      />
       <SideBarElement
         content={idea?.ideatorClusterId ?? "-"}
         subtitle="Cluster (Ideator)"
-        hidden={!isAdmin} 
+        hidden={!isAdmin}
       />
-      <SideBarElement content={idea?.stageId ?? "-"} subtitle="Current State" hidden={!isAdmin} />
-      <SideBarElement      
+      <SideBarElement
+        content={idea?.stageId ?? "-"}
+        subtitle="Current State"
+        hidden={!isAdmin}
+      />
+      <SideBarElement
         content={idea?.innovationTypeId ?? "-"}
         subtitle="Type Of Innovation"
         hidden={!isAdmin}
@@ -101,19 +148,24 @@ export function ViewIdeaContent({
         subtitle="Innovation Score"
         hidden={!isAdmin}
       />
-      <SideBarElement content={0} subtitle="Generated Score"  hidden={!isAdmin}  />
       <SideBarElement
-        content={idea?.panelDate?.toISOString().slice(0, 10) ?? "-"}
+        content={0}
+        subtitle="Generated Score"
+        hidden={!isAdmin}
+      />
+      <SideBarElement
+        content={idea?.panelDate?.toLocaleDateString() ?? "TBA"}
         subtitle="Panel Date"
         hidden={!isAdmin}
       />
       <SideBarElement
-        content={idea?.approval?.userId ?? "-"}
+        // Todo: this needs to change on backend install.
+        content={idea?.approval?.userId === "" ? " -" : idea?.approval?.userId}
         subtitle="Approved By"
         hidden={!isAdmin}
       />
       <SideBarElement
-        content={idea?.approval?.userId ?? "-"}
+        content={idea?.approval?.createdDate.toLocaleDateString() ?? "-"}
         subtitle="Approval Date"
         hidden={!isAdmin}
       />

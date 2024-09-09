@@ -7,7 +7,7 @@ import { ReactNode } from "react";
 
 export function SubTitle({ children }: { children: ReactNode }) {
   return (
-    <div className="text-xl font-bold text-black">{children}</div>
+    <div className="text-base font-bold text-black">{children}</div>
   );
 }
 

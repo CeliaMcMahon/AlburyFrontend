@@ -40,7 +40,8 @@ export function SideBarInput({
   isEditable = true,
 }: SideBarInputProps) {
   let inputElement: ReactNode;
-    
+      
+ 
   if (isEditable && name !== "approvalDate" && name !== "approvalUserId" && name !== "generatedScore") {
     switch (type) {
       case "text":
@@ -103,7 +104,7 @@ export function SideBarInput({
   else {
     //we need to check for if the content is a date, because reactnodes and dates do not get along well together apparently
     inputElement = content instanceof Date ? (
-      content.toISOString().slice(0, 10)
+      content.toLocaleDateString()
     ) : typeof content === "string" || typeof content === "number" ? (
       content
     ) : (

@@ -18,7 +18,7 @@ export function ViewIdeaLayout({
       <div className="flex flex-col md:gap-x-14 md:grid md:grid-cols-[1fr_350px]">
         <div className="flex flex-col col-span-1 gap-2 p-10">
           {mainColumnContent}
-          {comments && commentCount && <Title>Comments({commentCount})</Title>}
+          {comments &&  <Title>Comments {commentCount?"("+commentCount+")":""}</Title>}
           {comments}
         </div>
         <div className="grid flex-grow-0 grid-cols-2 gap-2 p-10 md:min-h-screen max-h-fit gap-y-2 md:pt-10 md:px-5 md:flex md:flex-col md:gap-5 md:col-span-1 bg-AlburyAqua md:p-3">

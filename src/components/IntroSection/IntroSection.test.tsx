@@ -1,6 +1,6 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import "@testing-library/jest-dom";
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect } from "vitest";
 import IntroSection from "./IntroSection";
 
 describe("IntroSection Component", () => {
@@ -12,10 +12,6 @@ describe("IntroSection Component", () => {
   it("renders the submit button", () => {
     render(<IntroSection>Text</IntroSection>);
     expect(screen.getByRole("button")).toBeInTheDocument();
-  });
-
-  it("runs the onClick when the button is clicked", () => {
-    //??
   });
 
   it("matches snapshot", () => {

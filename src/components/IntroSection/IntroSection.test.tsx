@@ -15,7 +15,7 @@ describe("IntroSection Component", () => {
   });
 
   it("runs the onClick when the button is clicked", () => {
-    //??????
+    //??
   });
 
   it("matches snapshot", () => {

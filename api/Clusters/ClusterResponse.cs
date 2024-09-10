@@ -1,0 +1,1 @@
+public record ClusterResponse(Guid Id, string Name, bool IsActive);

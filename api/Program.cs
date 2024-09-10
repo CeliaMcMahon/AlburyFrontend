@@ -1,14 +1,31 @@
 using Microsoft.Azure.Functions.Worker;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.DependencyInjection;
+using Albury.Ideas;
+using Albury.Middleware;
+using Microsoft.Azure.Cosmos;
 
 var host = new HostBuilder()
-    .ConfigureFunctionsWebApplication()
-    .ConfigureServices(services =>
+    .ConfigureFunctionsWebApplication(builder =>
     {
+        builder.UseMiddleware<ExceptionHandlingMiddleware>();
+    })
+    .ConfigureServices((context, services) =>
+    {
+        var config = context.Configuration;
+        var cosmosClient = new CosmosClient(config["COSMOS_ENDPOINT"], config["COSMOS_PRIMARY_KEY"]);
+
+        // Dependency Injection.
         services.AddApplicationInsightsTelemetryWorkerService();
         services.ConfigureFunctionsApplicationInsights();
+        services.AddMediatR(cfg =>
+        {
+            cfg.RegisterServicesFromAssemblyContaining<Program>();
+        });
+        services.AddSingleton(cosmosClient);
+        services.AddScoped<IIdeaRepository, CosmosIdeaRepository>();
+        services.AddScoped<IClusterRepository, CosmosClusterRepository>();
     })
     .Build();
 
-host.Run();
+await host.RunAsync();

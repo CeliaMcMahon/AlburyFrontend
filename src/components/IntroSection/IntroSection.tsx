@@ -8,16 +8,30 @@ import Text from "../Typography/Text";
  *
  * @param {Object} props - The component properties.
  * @param {string} props.children - The introduction text.
+ * @param {string} [props.textSize] - The size of the text. Possible values: "sm" and "lg". Default is "sm".
+ * @returns {ReactElement} - The rendered introduction section.
  */
-const IntroSection = ({ children }: { children: string }): ReactElement => {
+const IntroSection = ({
+  children,
+  textSize = "sm",
+}: {
+  children: string;
+  textSize?: "sm" | "lg";
+}): ReactElement => {
   //handleClick - Takes the user to the idea submission page
   const handleClick = () => {
     //implement when idea page exists
   };
 
+  //Define different sizes for the text
+  const textSizeClasses = {
+    sm: "text-base",
+    lg: "text-lg",
+  };
+
   return (
     <div className="flex items-start w-full">
-      <div className="pr-48">
+      <div className={`${textSizeClasses[textSize]} pr-48 `}>
         <Text>{children}</Text>
       </div>
       <Button onClick={handleClick} className="min-w-56 ">

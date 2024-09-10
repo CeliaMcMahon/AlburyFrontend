@@ -14,6 +14,12 @@ describe("IntroSection Component", () => {
     expect(screen.getByRole("button")).toBeInTheDocument();
   });
 
+  it("applies the correct size class to the text", () => {
+    render(<IntroSection textSize="lg">Test Text</IntroSection>)
+    const textElement = screen.getByText("Test Text");
+    expect(textElement.parentElement).toHaveClass("text-lg");//size class for 'lg'
+  });
+
   it("matches snapshot", () => {
     const { container } = render(<IntroSection>Text</IntroSection>);
     expect(container).toMatchSnapshot();

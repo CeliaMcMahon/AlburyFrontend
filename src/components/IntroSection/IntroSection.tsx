@@ -1,4 +1,4 @@
-import { ReactElement } from "react";
+import { ReactElement, ReactNode } from "react";
 import Button from "../Button/Button";
 import Text from "../Typography/Text";
 
@@ -7,7 +7,7 @@ import Text from "../Typography/Text";
  * Renders introduction text and an idea submission button
  *
  * @param {Object} props - The component properties.
- * @param {string} props.children - The introduction text.
+ * @param {ReactNode} props.children - The introduction text.
  * @param {string} [props.textSize] - The size of the text. Possible values: "sm" and "lg". Default is "sm".
  * @returns {ReactElement} - The rendered introduction section.
  */
@@ -15,12 +15,12 @@ const IntroSection = ({
   children,
   textSize = "sm",
 }: {
-  children: string;
+  children: ReactNode;
   textSize?: "sm" | "lg";
 }): ReactElement => {
   //handleClick - Takes the user to the idea submission page
   const handleClick = () => {
-    //implement when idea page exists
+    //TODO: implement when idea page exists
   };
 
   //Define different sizes for the text

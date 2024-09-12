@@ -25,7 +25,7 @@ type SideBarInputProps = {
   subtitle: string;
   content: Idea[keyof Idea];
   onChange: (field: keyof Idea, content: Idea[keyof Idea]) => void;
-  type: "text" | "select" | "checkboxSelect" | "date";
+  type: "text" | "select" | "checkboxSelect" | "date"|"number";
   options?: { value: string; label: string }[];
   isEditable?: boolean;
 };
@@ -48,7 +48,7 @@ export function SideBarInput({
         inputElement = (
           <input
             type="text"
-            content={content as string}
+            value={content as string}
             onChange={(event) => onChange(name, event.target.value)}
             className="w-full p-2 border border-gray-300 rounded-sm focus:border-blue-500 focus:outline-none"
           />
@@ -58,7 +58,7 @@ export function SideBarInput({
       case "select":
         inputElement = (
           <select
-            content={content as string}
+            value={content as string}
             onChange={(event) => onChange(name, event.target.value)}
             className="w-full p-2 border border-gray-300 rounded-sm focus:border-blue-500 focus:outline-none"
           >
@@ -70,6 +70,19 @@ export function SideBarInput({
           </select>
         );
         break;
+
+      case "number":  
+        console.log(content);
+        inputElement = (
+          <input
+            type="number"
+            value={content as number}
+            onChange={(event) => onChange(name, event.target.value)}
+            className="w-full p-2 border border-gray-300 rounded-sm focus:border-blue-500 focus:outline-none"
+          />
+        );
+        break;
+        
 
       case "checkboxSelect":
         inputElement = (
@@ -89,7 +102,7 @@ export function SideBarInput({
         inputElement = (
           <input
             type="date"
-            content={(content as Date)?.toISOString().slice(0, 10)}
+            value={(content as Date)?.toISOString().slice(0, 10)}
             onChange={(event) => onChange(name, new Date(event.target.value))}
             className="w-full p-2 border border-gray-300 rounded-sm focus:border-blue-500 focus:outline-none"
           />

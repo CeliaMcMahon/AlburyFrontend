@@ -30,13 +30,13 @@ export function ViewIdeaContent({
         
         <Title>{idea?.name}</Title>
         <div className="whitespace-pre-wrap resize-y max-h-1/4">
-          {idea?.description??"-"}
+          {idea?.description?idea?.description:"-"}
         </div>
       </div>
       <div className="flex flex-col gap-2 justify">
         <Title>Benefit</Title>
         <div className="whitespace-pre-wrap resize-y max-h-1/4">
-          {idea?.benefit??"-"}
+          {idea?.benefit?idea?.description:"-"}
         </div>
       </div>
       {isAdmin && (
@@ -45,19 +45,19 @@ export function ViewIdeaContent({
           <div className="flex flex-col gap-2">
             <SubTitle>Progress Update</SubTitle>
             <div className="whitespace-pre-wrap resize-y">
-              {idea?.progressUpdate ?? "-"}
+              {idea?.progressUpdate ? idea.progressUpdate : "-"}
             </div>
             <SubTitle>Innovation Metric</SubTitle>
             <div className="whitespace-pre-wrap resize-y">
-              {idea?.innovationMetric ?? "-"}
+              {idea?.innovationMetric ? idea.innovationMetric : "-"}
             </div>
             <SubTitle>Key Stakeholders</SubTitle>
             <div className="whitespace-pre-wrap resize-y">
-              {idea?.keyStakeholders ?? "-"}
+              {idea?.keyStakeholders ? idea.keyStakeholders : "-"}
             </div>
             <SubTitle>Strategy Alignment</SubTitle>
             <div className="whitespace-pre-wrap resize-y">
-              {idea?.strategyAlignment ?? "-"}
+              {idea?.strategyAlignment ? idea.strategyAlignment : "-"}
             </div>
           </div>
         </>
@@ -124,27 +124,27 @@ export function ViewIdeaContent({
         subtitle="Impact"
       />
       <SideBarElement
-        content={idea?.ideatorClusterId ?? "-"}
+        content={idea?.ideatorClusterId ? idea?.ideatorClusterId : "-"}
         subtitle="Cluster (Ideator)"
         hidden={!isAdmin}
       />
       <SideBarElement
-        content={idea?.stageId ?? "-"}
+        content={idea?.stageId ? idea?.stageId : "-"}
         subtitle="Current State"
         hidden={!isAdmin}
       />
       <SideBarElement
-        content={idea?.innovationTypeId ?? "-"}
+        content={idea?.innovationTypeId ? idea?.innovationTypeId : "-"}
         subtitle="Type Of Innovation"
         hidden={!isAdmin}
       />
       <SideBarElement
-        content={idea?.assignedClusterId ?? "-"}
+        content={idea?.assignedClusterId ? idea?.assignedClusterId : "-"}
         subtitle="Cluster (Assigned)"
         hidden={!isAdmin}
       />
       <SideBarElement
-        content={idea?.innovationScore ?? "-"}
+        content={idea?.innovationScore ? idea?.innovationScore : "-"}
         subtitle="Innovation Score"
         hidden={!isAdmin}
       />

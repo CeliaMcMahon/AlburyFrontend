@@ -35,12 +35,14 @@ export function EditIdeaContent({
             type="text"
             value={idea.name}
             onChange={(e) => onInputChange("name", e.target.value)}
+            placeholder="Write your answer..."
             className="w-full p-2 border border-gray-300 rounded-sm focus:border-blue-500 focus:outline-none"
           />
         </Title>
         <textarea
           value={idea.description}
           onChange={(e) => onInputChange("description", e.target.value)}
+          placeholder="Write your answer..."
           className="w-full p-2 border border-gray-300 rounded-sm focus:border-blue-500 focus:outline-none resize-y min-h-[100px]"
         />
       </div>
@@ -48,6 +50,7 @@ export function EditIdeaContent({
         <Title>Benefit</Title>
         <textarea
           value={idea.benefit}
+          placeholder="Write your answer..."
           onChange={(e) => onInputChange("benefit", e.target.value)}
           className="w-full p-4 border border-gray-300 rounded-sm focus:border-blue-500 focus:outline-none resize-y min-h-[250px]"
         />
@@ -171,9 +174,9 @@ export function EditIdeaContent({
       />
       <SideBarInput
         name="innovationScore"
-        subtitle="Innovation Score"
-        type="text"
-        content={idea.innovationScore}
+        subtitle="Innovation Score asasdasdasd" 
+        type="number"
+        content={idea.innovationScore ?? 0}
         onChange={onInputChange}
         options={[{ value: "", label: "Select Innovation Score" }]}
       />
@@ -181,7 +184,7 @@ export function EditIdeaContent({
         name="generatedScore"
         subtitle="Generated Score"
         type="text"
-        content={idea.innovationScore+(//
+        content={+idea.innovationScore+(//
           // sum of all votes
          idea.votes.reduce((acc,curr)=>{return acc+curr.voteStatus},0)
             

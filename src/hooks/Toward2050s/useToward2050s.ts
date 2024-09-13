@@ -4,7 +4,7 @@ import { fetchToward2050Query } from "./queries/fetchToward2050sQuery";
 
 interface UseToward2050Result {
   // Array of fetched Toward2050 documents, or undefined if not yet loaded.
-  documents?: Toward2050[];
+  toward2050s?: Toward2050[];
   // Indicates whether the documents are currently being fetched.
   isLoading: boolean;
   // Indicates whether an error occurred during fetching.
@@ -19,7 +19,7 @@ interface UseToward2050Result {
  */
 export function useToward2050(): UseToward2050Result {
   const {
-    data: documents,
+    data: toward2050s,
     isLoading,
     isError,
     error,
@@ -32,7 +32,7 @@ export function useToward2050(): UseToward2050Result {
 
   // Return the state of the query
   return {
-    documents,
+    toward2050s,
     isLoading,
     isError,
     error,

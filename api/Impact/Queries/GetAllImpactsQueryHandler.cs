@@ -1,0 +1,43 @@
+using Albury.Impact;
+using MediatR;
+
+/// <summary>
+/// Handles the retrieval of all Impacts in the Albury system.
+/// This class implements IRequestHandler to process GetAllImpactsQuery requests,
+/// integrating with MediatR for query handling as part of the CQRS pattern.
+/// </summary>
+public class GetAllImpactsQueryHandler : IRequestHandler<GetAllImpactsQuery, IEnumerable<ImpactResponse>>
+{
+  /// <summary>
+  /// Repository for acessing Impact entities in the data store.
+  /// </summary>
+  private readonly IImpactRepository _impactRepository;
+
+  /// <summary>
+  /// Initialises a new instance of the GetAllImpactsQueryHandler class.
+  /// </summary>
+  /// <param name="impactRepository">The IImpactRepository used for data access operations, injected via dependency injection.</param>
+  public GetAllImpactsQueryHandler(IImpactRepository impactRepository)
+  {
+    _impactRepository = impactRepository;
+  }
+
+  /// <summary>
+  /// Handles the GetAllImpactsQuery by retrieving all Impact entities from the repository
+  /// and convering them to ImpactResponse objects.
+  /// </summary>
+  /// <param name="request">The GetAllImpactsQuery instance triggering this handler. In this case, it doesn't contain any parameters.</param>
+  /// <param name="cancellationToken">A CancellationToken that can be used to cancel the operation if necessary.</param>
+  /// <returns>
+  /// A Task that represents the asynchronous operation, containing an IEnumerable<ImpactResponse>
+  /// which represents all the Impact in the system.
+  /// </returns>
+  public async Task<IEnumerable<ImpactResponse>> Handle(GetAllImpactsQuery request, CancellationToken cancellationToken)
+  {
+    // Retrieve all impact from the repository
+    var impact = await _impactRepository.GetAllAsync();
+
+    // Convert each Impact entitiy to an ImpactResponse
+    return impact.Select(c => new ImpactResponse(c.Id, c.Name, c.IsVisible));
+  }
+}

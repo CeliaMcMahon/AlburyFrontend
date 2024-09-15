@@ -4,7 +4,7 @@ import { NavBar } from "../../NavBar/NavBar";
 export default function Layout() {
   return (
     <>
-      <div className="w-full border-b border-gray-300 h-1/5">
+      <header className="w-full border-b border-gray-300 h-1/5">
         <NavBar
           icon={
             <svg
@@ -43,10 +43,10 @@ export default function Layout() {
           ]}
           
         />
-      </div>
-      <div className="w-full p-4 h-4/5">
+      </header>
+      <main className="w-full p-4 h-4/5">
         <Outlet />
-      </div>
+      </main>
     </>
   );
 }

@@ -3,29 +3,20 @@ import { useIdeas } from "../../hooks/Ideas/useIdeas";
 import IdeaCardSkeleton from "../IdeaCardSkeleton/IdeaCardSkeleton";
 import IdeaCard from "../IdeaCard/IdeaCard";
 import Text from "../Typography/Text";
+import useUser from "../../hooks/user/useUser";
 
 interface IdeaListProps extends ComponentProps<"div"> {
-  // The number of loading skeletons to display while the component is fetching ideas.
   loadingSkeletonCount?: number;
 }
 
-/**
- * Enum representing the sort order of ideas.
- */
 enum SortOrder {
-  Newest,
-  Oldest,
-  MostVotes,
-  HighestScore,
-  Stage,
+  Newest = "Newest",
+  Oldest = "Oldest",
+  MostVotes = "MostVotes",
+  HighestScore = "HighestScore",
+  Stage = "Stage",
 }
 
-/**
- * Component that displays a list of ideas.
- *
- * @param {IdeaListProps} props - The component props.
- * @returns {JSX.Element} A list of ideas or loading skeletons.
- */
 export function IdeaList({
   className,
   loadingSkeletonCount = 5,
@@ -33,25 +24,39 @@ export function IdeaList({
   const { ideas, isLoading, isError } = useIdeas();
   const [sortOrder, setSortOrder] = useState<SortOrder>(SortOrder.Newest);
   const [showRejected, setShowRejected] = useState(false);
-  const outerClassName = `flex flex-col gap-2 ${className ? className : ""}`;
+  const outerClassName = `flex flex-col gap-2 ${className || ""}`;
+  const { isAdmin } = useUser();
 
   const sortedIdeas = useMemo(() => {
-    if (!ideas) {
-      return [];
-    }
-    return ideas?.sort((a, b) => {
+    if (!ideas) return [];
+
+    const filteredIdeas = showRejected
+      ? ideas
+      : ideas.filter((idea) => idea.approval.isApproved);
+
+    return filteredIdeas.sort((a, b) => {
       switch (sortOrder) {
         case SortOrder.Newest:
-          return new Date(b.createdDate).getTime() - new Date(a.createdDate).getTime();
+          return (
+            new Date(b.createdDate).getTime() -
+            new Date(a.createdDate).getTime()
+          );
         case SortOrder.Oldest:
-          return new Date(a.createdDate).getTime() - new Date(b.createdDate).getTime();
+          return (
+            new Date(a.createdDate).getTime() -
+            new Date(b.createdDate).getTime()
+          );
         case SortOrder.MostVotes:
           return b.votes.length - a.votes.length;
+        case SortOrder.HighestScore:
+          return b.innovationScore - a.innovationScore;
+        case SortOrder.Stage:
+          return 0;
         default:
           return 0;
       }
-    })
-  }, [ideas, sortOrder]);
+    });
+  }, [ideas, sortOrder, showRejected]);
 
   if (isLoading) {
     return (
@@ -64,40 +69,61 @@ export function IdeaList({
   }
 
   if (isError) {
-    // Placeholder. TODO: Should be replaced with a proper error handling component or redirect to error page when built.
-    return <div>Error</div>;
+    return <div>Error loading ideas</div>;
   }
 
   const handleOnClick = () => {
-    // TODO: Implement navigation to idea detail page.
     console.log("Idea Clicked");
   };
 
+  console.log(sortedIdeas);
 
   return (
     <div className={outerClassName}>
       <div className="flex flex-row justify-between">
         <div className="flex flex-row gap-4 justify-center items-center">
-          <input id="show-rejected" type="checkbox" className="w-6 h-6" checked={showRejected} onChange={() => setShowRejected(!showRejected)} />
-          <label htmlFor="show-rejected"><Text>Show Rejected</Text></label>
+          <input
+            id="show-rejected"
+            type="checkbox"
+            role="checkbox"
+            className="w-6 h-6"
+            checked={showRejected}
+            onChange={() => setShowRejected(!showRejected)}
+          />
+          <label htmlFor="show-rejected">
+            <Text>Show Rejected</Text>
+          </label>
         </div>
-        <select>
-          <option value={SortOrder.Newest} onClick={() => setSortOrder(SortOrder.Newest)}>Newest</option>
-          <option value={SortOrder.Oldest} onClick={() => setSortOrder(SortOrder.Oldest)}>Oldest</option>
-          <option value={SortOrder.MostVotes} onClick={() => setSortOrder(SortOrder.MostVotes)}>Most Votes</option>
+        <select
+          className="text-black"
+          onChange={(e) => setSortOrder(e.target.value as SortOrder)}
+        >
+          <option className="text-inherit" value={SortOrder.Newest}>
+            Newest
+          </option>
+          <option value={SortOrder.Oldest}>Oldest</option>
+          <option value={SortOrder.MostVotes}>Most Votes</option>
+          {isAdmin && (
+            <option value={SortOrder.HighestScore}>Highest Score</option>
+          )}
+          {isAdmin && <option value={SortOrder.Stage}>Stage</option>}
         </select>
       </div>
-      {sortedIdeas?.map((idea) => (
-        <IdeaCard
-          key={idea.id}
-          title={idea.name}
-          body={idea.description}
-          upvotes={idea.votes.filter((vote) => vote.voteStatus === 1).length}
-          downVotes={idea.votes.filter((vote) => vote.voteStatus === -1).length}
-          commentCount={idea.comments.length}
-          onClick={() => handleOnClick()}
-        />
-      ))}
+      <div data-testid="idea-wrapper">
+        {sortedIdeas.map((idea) => (
+          <IdeaCard
+            key={idea.id}
+            title={idea.name}
+            body={idea.description}
+            upvotes={idea.votes.filter((vote) => vote.voteStatus === 1).length}
+            downVotes={
+              idea.votes.filter((vote) => vote.voteStatus === -1).length
+            }
+            commentCount={idea.comments.length}
+            onClick={handleOnClick}
+          />
+        ))}
+      </div>
     </div>
   );
 }

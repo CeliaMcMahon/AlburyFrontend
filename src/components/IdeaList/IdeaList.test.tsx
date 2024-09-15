@@ -36,10 +36,16 @@ const testIdeas = [
     impactIds: null,
     approval: {
       id: "00000000-0000-0000-0000-000000000000",
-      isApproved: false,
+      isApproved: true,
       userId: null,
     },
-    votes: [],
+    votes: [
+      {
+        id: "00000000-0000-0000-0000-000000000000",
+        userId: "00000000-0000-0000-0000-000000000000",
+        voteStatus: 1,
+      },
+    ],
     comments: [],
     userId: null,
   },
@@ -64,10 +70,16 @@ const testIdeas = [
     impactIds: null,
     approval: {
       id: "00000000-0000-0000-0000-000000000000",
-      isApproved: false,
+      isApproved: true,
       userId: null,
     },
-    votes: [],
+    votes: [
+      {
+        id: "00000000-0000-0000-0000-000000000000",
+        userId: "00000000-0000-0000-0000-000000000000",
+        voteStatus: 1,
+      },
+    ],
     comments: [],
     userId: null,
   },
@@ -152,7 +164,7 @@ describe("IdeaList", () => {
     render(<IdeaList />, { wrapper: createWrapper() });
 
     // TODO: Should be updated depending on the error handling implementation
-    expect(await screen.findByText("Error")).toBeTruthy();
+    expect(await screen.findByText("Error loading ideas")).toBeTruthy();
   });
 
   it("renders loading state initially", async () => {
@@ -164,6 +176,18 @@ describe("IdeaList", () => {
 
   it("renders list of ideas", async () => {
     render(<IdeaList />, { wrapper: createWrapper() });
+
+    const e1 = await screen.findAllByText("Test Idea 1");
+    const e2 = await screen.findAllByText("Test Idea 2");
+
+    expect(e1).toBeTruthy();
+    expect(e2).toBeTruthy();
+  });
+
+  it("renders unapproved ideas when showRejected is checked", async () => {
+    render(<IdeaList />, { wrapper: createWrapper() });
+    const showRejectedCheckbox = await screen.findByLabelText("Show Rejected");
+    showRejectedCheckbox.click();
 
     const e1 = await screen.findAllByText("Test Idea 1");
     const e2 = await screen.findAllByText("Test Idea 2");

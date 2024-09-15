@@ -12,6 +12,16 @@ import { IdeaList } from "./IdeaList";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { setupServer } from "msw/node";
 import { http, HttpResponse } from "msw";
+import "@testing-library/jest-dom/vitest";
+import { act } from "react";
+import { MockedFunction } from "vitest";
+
+vi.mock("../../hooks/user/useUser", () => ({
+  useUser: vi.fn(),
+  default: vi.fn(),
+}));
+
+import useUser from "../../hooks/user/useUser";
 
 // Test ideas
 const testIdeas = [
@@ -26,7 +36,7 @@ const testIdeas = [
     strategyAlignment: "",
     panelDate: null,
     createdDate: "2024-01-01",
-    innovationScore: 0,
+    innovationScore: 10,
     assignedClusterId: null,
     ideatorClusterId: "00000000-0000-0000-0000-000000000000",
     stageId: "00000000-0000-0000-0000-000000000000",
@@ -59,7 +69,7 @@ const testIdeas = [
     keyStakeholders: "",
     strategyAlignment: "",
     panelDate: null,
-    createdDate: "2024-01-01",
+    createdDate: "2024-01-02",
     innovationScore: 0,
     assignedClusterId: null,
     ideatorClusterId: "00000000-0000-0000-0000-000000000000",
@@ -93,7 +103,7 @@ const testIdeas = [
     keyStakeholders: "",
     strategyAlignment: "",
     panelDate: null,
-    createdDate: "2024-01-01",
+    createdDate: "2024-01-03",
     innovationScore: 0,
     assignedClusterId: null,
     ideatorClusterId: "00000000-0000-0000-0000-000000000000",
@@ -112,6 +122,12 @@ const testIdeas = [
     userId: null,
   },
 ];
+
+vi.mock("../../hooks/useUser", () => ({
+  useUser: vi.fn(),
+}));
+
+const mockedUseUser = useUser as MockedFunction<typeof useUser>;
 
 // Create a new QueryClient for each test
 const createTestQueryClient = () =>
@@ -144,6 +160,11 @@ describe("IdeaList", () => {
   beforeEach(() => {
     vi.useRealTimers();
     server.listen();
+    vi.resetAllMocks();
+
+    mockedUseUser.mockReturnValue({
+      isAdmin: false,
+    });
   });
 
   afterEach(() => {
@@ -213,6 +234,76 @@ describe("IdeaList", () => {
 
     const skeletonContainer = screen.getByTestId("loading-skeleton");
     expect(skeletonContainer.children.length).toBe(3);
+  });
+
+  it("sorts by newest", async () => {
+    render(<IdeaList />, { wrapper: createWrapper() });
+    const select = await screen.findByRole("combobox");
+    act(() => {
+      fireEvent.change(select, { target: { value: "Newest" } });
+    });
+    expect(select).toHaveValue("Newest");
+    const ideas = await screen.findByTestId("idea-wrapper");
+    expect(ideas.children[0]).toHaveTextContent("Test Idea 2");
+    expect(ideas.children[1]).toHaveTextContent("Test Idea 1");
+  });
+
+  it("sorts by oldest", async () => {
+    render(<IdeaList />, { wrapper: createWrapper() });
+    const select = await screen.findByRole("combobox");
+    act(() => {
+      fireEvent.change(select, { target: { value: "Oldest" } });
+    });
+    expect(select).toHaveValue("Oldest");
+    const ideas = await screen.findByTestId("idea-wrapper");
+    expect(ideas.children[0]).toHaveTextContent("Test Idea 1");
+    expect(ideas.children[1]).toHaveTextContent("Test Idea 2");
+  });
+
+  it("sorts by most votes", async () => {
+    render(<IdeaList />, { wrapper: createWrapper() });
+    const select = await screen.findByRole("combobox");
+    act(() => {
+      fireEvent.change(select, { target: { value: "MostVotes" } });
+    });
+    expect(select).toHaveValue("MostVotes");
+    const ideas = await screen.findByTestId("idea-wrapper");
+    expect(ideas.children[0]).toHaveTextContent("Test Idea 1");
+    expect(ideas.children[1]).toHaveTextContent("Test Idea 2");
+  });
+
+  it("sorts by highest score", async () => {
+    mockedUseUser.mockReturnValue({
+      isAdmin: true,
+    });
+    render(<IdeaList />, { wrapper: createWrapper() });
+    const select = await screen.findByRole("combobox");
+    act(() => {
+      fireEvent.change(select, { target: { value: "HighestScore" } });
+    });
+    expect(select).toHaveValue("HighestScore");
+    const ideas = await screen.findByTestId("idea-wrapper");
+    expect(ideas.children[0]).toHaveTextContent("Test Idea 1");
+    expect(ideas.children[1]).toHaveTextContent("Test Idea 2");
+  });
+
+  it("renders admin controls when user is admin", async () => {
+    mockedUseUser.mockReturnValue({
+      isAdmin: true,
+    });
+    render(<IdeaList />, { wrapper: createWrapper() });
+    const select = await screen.findByRole("combobox");
+    const options = select.querySelectorAll("option");
+
+    expect(options).toHaveLength(5);
+  });
+
+  it("does not render admin controls when user is not admin", async () => {
+    render(<IdeaList />, { wrapper: createWrapper() });
+    const select = await screen.findByRole("combobox");
+    const options = select.querySelectorAll("option");
+
+    expect(options).toHaveLength(3);
   });
 
   it("matches snapshot", () => {

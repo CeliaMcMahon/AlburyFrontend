@@ -31,7 +31,7 @@ export type Idea = {
   innovationScore: number;
   assignedClusterId?: string;
   ideatorClusterId?: string;
-  stageId?: string;
+  stageId: string;
   innovationTypeId?: string;
   towards2050Ids: string[];
   successPillarIds: string[];

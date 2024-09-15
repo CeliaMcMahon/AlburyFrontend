@@ -39,7 +39,7 @@ namespace Albury.Function
     /// <param name="id">The unique identifier of the impact to retrieve.</param>
     /// <returns>Result of executing the function.</returns>
     [Function("impact")]
-    public async Task<IActionResult> Run([HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "impact/{id.guid?}")] HttpRequest req, Guid? id)
+    public async Task<IActionResult> Run([HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "impact/{id:guid?}")] HttpRequest req, Guid? id)
     {
       switch (req.Method)
       {

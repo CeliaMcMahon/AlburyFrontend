@@ -76,8 +76,6 @@ export function IdeaList({
     console.log("Idea Clicked");
   };
 
-  console.log(sortedIdeas);
-
   return (
     <div className={outerClassName}>
       <div className="flex flex-row justify-between">

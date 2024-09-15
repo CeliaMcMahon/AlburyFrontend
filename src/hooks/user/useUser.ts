@@ -1,5 +1,7 @@
-export default function useUser() {
+export function useUser() {
   return {
     isAdmin: true,
   };
 }
+
+export default useUser;

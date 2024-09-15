@@ -54,9 +54,14 @@ public class VoteOnIdeaCommandHandler : IRequestHandler<VoteOnIdeaCommand, IdeaR
                 throw new NotFoundException($"Idea with id {request.IdeaId} not found.");
             }
         }
-        catch (Exception ex)
+        catch (NotFoundException) // Explicitly catch NotFoundException for null idea case
         {
-            throw new NotFoundException($"Error fetching idea with id {request.IdeaId}.", ex);
+            throw;
+        }
+        catch (Exception) // Catch any other repository/database exceptions and let middleware handle it
+        {
+            // Let the middleware handle the rest (500 Internal Server Error)
+            throw;
         }
 
         // Add or update the vote within the Idea

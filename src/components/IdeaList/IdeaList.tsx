@@ -51,7 +51,7 @@ export function IdeaList({
         case SortOrder.HighestScore:
           return b.innovationScore - a.innovationScore;
         case SortOrder.Stage:
-          return 0;
+          return a.stageId.localeCompare(b.stageId);
         default:
           return 0;
       }

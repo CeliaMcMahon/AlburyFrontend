@@ -1,4 +1,4 @@
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { submitVote } from "./mutations/submitVote";
 import { Vote } from "../../types";
 
@@ -22,10 +22,18 @@ interface UseSubmitVoteResult {
  * @returns {UseSubmitVoteResult} An object containing the mutation function (voteOnIdea) and mutation state.
  */
 export function useSubmitVote(): UseSubmitVoteResult {
+  const queryClient = useQueryClient(); // Initialize query client
+
   const { mutate, isPending, isError, error, data } = useMutation<Vote, Error, { ideaId: string, userId: string, voteStatus: number }>({
     mutationFn: submitVote,
+    onSuccess: (data, variables) => {
+      // Invalidate the query for the specific idea to refresh it with the new data
+      queryClient.invalidateQueries({ queryKey: ["idea", variables.ideaId] });
+      
+      // Keeping `data` here for future use cases if needed
+      console.log('Vote result:', data);
+    },
   });
-
   // Wrap mutate to accept three parameters and pass them as an object
   const voteOnIdea = (ideaId: string, userId: string, voteStatus: number) => {
     mutate({ ideaId, userId, voteStatus }); // Package the arguments as a single object

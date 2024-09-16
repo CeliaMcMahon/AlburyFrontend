@@ -107,7 +107,7 @@ export function IdeaList({
           {isAdmin && <option value={SortOrder.Stage}>Stage</option>}
         </select>
       </div>
-      <div data-testid="idea-wrapper">
+      <div data-testid="idea-wrapper" className="flex flex-col gap-2">
         {sortedIdeas.map((idea) => (
           <IdeaCard
             key={idea.id}

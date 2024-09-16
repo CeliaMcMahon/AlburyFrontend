@@ -3,6 +3,7 @@ using Microsoft.Azure.Functions.Worker.Middleware;
 using Microsoft.Azure.Functions.Worker.Http;
 using System.Net;
 using System.Text.Json;
+using Microsoft.Extensions.Logging;
 
 namespace Albury.Middleware;
 
@@ -11,6 +12,13 @@ namespace Albury.Middleware;
 /// </summary>
 class ExceptionHandlingMiddleware : IFunctionsWorkerMiddleware
 {
+    private readonly ILogger<ExceptionHandlingMiddleware> _logger;
+
+    public ExceptionHandlingMiddleware(ILogger<ExceptionHandlingMiddleware> logger)
+    {
+        _logger = logger;
+    }
+
     /// <summary>
     /// Invokes the middleware.
     /// </summary>
@@ -25,7 +33,7 @@ class ExceptionHandlingMiddleware : IFunctionsWorkerMiddleware
         catch (Exception ex)
         {
             var httpReqData = await context.GetHttpRequestDataAsync();
-
+            _logger.LogError(ex, "An exception occurred during the request.");
             // If the request data is not null, create a response with the appropriate status code.
             // If it is null, we aren't in a HTTP function, which is unlikely to happen in this application.
             if (httpReqData is not null)

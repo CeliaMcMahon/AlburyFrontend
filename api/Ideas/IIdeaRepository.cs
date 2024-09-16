@@ -9,8 +9,6 @@ public interface IIdeaRepository
 
     Task<IEnumerable<Idea>> GetAllAsync();
 
-    Task<Idea> GetAsync(Guid id);
-
     Task<Idea> UpdateAsync(Idea idea);
 
     Task<Idea> GetByIdAsync(Guid id);

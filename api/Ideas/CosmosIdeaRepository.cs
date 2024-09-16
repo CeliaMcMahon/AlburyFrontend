@@ -15,12 +15,12 @@ public class CosmosIdeaRepository : IIdeaRepository
     /// <summary>
     /// The name of the Cosmos DB database containing the Ideas container.
     /// </summary>
-    private const string databaseName = "AlburyInnovationDB";
+    private const string databaseName = Constants.DatabaseName;
 
     /// <summary>
     /// The name of the container within the database that stores Idea entities.
     /// </summary>
-    private const string containerName = "Idea";
+    private const string containerName = Constants.ContainerNames.Idea;
 
     /// <summary>
     /// Initializes a new instance of the CosmosIdeaRepository class.
@@ -40,20 +40,7 @@ public class CosmosIdeaRepository : IIdeaRepository
     {
         var container = _client.GetContainer(databaseName, containerName);
         var response = await container.CreateItemAsync<Idea>(idea);
-        Console.WriteLine(response.Resource);  // Consider using a proper logging mechanism instead of Console.WriteLine
         return idea;
-    }
-
-    /// <summary>
-    /// Retrieves an Idea entity from the Cosmos DB container by its ID.
-    /// </summary>
-    /// <param name="id">The unique identifier of the Idea to retrieve.</param>
-    /// <returns>The retrieved Idea entity.</returns>
-    public async Task<Idea> GetAsync(Guid id)
-    {
-        var container = _client.GetContainer(databaseName, containerName);
-        var response = await container.ReadItemAsync<Idea>(id.ToString(), new PartitionKey(id.ToString()));
-        return response.Resource;
     }
 
     /// <summary>

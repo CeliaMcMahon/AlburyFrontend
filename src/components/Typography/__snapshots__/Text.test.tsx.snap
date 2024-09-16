@@ -9,13 +9,3 @@ exports[`Text > matches snapshot 1`] = `
   </div>
 </div>
 `;
-
-exports[`Text Component > matches snapshot 1`] = `
-<div>
-  <div
-    class="text-normal font-normal text-black"
-  >
-    Test
-  </div>
-</div>
-`;

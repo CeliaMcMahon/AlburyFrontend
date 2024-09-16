@@ -1,26 +1,5 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`TextSkeleton > matches snapshot 1`] = `
-<div>
-  <div
-    class="mb-2.5 flex gap-1   "
-  >
-    <div
-      class="h-3 bg-gray-200/80 rounded-full  animate-pulse"
-      style="width: 0.5ch; max-width: 100%;"
-    />
-    <div
-      class="h-3 bg-gray-200/80 rounded-full  animate-pulse"
-      style="width: 0.25ch; max-width: 100%;"
-    />
-    <div
-      class="h-3 bg-gray-200/80 rounded-full  animate-pulse"
-      style="width: 0.3333333333333333ch; max-width: 100%;"
-    />
-  </div>
-</div>
-`;
-
 exports[`TitleSkeleton > matches snapshot 1`] = `
 <div>
   <div

@@ -1,25 +1,21 @@
+using System.Reflection.Metadata;
 using Albury.Clusters;
 using Microsoft.Azure.Cosmos;
 
 public class CosmosClusterRepository : IClusterRepository
 {
     private readonly CosmosClient _client;
+    private const string databaseName = Constants.DatabaseName;
+    private const string containerName = Constants.ContainerNames.Cluster;
 
     public CosmosClusterRepository(CosmosClient client)
     {
         _client = client;
     }
 
-    public async Task<Cluster> CreateAsync(Cluster cluster)
-    {
-        var container = _client.GetContainer("InnovationDB", "Clusters");
-        var response = await container.CreateItemAsync(cluster, new PartitionKey(cluster.Id.ToString()));
-        return response.Resource;
-    }
-
     public async Task<IEnumerable<Cluster>> GetAllAsync()
     {
-        var container = _client.GetContainer("InnovationDB", "Clusters");
+        var container = _client.GetContainer(databaseName, containerName);
         var feedIterator = container.GetItemQueryIterator<Cluster>();
         var clusters = new List<Cluster>();
 
@@ -34,7 +30,7 @@ public class CosmosClusterRepository : IClusterRepository
 
     public async Task<Cluster> GetAsync(Guid id)
     {
-        var container = _client.GetContainer("InnovationDB", "Clusters");
+        var container = _client.GetContainer(databaseName, containerName);
         var response = await container.ReadItemAsync<Cluster>(id.ToString(), new PartitionKey(id.ToString()));
         return response.Resource;
     }

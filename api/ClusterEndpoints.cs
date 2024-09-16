@@ -1,5 +1,3 @@
-using System.Runtime.CompilerServices;
-using Albury.Extensions;
 using MediatR;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -39,14 +37,6 @@ namespace Albury.Function
                             return new OkObjectResult(result);
                         }
                     }
-                case "POST":
-                    var command = await req.Deserialize<CreateClusterCommand>();
-                    if (command is null)
-                    {
-                        return new BadRequestResult();
-                    }
-                    var response = await _sender.Send(command);
-                    return new OkObjectResult(response);
                 default:
                     return new BadRequestResult();
             }

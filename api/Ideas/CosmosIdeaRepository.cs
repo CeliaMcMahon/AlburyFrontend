@@ -74,7 +74,6 @@ public class CosmosIdeaRepository : IIdeaRepository
 
     /// <summary>
     /// Retrieves an Idea entity from the Cosmos DB container by its ID.
-    /// This method is functionally identical to GetAsync and could be consolidated.
     /// </summary>
     /// <param name="id">The unique identifier of the Idea to retrieve.</param>
     /// <returns>The retrieved Idea entity.</returns>

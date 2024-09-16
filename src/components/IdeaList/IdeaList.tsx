@@ -8,10 +8,16 @@ import useUser from "../../hooks/user/useUser";
 /**
  * Props for the IdeaList component.
  */
+/**
+ * Props for the IdeaList component.
+ */
 interface IdeaListProps extends ComponentProps<"div"> {
   loadingSkeletonCount?: number;
 }
 
+/**
+ * Sorting options for the idea list.
+ */
 /**
  * Sorting options for the idea list.
  */

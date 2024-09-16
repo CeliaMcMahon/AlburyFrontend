@@ -36,7 +36,7 @@ public class Cluster : IResponseRepresentable<ClusterResponse>
         IsVisible = isVisible;
     }
 
-     /// <summary>
+    /// <summary>
     /// Converts the cluster to a response object suitable for API communication.
     /// </summary>
     /// <returns>A ClusterResponse object representing the current state of the Cluster.</returns>

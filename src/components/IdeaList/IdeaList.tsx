@@ -5,10 +5,16 @@ import IdeaCard from "../IdeaCard/IdeaCard";
 import Text from "../Typography/Text";
 import useUser from "../../hooks/user/useUser";
 
+/**
+ * Props for the IdeaList component.
+ */
 interface IdeaListProps extends ComponentProps<"div"> {
   loadingSkeletonCount?: number;
 }
 
+/**
+ * Sorting options for the idea list.
+ */
 enum SortOrder {
   Newest = "Newest",
   Oldest = "Oldest",
@@ -17,6 +23,13 @@ enum SortOrder {
   Stage = "Stage",
 }
 
+/**
+ *
+ * @param className Additional classes to apply to the component. Can be used by the caller to
+ * apply custom styles.
+ * @param loadingSkeletonCount The number of loading skeletons to display while the ideas are loading.
+ * @returns
+ */
 export function IdeaList({
   className,
   loadingSkeletonCount = 5,

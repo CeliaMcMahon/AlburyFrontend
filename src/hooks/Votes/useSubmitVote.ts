@@ -26,12 +26,9 @@ export function useSubmitVote(): UseSubmitVoteResult {
 
   const { mutate, isPending, isError, error, data } = useMutation<Vote, Error, { ideaId: string, userId: string, voteStatus: number }>({
     mutationFn: submitVote,
-    onSuccess: (data, variables) => {
+    onSuccess: (variables) => {
       // Invalidate the query for the specific idea to refresh it with the new data
-      queryClient.invalidateQueries({ queryKey: ["idea", variables.ideaId] });
-      
-      // Keeping `data` here for future use cases if needed
-      console.log('Vote result:', data);
+      queryClient.invalidateQueries({ queryKey: ["idea", variables.ideaId] });      
     },
   });
   // Wrap mutate to accept three parameters and pass them as an object

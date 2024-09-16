@@ -1,4 +1,5 @@
 using Albury.Comments;
+using Albury.Votes;
 
 namespace Albury.Ideas;
 

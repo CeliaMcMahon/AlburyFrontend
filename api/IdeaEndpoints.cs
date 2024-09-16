@@ -79,4 +79,26 @@ public class IdeaEndpoints
                 return new BadRequestResult();
         }
     }
+
+    /// <summary>
+    /// Function to handle requests for voting on an idea.
+    /// </summary>
+    /// <param name="req">The HTTP request containing the vote data.</param>
+    /// <param name="log">Logger instance.</param>
+    /// <param name="ideaId">The ID of the idea being voted on.</param>
+    /// <returns>Result of processing the vote.</returns>
+    [Function("voteOnIdea")]
+    public async Task<IActionResult> Vote(
+        [HttpTrigger(AuthorizationLevel.Anonymous, "post", Route = "ideas/{ideaId:guid}/vote")] HttpRequest req,
+        ILogger log, Guid ideaId)
+    {
+        var command = await req.Deserialize<VoteOnIdeaCommand>();
+        if (command is null || command.IdeaId != ideaId)
+        {
+            return new BadRequestResult();
+        }
+
+        var result = await _sender.Send(command);
+        return new OkObjectResult(result);
+    }
 }

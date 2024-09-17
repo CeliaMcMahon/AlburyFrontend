@@ -1,7 +1,7 @@
 import { ReactElement } from "react";
 import TimeAgo from "timeago-react";
 
-import Text from "../Typography/Text";
+import Text from "../../Typography/Text";
 
 /**
  * Commment Component

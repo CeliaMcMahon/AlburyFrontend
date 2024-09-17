@@ -16,7 +16,7 @@ exports[`CommentBox Component > matches snapshot 1`] = `
       title="Post Comment"
     >
       <svg
-        class="lucide lucide-send w-fit h-9"
+        class="lucide lucide-send  w-fit h-9"
         fill="none"
         height="24"
         stroke="currentColor"

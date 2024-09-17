@@ -32,8 +32,8 @@ describe("CommentComponent", () => {
     expect(getByText("just now")).toBeInTheDocument();
   });
 
-  it("renders Message", () => {
-    const { getByText } = render(<Comment {...dummyComment} />);
-    expect(getByText("Test Message")).toBeInTheDocument();
-  });
+  it("matches snapshot", () => {
+    const { container } = render(<Comment {...dummyComment} />);
+    expect(container).toMatchSnapshot();
+  });  
 });

@@ -1,4 +1,4 @@
-namespace Albury.Impact;
+namespace Albury.Impacts;
 
 /// <summary>
 /// Response representing an Impact

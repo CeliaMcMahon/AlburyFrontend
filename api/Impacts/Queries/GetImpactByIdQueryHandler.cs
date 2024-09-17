@@ -1,4 +1,4 @@
-using Albury.Impact;
+using Albury.Impacts;
 using MediatR;
 
 /// <summary>

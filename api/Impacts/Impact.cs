@@ -1,6 +1,6 @@
 using Newtonsoft.Json;
 
-namespace Albury.Impact;
+namespace Albury.Impacts;
 
 public class Impact : IResponseRepresentable<ImpactResponse>
 {

@@ -1,4 +1,4 @@
-using Albury.Impact;
+using Albury.Impacts;
 
 /// <summary>
 /// Repository for Impact.

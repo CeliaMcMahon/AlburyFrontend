@@ -3,7 +3,7 @@ using Microsoft.Azure.Cosmos;
 
 /// <summary>
 /// Implements the IImpact interface using Azure Cosmos DB as the backend storage.
-/// This class provides methods to perform CRUD operations on Impact entities in Cosmost DB.
+/// This class provides methods to perform CRUD operations on Impact entities in Cosmos DB.
 /// </summary>
 public class CosmosImpactRepository : IImpactRepository
 {
@@ -23,7 +23,7 @@ public class CosmosImpactRepository : IImpactRepository
   private const string containerName = Constants.ContainerNames.Impact;
 
   /// <summary>
-  /// Initialises a new instance of the CosmosImapctRepository class.
+  /// Initializes a new instance of the CosmosImapctRepository class.
   /// </summary>
   /// <param name="cosmosClient">The CosmosClient instance used to interact with CosmosDB, injected via dependency injection.</param>
   public CosmosImpactRepository(CosmosClient cosmosClient)
@@ -39,15 +39,15 @@ public class CosmosImpactRepository : IImpactRepository
   {
     var container = _client.GetContainer(databaseName, containerName);
     var feedIterator = container.GetItemQueryIterator<Impact>();
-    var impact = new List<Impact>();
+    var impacts = new List<Impact>();
 
     while (feedIterator.HasMoreResults)
     {
       var response = await feedIterator.ReadNextAsync();
-      impact.AddRange(response);
+      impacts.AddRange(response);
     }
 
-    return impact;
+    return impacts;
   }
 
   /// <summary>

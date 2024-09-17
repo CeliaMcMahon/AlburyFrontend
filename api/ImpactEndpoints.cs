@@ -22,7 +22,7 @@ namespace Albury.Function
     private readonly ISender _sender;
 
     /// <summary>
-    /// Initialises a new instance of the <see cref="ImpactEndpoints"/> class.
+    /// Initializes a new instance of the <see cref="ImpactEndpoints"/> class.
     /// </summary>
     /// <param name="logger"></param>
     /// <param name="sender"></param>
@@ -38,7 +38,7 @@ namespace Albury.Function
     /// <param name="req">Request object</param>
     /// <param name="id">The unique identifier of the impact to retrieve.</param>
     /// <returns>Result of executing the function.</returns>
-    [Function("impact")]
+    [Function("impacts")]
     public async Task<IActionResult> Run([HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "impact/{id:guid?}")] HttpRequest req, Guid? id)
     {
       switch (req.Method)

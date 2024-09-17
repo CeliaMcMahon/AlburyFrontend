@@ -9,12 +9,12 @@ using MediatR;
 public class GetAllImpactsQueryHandler : IRequestHandler<GetAllImpactsQuery, IEnumerable<ImpactResponse>>
 {
   /// <summary>
-  /// Repository for acessing Impact entities in the data store.
+  /// Repository for accessing Impact entities in the data store.
   /// </summary>
   private readonly IImpactRepository _impactRepository;
 
   /// <summary>
-  /// Initialises a new instance of the GetAllImpactsQueryHandler class.
+  /// Initializes a new instance of the GetAllImpactsQueryHandler class.
   /// </summary>
   /// <param name="impactRepository">The IImpactRepository used for data access operations, injected via dependency injection.</param>
   public GetAllImpactsQueryHandler(IImpactRepository impactRepository)
@@ -37,7 +37,7 @@ public class GetAllImpactsQueryHandler : IRequestHandler<GetAllImpactsQuery, IEn
     // Retrieve all impacts from the repository
     var impacts = await _impactRepository.GetAllAsync();
 
-    // Convert each Impact entitiy to an ImpactResponse
+    // Convert each Impact entity to an ImpactResponse
     return impacts.Select(c => new ImpactResponse(c.Id, c.Name, c.IsVisible));
   }
 }

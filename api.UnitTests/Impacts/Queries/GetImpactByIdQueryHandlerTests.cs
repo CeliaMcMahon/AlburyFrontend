@@ -2,12 +2,12 @@ using Moq;
 
 namespace Albury.Impacts.Tests.Queries
 {
-  public class GetImpactByIdQueryHandlerTets
+  public class GetImpactByIdQueryHandlerTests
   {
     private readonly Mock<IImpactRepository> _mockRepository;
     private readonly GetImpactByIdQueryHandler _handler;
 
-    public GetImpactByIdQueryHandlerTets()
+    public GetImpactByIdQueryHandlerTests()
     {
       _mockRepository = new Mock<IImpactRepository>();
       _handler = new GetImpactByIdQueryHandler(_mockRepository.Object);
@@ -45,7 +45,7 @@ namespace Albury.Impacts.Tests.Queries
       var query = new GetImpactByIdQuery(invalidId);
 
       // Act & Assert
-      await Assert.ThrowsAsync<Handle_InvalidId_ThrowsNotFoundException>(() =>
+      await Assert.ThrowsAsync<NotFoundException>(() =>
         _handler.Handle(query, CancellationToken.None));
       _mockRepository.Verify(r => r.GetByIdAsync(invalidId), Times.Once);
     }

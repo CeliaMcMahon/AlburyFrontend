@@ -1,7 +1,7 @@
 using Albury.Impacts;
 
 /// <summary>
-/// Repository for Impact.
+/// Repository for impacts.
 /// </summary>
 
 public interface IImpactRepository

@@ -10,7 +10,7 @@ namespace Albury.Impacts.Tests.Queries
     public GetAllImpactsQueryHandlerTests()
     {
       _mockRepository = new Mock<IImpactRepository>();
-      _handler = new GetAllImpactsQueryHahndler(_mockRepository.Object);
+      _handler = new GetAllImpactsQueryHandler(_mockRepository.Object);
     }
 
     [Fact]
@@ -31,22 +31,22 @@ namespace Albury.Impacts.Tests.Queries
     public async Task Handle_ShouldReturnListOfImpactResponses_WhenImpactsExist()
     {
       // Arrange
-      var impact = new List<Impact>
+      var impacts = new List<Impact>
     {
       new Impact(Guid.NewGuid(), "Test Impact 1", true),
       new Impact(Guid.NewGuid(), "Test Impact 2", false)
     };
 
       _mockRepository.Setup(repo => repo.GetAllAsync())
-        .ReturnsAsync(impact);
+        .ReturnsAsync(impacts);
 
       // Act
       var result = await _handler.Handle(new GetAllImpactsQuery(), CancellationToken.None);
 
       // Assert
-      Assert.Equal(impact.Count, result.Count());
+      Assert.Equal(impacts.Count, result.Count());
       Assert.All(result, response => Assert.IsType<ImpactResponse>(response));
-      Assert.Equal(impact.Select(char => c.Name), result.Select(r => r.Name));
+      Assert.Equal(impacts.Select(c => c.Name), result.Select(r => r.Name));
     }
 
     [Fact]

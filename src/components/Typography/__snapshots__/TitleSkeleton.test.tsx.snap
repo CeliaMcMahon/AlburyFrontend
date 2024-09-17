@@ -1,0 +1,14 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`TitleSkeleton > matches snapshot 1`] = `
+<div>
+  <div
+    class="mb-2.5"
+  >
+    <div
+      class="h-5 bg-gray-200 rounded-md animate-pulse"
+      style="width: 1ch; max-width: 100%;"
+    />
+  </div>
+</div>
+`;

@@ -1,0 +1,35 @@
+using Microsoft.Azure.Functions.Worker;
+using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.DependencyInjection;
+using Albury.Ideas;
+using Albury.Middleware;
+using Microsoft.Azure.Cosmos;
+
+var host = new HostBuilder()
+    .ConfigureFunctionsWebApplication(builder =>
+    {
+        builder.UseMiddleware<ExceptionHandlingMiddleware>();
+    })
+    .ConfigureServices((context, services) =>
+    {
+        var config = context.Configuration;
+        var cosmosClient = new CosmosClient(config["COSMOS_ENDPOINT"], config["COSMOS_PRIMARY_KEY"]);
+
+        // Dependency Injection.
+        services.AddApplicationInsightsTelemetryWorkerService();
+        services.ConfigureFunctionsApplicationInsights();
+        services.AddMediatR(cfg =>
+        {
+            cfg.RegisterServicesFromAssemblyContaining<Program>();
+        });
+        services.AddSingleton(cosmosClient);
+        services.AddScoped<IIdeaRepository, CosmosIdeaRepository>();
+        services.AddScoped<IClusterRepository, CosmosClusterRepository>();
+        services.AddScoped<IToward2050Repository, CosmosToward2050Repository>();
+        services.AddScoped<ISuccessPillarRepository, CosmosSuccessPillarRepository>();
+        services.AddScoped<IInnovationTypeRepository, CosmosInnovationTypeRepository>();
+        services.AddScoped<IStageRepository, CosmosStageRepository>();
+    })
+    .Build();
+
+await host.RunAsync();

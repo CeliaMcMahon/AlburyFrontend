@@ -15,7 +15,7 @@ public class Impact : IResponseRepresentable<ImpactResponse>
   /// The name of the impact.
   /// </summary>
   [JsonProperty("name")]
-  public string Name {get; private set; }
+  public string Name { get; private set; }
 
   /// <summary>
   /// Whether the impact is visible.

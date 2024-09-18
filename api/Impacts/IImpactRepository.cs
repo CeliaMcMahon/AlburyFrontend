@@ -8,5 +8,5 @@ public interface IImpactRepository
 {
   Task<Impact> GetByIdAsync(Guid id);
 
-  Task <IEnumerable<Impact>> GetAllAsync();
+  Task<IEnumerable<Impact>> GetAllAsync();
 }

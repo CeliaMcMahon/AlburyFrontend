@@ -1,4 +1,5 @@
 using Albury.Comments;
+using Albury.Votes;
 using Newtonsoft.Json;
 
 namespace Albury.Ideas;

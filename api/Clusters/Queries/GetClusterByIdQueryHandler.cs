@@ -3,7 +3,7 @@ using MediatR;
 
 /// <summary>
 /// Handles the retrieval of a specific cluster by its unique identifier in the Albury system.
-/// This class implements IRequestHandler to process GetClusterByIdQuery requests,,
+/// This class implements IRequestHandler to process GetClusterByIdQuery requests,
 /// integrating with MediatR for query handling as part of the CQRS pattern.
 /// </summary>
 public class GetClusterByIdQueryHandler : IRequestHandler<GetClusterByIdQuery, ClusterResponse>

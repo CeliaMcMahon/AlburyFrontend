@@ -3,7 +3,7 @@ using MediatR;
 
 /// <summary>
 /// Handles the retrieval of a specific toward2050 by its unique identifier in the Albury system.
-/// This class implements IRequestHandler to process GetToward2050ByIdQuery requests,,
+/// This class implements IRequestHandler to process GetToward2050ByIdQuery requests,
 /// integrating with MediatR for query handling as part of the CQRS pattern.
 /// </summary>
 public class GetToward2050ByIdQueryHandler : IRequestHandler<GetToward2050ByIdQuery, Toward2050Response>

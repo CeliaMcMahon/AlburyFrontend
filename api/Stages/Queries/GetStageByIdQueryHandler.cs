@@ -3,7 +3,7 @@ using MediatR;
 
 /// <summary>
 /// Handles the retrieval of a specific stage by its unique identifier in the Albury system.
-/// This class implements IRequestHandler to process GetStageByIdQuery requests,,
+/// This class implements IRequestHandler to process GetStageByIdQuery requests,
 /// integrating with MediatR for query handling as part of the CQRS pattern.
 /// </summary>
 public class GetStageByIdQueryHandler : IRequestHandler<GetStageByIdQuery, StageResponse>

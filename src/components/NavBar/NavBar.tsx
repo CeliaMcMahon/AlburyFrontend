@@ -4,7 +4,7 @@ import { NavLink } from "react-router-dom";
 export interface NavBarItem {
   title: string | ReactElement;
   key: string;
-  onClick: () => void;
+  onClick?: () => void;
   path: string; // Add a path property for routing
 }
 
@@ -30,7 +30,7 @@ export function NavBar({
           <li key={item.key} className={"flex items-center h-full"}>
             <NavLink
               to={item.path}
-              onClick={item.onClick}
+              onClick={item?.onClick}
               className={({ isActive }) =>
                 isActive
                   ? " flex justify-center items-center w-[160px] text-white h-full border-b-4 pt-1 border-AlburyAqua"

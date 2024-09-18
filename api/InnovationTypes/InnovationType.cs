@@ -39,7 +39,7 @@ public class InnovationType : IResponseRepresentable<InnovationTypeResponse>
      /// <summary>
     /// Converts the innovationType to a response object suitable for API communication.
     /// </summary>
-    /// <returns>A InnovationTypeResponse object representing the current state of the InnovationType.</returns>
+    /// <returns>An InnovationTypeResponse object representing the current state of the InnovationType.</returns>
     public InnovationTypeResponse ToResponse()
     {
         return new InnovationTypeResponse(Id, Name, IsVisible);

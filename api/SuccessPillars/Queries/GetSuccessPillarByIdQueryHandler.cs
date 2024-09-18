@@ -3,7 +3,7 @@ using MediatR;
 
 /// <summary>
 /// Handles the retrieval of a specific successPillar by its unique identifier in the Albury system.
-/// This class implements IRequestHandler to process GetSuccessPillarByIdQuery requests,,
+/// This class implements IRequestHandler to process GetSuccessPillarByIdQuery requests
 /// integrating with MediatR for query handling as part of the CQRS pattern.
 /// </summary>
 public class GetSuccessPillarByIdQueryHandler : IRequestHandler<GetSuccessPillarByIdQuery, SuccessPillarResponse>

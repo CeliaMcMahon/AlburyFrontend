@@ -2,7 +2,7 @@ using Albury.Impacts;
 using Microsoft.Azure.Cosmos;
 
 /// <summary>
-/// Implements the IImpact interface using Azure Cosmos DB as the backend storage.
+/// Implements the IImpactRepository interface using Azure Cosmos DB as the backend storage.
 /// This class provides methods to perform CRUD operations on Impact entities in Cosmos DB.
 /// </summary>
 public class CosmosImpactRepository : IImpactRepository
@@ -13,7 +13,7 @@ public class CosmosImpactRepository : IImpactRepository
   private readonly CosmosClient _client;
 
   /// <summary>
-  /// The name of the Cosmos DB database containing the Impact container.
+  /// The name of the Cosmos DB database containing the Impacts container.
   /// </summary>
   private const string databaseName = Constants.DatabaseName;
 
@@ -23,9 +23,9 @@ public class CosmosImpactRepository : IImpactRepository
   private const string containerName = Constants.ContainerNames.Impact;
 
   /// <summary>
-  /// Initializes a new instance of the CosmosImapctRepository class.
+  /// Initializes a new instance of the CosmosImpactRepository class.
   /// </summary>
-  /// <param name="cosmosClient">The CosmosClient instance used to interact with CosmosDB, injected via dependency injection.</param>
+  /// <param name="cosmosClient">The CosmosClient instance used to interact with Cosmos DB, injected via dependency injection.</param>
   public CosmosImpactRepository(CosmosClient cosmosClient)
   {
     _client = cosmosClient;

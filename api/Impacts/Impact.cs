@@ -37,7 +37,7 @@ public class Impact : IResponseRepresentable<ImpactResponse>
   }
 
   /// <summary>
-  /// Converts the impact to a response object suitable for API communicaiton.
+  /// Converts the impact to a response object suitable for API communication.
   /// </summary>
   /// <returns> An ImpactResponse object representing the current state of the Impact.</returns>
   public ImpactResponse ToResponse()

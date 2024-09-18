@@ -7,7 +7,7 @@ using Microsoft.Extensions.Logging;
 namespace Albury.Function
 {
   /// <summary>
-  /// Endpoints for impact.
+  /// Endpoints for impacts.
   /// </summary>
   public class ImpactEndpoints
   {
@@ -33,13 +33,13 @@ namespace Albury.Function
     }
 
     /// <summary>
-    /// Function to handle requests to the impact endpoint.
+    /// Function to handle requests to the impacts endpoint.
     /// </summary>
     /// <param name="req">Request object</param>
     /// <param name="id">The unique identifier of the impact to retrieve.</param>
     /// <returns>Result of executing the function.</returns>
     [Function("impacts")]
-    public async Task<IActionResult> Run([HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "impact/{id:guid?}")] HttpRequest req, Guid? id)
+    public async Task<IActionResult> Run([HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "impacts/{id:guid?}")] HttpRequest req, Guid? id)
     {
       switch (req.Method)
       {

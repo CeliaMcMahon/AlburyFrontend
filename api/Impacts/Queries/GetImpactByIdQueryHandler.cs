@@ -28,7 +28,7 @@ public class GetImpactByIdQueryHandler : IRequestHandler<GetImpactByIdQuery, Imp
   /// <param name="request">The GetImpactByIdQuery containing the ID of the impact to retrieve.</param>
   /// <param name="cancellationToken">A CancellationToken that can be used to cancel the operation if necessary.</param>
   /// <returns>
-  /// A Task that represents the asynchronous operation, containing an Impact
+  /// A Task that represents the asynchronous operation, containing an ImpactResponse
   /// which represents the retrieved Impact.
   /// </returns>
   /// <exception cref="NotFoundException">

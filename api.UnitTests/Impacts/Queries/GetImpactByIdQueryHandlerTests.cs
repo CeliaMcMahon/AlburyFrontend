@@ -17,20 +17,20 @@ namespace Albury.Impacts.Tests.Queries
     public async Task Handle_ValidId_ReturnsImpactResponse()
     {
       // Arrange
-      var expectImpactId = Guid.NewGuid();
+      var expectedImpactId = Guid.NewGuid();
       var expectedImpact = new Impact(expectedImpactId, "Test Impact", true);
 
-      _mockRepository.Setup(r => r.GetByIdAsync(expectImpactId))
+      _mockRepository.Setup(r => r.GetByIdAsync(expectedImpactId))
         .ReturnsAsync(expectedImpact);
 
       // Act
-      var result = await _handler.Handle(new GetImpactByIdQuery(expectImpactId), CancellationToken.None);
+      var result = await _handler.Handle(new GetImpactByIdQuery(expectedImpactId), CancellationToken.None);
 
       // Assert
       Assert.NotNull(result);
       Assert.Equal(expectedImpactId, result.Id);
       Assert.Equal(expectedImpact.Name, result.Name);
-      _mockRepository.Verify(r => r.GetByIdAsync(expectImpactId), Times.Once);
+      _mockRepository.Verify(r => r.GetByIdAsync(expectedImpactId), Times.Once);
     }
 
     [Fact]

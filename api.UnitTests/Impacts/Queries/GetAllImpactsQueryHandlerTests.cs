@@ -5,7 +5,7 @@ namespace Albury.Impacts.Tests.Queries
   public class GetAllImpactsQueryHandlerTests
   {
     private readonly Mock<IImpactRepository> _mockRepository;
-    private readonly GetAllImpactsQueryHahndler _handler;
+    private readonly GetAllImpactsQueryHandler _handler;
 
     public GetAllImpactsQueryHandlerTests()
     {

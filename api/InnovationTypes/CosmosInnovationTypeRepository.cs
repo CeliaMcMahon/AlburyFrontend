@@ -51,7 +51,7 @@ public class CosmosInnovationTypeRepository : IInnovationTypeRepository
     }
 
     /// <summary>
-    /// Retries a InnovationType entity from the Cosmos DB container by its ID.
+    /// Retries an InnovationType entity from the Cosmos DB container by its ID.
     /// </summary>
     /// <param name="id">The unique identifier of the InnovationType to retrieve.</param>
     /// <returns>The retrieved InnovationType entity.</returns>

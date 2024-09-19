@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App.tsx";
 import "./index.css";
@@ -6,13 +6,13 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import Layout from "./components/Pages/Layout/Layout.tsx";
 import { Configuration, PublicClientApplication } from "@azure/msal-browser";
-import { msalConfig } from "./authConfig.ts";
+import { msalConfig } from "./auth/authConfig.ts";
 import {
   AuthenticatedTemplate,
   MsalProvider,
   UnauthenticatedTemplate,
 } from "@azure/msal-react";
-import Login from "./login.tsx";
+import Login from "./auth/Login.tsx";
 
 const msalInstance = new PublicClientApplication(msalConfig as Configuration);
 await msalInstance.initialize();

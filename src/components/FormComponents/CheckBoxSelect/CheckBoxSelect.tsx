@@ -25,7 +25,7 @@ const Option = (props: OptionProps<SelectOption, true, GroupBase<SelectOption>>)
         {/* Render an input element of type checkbox with the checked state based on isSelected. */}
         <input
           type="checkbox"
-          checked={isSelected}
+          defaultChecked={isSelected}
          
         />
         {/* Render a label element with the label text. */}

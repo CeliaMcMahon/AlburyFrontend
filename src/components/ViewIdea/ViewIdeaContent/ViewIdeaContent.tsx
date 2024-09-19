@@ -130,7 +130,7 @@ export function ViewIdeaContent({
       />
       <SideBarElement
         content={idea?.stageId ? idea?.stageId : "-"}
-        subtitle="Current stage"
+        subtitle="Current Stage"
         hidden={!isAdmin}
       />
       <SideBarElement

@@ -4,7 +4,7 @@ import { Comment } from "../../types";
 
 interface UseSubmitCommentResult {
   // Function to trigger the comment mutation, accepts ideaId, userId, content and createdAt as arguments.
-  commentOnIdea: (ideaId: string, userId: string, content: string, createdAt: Date) => void;
+  commentOnIdea: (ideaId: string, userId: string, content: string) => void;
   // Indicates whether the comment is currently being submitted.
   isPending: boolean;
   // Indicates whether an error occurred during the comment submission.
@@ -24,7 +24,7 @@ interface UseSubmitCommentResult {
 export function useSubmitComment(): UseSubmitCommentResult {
   const queryClient = useQueryClient(); // Initialize query client
 
-  const { mutate, isPending, isError, error, data } = useMutation<Comment, Error, { ideaId: string, userId: string, content: string, createdAt: Date }>({
+  const { mutate, isPending, isError, error, data } = useMutation<Comment, Error, { ideaId: string, userId: string, content: string }>({
     mutationFn: submitComment,
     onSuccess: (variables) => {
       // Invalidate the query for the specific idea to refresh it with the new data
@@ -32,8 +32,8 @@ export function useSubmitComment(): UseSubmitCommentResult {
     },
   });
   // Wrap mutate to accept three parameters and pass them as an object
-  const commentOnIdea = (ideaId: string, userId: string, content: string, createdAt: Date) => {
-    mutate({ ideaId, userId, content, createdAt }); // Package the arguments as a single object
+  const commentOnIdea = (ideaId: string, userId: string, content: string) => {
+    mutate({ ideaId, userId, content }); // Package the arguments as a single object
   };
 
   return {

@@ -7,21 +7,20 @@ namespace Albury.Comments;
 /// </summary>
 public class Comment
 {
-
     [JsonProperty("id")]
     public Guid Id { get; private set; }
-
-    /// <summary>
-    /// Text content of the comment.
-    /// </summary>
-    [JsonProperty("content")]
-    public string Content { get; private set; } = string.Empty;
 
     /// <summary>
     /// ID of the user who created the comment.
     /// </summary>
     [JsonProperty("userId")]
     public Guid? UserId { get; private set; }
+
+    /// <summary>
+    /// Text content of the comment.
+    /// </summary>
+    [JsonProperty("content")]
+    public string Content { get; private set; } = string.Empty;
 
     /// <summary>
     /// Datetime the comment was created.
@@ -32,29 +31,29 @@ public class Comment
     /// <summary>
     /// Default constructor for Comment.
     /// </summary>
-    /// <param name="content">Content of the comment</param>
     /// <param name="userId">User ID of the user who left the comment</param>
-    public Comment(string content, Guid userId)
+    /// /// <param name="content">Content of the comment</param>    
+    public Comment(Guid userId, string content)
     {
         Id = Guid.NewGuid();
-        CreatedAt = DateTime.UtcNow;
-        Content = content;
         UserId = userId;
+        Content = content;
+        CreatedAt = DateTime.UtcNow;        
     }
 
     /// <summary>
     /// JSON constructor for Comment.
     /// </summary>
     /// <param name="id"></param>
-    /// <param name="content"></param>
     /// <param name="userId"></param>
+    /// /// <param name="content"></param>
     /// <param name="createdAt"></param>
     [JsonConstructor]
-    public Comment(Guid id, string content, Guid? userId, DateTime createdAt)
+    public Comment(Guid id, Guid? userId, string content, DateTime createdAt)
     {
         Id = id;
-        Content = content;
         UserId = userId;
+        Content = content;        
         CreatedAt = createdAt;
     }
 }

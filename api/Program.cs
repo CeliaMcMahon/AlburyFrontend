@@ -29,6 +29,7 @@ var host = new HostBuilder()
         services.AddScoped<ISuccessPillarRepository, CosmosSuccessPillarRepository>();
         services.AddScoped<IInnovationTypeRepository, CosmosInnovationTypeRepository>();
         services.AddScoped<IStageRepository, CosmosStageRepository>();
+        services.AddScoped<IImpactRepository, CosmosImpactRepository>();
     })
     .Build();
 

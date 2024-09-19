@@ -12,6 +12,7 @@ public struct Constants
     {
         public const string Cluster = "Cluster";
         public const string Idea = "Idea";
+        public const string Impact = "Impact";
         public const string InnovationType = "InnovationType";
         public const string Stage = "Stage";
         public const string SuccessPillar = "SuccessPillar";

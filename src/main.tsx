@@ -12,7 +12,7 @@ import {
   MsalProvider,
   UnauthenticatedTemplate,
 } from "@azure/msal-react";
-import Login from "./auth/Login.tsx";
+import LoginRedirect from "./auth/LoginRedirect.tsx";
 
 const msalInstance = new PublicClientApplication(msalConfig as Configuration);
 await msalInstance.initialize();
@@ -34,7 +34,7 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
             </Routes>
           </AuthenticatedTemplate>
           <UnauthenticatedTemplate>
-            <Login />
+            <LoginRedirect />
           </UnauthenticatedTemplate>
         </BrowserRouter>
       </QueryClientProvider>

@@ -53,5 +53,13 @@ export function useIdeas(): UseIdeasResult {
     return data?.pages.flatMap((page) => page.ideas);
   }, [data]);
 
-  return { ideas, isLoading, isError, error, fetchNextPage, hasNextPage, isFetchingNextPage };
+  return {
+    ideas,
+    isLoading,
+    isError,
+    error,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+  };
 }

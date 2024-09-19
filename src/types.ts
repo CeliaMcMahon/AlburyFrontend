@@ -31,7 +31,7 @@ export type Idea = {
   innovationScore: number;
   assignedClusterId?: string;
   ideatorClusterId?: string;
-  stageId: string;
+  stageId?: string;
   innovationTypeId?: string;
   towards2050Ids: string[];
   successPillarIds: string[];
@@ -40,4 +40,42 @@ export type Idea = {
   votes: Vote[];
   comments: Comment[];
   userId?: string;
+};
+
+// Pre-defined types for dropdown lists
+export type Cluster = {
+  id: string;
+  name: string;
+  isVisible: boolean;
+};
+
+export type Impact = {
+  id: string;
+  name: string;
+  isVisible: boolean;
+};
+
+export type InnovationType = {
+  id: string;
+  name: string;
+  isVisible: boolean;
+};
+
+export type Stage = {
+  id: string;
+  name: string;
+  colour: string;
+  isVisible: boolean;
+};
+
+export type SuccessPillar = {
+  id: string;
+  name: string;
+  isVisible: boolean;
+};
+
+export type Toward2050 = {
+  id: string;
+  name: string;
+  isVisible: boolean;
 };

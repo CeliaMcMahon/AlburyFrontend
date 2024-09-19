@@ -6,19 +6,40 @@ using Microsoft.Extensions.Logging;
 
 namespace Albury.Function
 {
+    /// <summary>
+    /// Endpoints for clusters.
+    /// </summary>
     public class ClusterEndpoints
     {
+        /// <summary>
+        /// The logger.
+        /// </summary>
         private readonly ILogger<ClusterEndpoints> _logger;
+        
+        /// <summary>
+        /// The sender.
+        /// </summary>
         private readonly ISender _sender;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ClusterEndpoints"/> class.
+        /// </summary>
+        /// <param name="logger"></param>
+        /// <param name="sender"></param>
         public ClusterEndpoints(ILogger<ClusterEndpoints> logger, ISender sender)
         {
             _logger = logger;
             _sender = sender;
         }
 
+        /// <summary>
+        /// Function to handle requests to the clusters endpoint.
+        /// </summary>
+        /// <param name="req">Request object</param>
+        /// <param name="id">The unique identifier of the cluster to retrieve.</param>
+        /// <returns>Result of executing the function.</returns>
         [Function("clusters")]
-        public async Task<IActionResult> Run([HttpTrigger(AuthorizationLevel.Anonymous, "get", "post", Route = "clusters/{id:guid?}")] HttpRequest req, Guid? id)
+        public async Task<IActionResult> Run([HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "clusters/{id:guid?}")] HttpRequest req, Guid? id)
         {
             switch (req.Method)
             {

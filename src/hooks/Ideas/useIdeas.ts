@@ -12,6 +12,12 @@ interface UseIdeasResult {
   isError: boolean;
   // The error object if an error occurred, or null/undefined otherwise.
   error?: Error | null;
+  // Fetch the next page of ideas.
+  fetchNextPage: () => void;
+  // Indicates whether the next page of ideas is being requested.
+  isFetchingNextPage: boolean;
+  // Indicates whether there is a next page of ideas to fetch.
+  hasNextPage: boolean;
 }
 
 /**
@@ -47,5 +53,13 @@ export function useIdeas(): UseIdeasResult {
     return data?.pages.flatMap((page) => page.ideas);
   }, [data]);
 
-  return { ideas, isLoading, isError, error };
+  return {
+    ideas,
+    isLoading,
+    isError,
+    error,
+    fetchNextPage,
+    hasNextPage,
+    isFetchingNextPage,
+  };
 }

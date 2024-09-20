@@ -1,3 +1,4 @@
+using Albury.Approvals;
 using Albury.Comments;
 using Albury.Votes;
 using Newtonsoft.Json;
@@ -123,7 +124,7 @@ public class Idea : IResponseRepresentable<IdeaResponse>
     /// The approval status and details for this idea.
     /// </summary>
     [JsonProperty("approval")]
-    public Approval Approval { get; private set; }
+    public Approval? Approval { get; set; }
 
     /// <summary>
     /// List of votes cast for this idea.
@@ -176,7 +177,7 @@ public class Idea : IResponseRepresentable<IdeaResponse>
 
         // Defaults for a new Idea.
         InnovationScore = 0;
-        Approval = new Approval();
+        Approval = null;
         Votes = new List<Vote>();
         Comments = new List<Comment>();
         KeyStakeholders = "";
@@ -339,7 +340,7 @@ public class Idea : IResponseRepresentable<IdeaResponse>
             Towards2050Ids,
             SuccessPillarIds,
             ImpactIds,
-            Approval,
+            Approval ?? null,
             Votes,
             Comments,
             UserId

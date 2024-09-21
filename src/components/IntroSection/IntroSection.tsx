@@ -1,6 +1,7 @@
 import { ReactElement, ReactNode } from "react";
 import Button from "../Button/Button";
 import Text from "../Typography/Text";
+import { useNavigate } from "react-router-dom";
 
 /**
  * IntroSection component
@@ -19,8 +20,9 @@ const IntroSection = ({
   textSize?: "sm" | "lg";
 }): ReactElement => {
   //handleClick - Takes the user to the idea submission page
+  const navigate = useNavigate();
   const handleClick = () => {
-    //TODO: implement when idea page exists
+    navigate("/submitIdea");
   };
 
   //Define different sizes for the text

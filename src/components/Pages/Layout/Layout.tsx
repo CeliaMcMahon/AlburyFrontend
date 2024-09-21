@@ -29,13 +29,13 @@ export default function Layout() {
             {
               title: "User Guide",
               path: "/help",
-              key: "Ideas",
+              key: "help",
               onClick: () => {},
             },
           ]}
         />
       </header>
-      <main className="w-full p-4 h-4/5">
+      <main className="w-full h-4/5">
         <Outlet />
       </main>
     </>

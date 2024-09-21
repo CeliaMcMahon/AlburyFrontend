@@ -10,6 +10,7 @@ import Button from "../Button/Button";
 import IdeaHeader from "../IdeaHeader/IdeaHeader";
 import { useIdea } from "../../hooks/Ideas/useIdea";
 import { Idea, Vote } from "../../types";
+import { useNavigate } from "react-router-dom";
 
 /**
  * Renders a page for viewing an idea. The page includes a title, description, and optional fields for benefits, innovation metrics, key stakeholders, and strategy alignment.
@@ -34,7 +35,7 @@ export default function ViewIdea({
   const { idea } = useIdea(ideaId);
 
   //Todo once Routing is complete and idea is on a routed page
-  //const navigate = useNavigate();
+  const navigate = useNavigate();
 
   const [modalProps, setModalProps] = useState({
     showModal: false,
@@ -48,12 +49,11 @@ export default function ViewIdea({
   const deleteIdea = (ideaId: string) => console.log("Deleting Idea", ideaId);
   const approveIdea = (ideaId: string) => console.log("Approving Idea", ideaId);
   const handleVote = (vote: Vote) => console.log("Voting on Idea", vote);
+
   const userId = "asdasjdioajodjaosidjaos";
 
   // Function to handle form changes
-  const onFormChange = (field: keyof Idea, value: Idea[keyof Idea]) => {
-    // setIdea((old) => ({ ...old, [field]: value }));
-  };
+  const onFormChange = (field: keyof Idea, value: Idea[keyof Idea]) => {};
 
   // Modal button generators
   const generateModalButtons: (confirmCallback: () => void) => ButtonProps[] = (
@@ -154,7 +154,7 @@ export default function ViewIdea({
                       "Are you sure you wish to permanently delete this idea? Please note this action cannot be undone.",
                       () => {
                         deleteIdea(idea.id);
-                        // navigate("/");
+                        navigate("/");
                       }
                     )
                   }

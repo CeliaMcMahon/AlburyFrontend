@@ -2,10 +2,9 @@ import { ReactNode } from "react";
 import { Title, SubTitle } from "../../Typography";
 import { SideBarInput } from "../SideBarInput/SideBarInput";
 import { ViewIdeaLayout } from "../ViewIdeaLayout/ViewIdeaLayout";
-import { Idea, Vote } from "../ViewIdea";
 import IdeaVoteButtons from "../../IdeaHeader/IdeaVoteButtons/IdeaVoteButtons";
+import { Idea, Vote } from "../../../types";
 
-//!todo: when types are added swap out for IDEA
 export function EditIdeaContent({
   idea,
   isAdmin,
@@ -14,17 +13,16 @@ export function EditIdeaContent({
   comments,
   commentCount,
   userId,
-  handleVote
+  handleVote,
 }: {
   idea: Idea;
   isAdmin: boolean;
   buttons: ReactNode;
   onInputChange: (field: keyof Idea, value: Idea[keyof Idea]) => void;
   userId: string;
-  handleVote: (vote:Vote) => void
+  handleVote: (vote: Vote) => void;
   comments?: ReactNode;
   commentCount?: number;
-  
 }) {
   const mainColumnContent = (
     <div className="flex flex-col gap-5">
@@ -99,7 +97,44 @@ export function EditIdeaContent({
 
   const sideBarContent = (
     <>
-     <IdeaVoteButtons upVotes={idea.votes.filter((id)=>{id.voteStatus>1}).length} downVotes={idea.votes.filter((id)=>{id.voteStatus<1}).length} ideaScore={idea.innovationScore} hasUpvoted={!!idea.votes.find((id)=>{id.userId===userId && id.voteStatus>1})} hasDownVoted={!!idea.votes.find((id)=>{id.userId===userId && id.voteStatus>1})}  onUpVote={()=>{handleVote({ideaId: idea.id, userId: userId, voteStatus: 1}as Vote)}} onDownVote={()=>{handleVote({ideaId: idea.id, userId: userId, voteStatus: -1}as Vote)}} showIdeaScore={isAdmin}/>
+      <IdeaVoteButtons
+        upVotes={
+          idea?.votes?.filter((id) => {
+            return id.voteStatus > 1;
+          }).length ?? 0
+        }
+        downVotes={
+          idea?.votes?.filter((id) => {
+            return id.voteStatus < 1;
+          }).length ?? 0
+        }
+        ideaScore={idea.innovationScore}
+        hasUpvoted={
+          !!idea?.votes?.find((id) => {
+            return id.userId === userId && id.voteStatus > 1;
+          })
+        }
+        hasDownVoted={
+          !!idea?.votes?.find((id) => {
+            return id.userId === userId && id.voteStatus > 1;
+          })
+        }
+        onUpVote={() => {
+          handleVote({
+            ideaId: idea.id,
+            userId: userId,
+            voteStatus: 1,
+          } as Vote);
+        }}
+        onDownVote={() => {
+          handleVote({
+            ideaId: idea.id,
+            userId: userId,
+            voteStatus: -1,
+          } as Vote);
+        }}
+        showIdeaScore={isAdmin}
+      />
       <SideBarInput
         name="userId"
         subtitle="Posted By"
@@ -174,7 +209,7 @@ export function EditIdeaContent({
       />
       <SideBarInput
         name="innovationScore"
-        subtitle="Innovation Score asasdasdasd" 
+        subtitle="Innovation Score asasdasdasd"
         type="number"
         content={idea.innovationScore ?? 0}
         onChange={onInputChange}
@@ -184,11 +219,13 @@ export function EditIdeaContent({
         name="generatedScore"
         subtitle="Generated Score"
         type="text"
-        content={+idea.innovationScore+(//
+        content={
+          +idea.innovationScore + //
           // sum of all votes
-         idea.votes.reduce((acc,curr)=>{return acc+curr.voteStatus},0)
-            
-  )}
+          (idea?.votes?.reduce((acc, curr) => {
+            return acc + curr.voteStatus;
+          }, 0) ?? 0)
+        }
         onChange={onInputChange}
         isEditable={false}
       />
@@ -203,8 +240,9 @@ export function EditIdeaContent({
         name="approvalUserId"
         subtitle="Approved By"
         type="text"
-        // Todo implement on backend
-        content={idea.approval.userId==="" ?  "-" : idea.approval.userId ?? "-"}
+        content={
+          idea?.approval?.userId === "" ? "-" : idea?.approval?.userId ?? "-"
+        }
         onChange={onInputChange}
         isEditable={false}
       />
@@ -212,7 +250,9 @@ export function EditIdeaContent({
         name="approvalDate"
         subtitle="Approval Date"
         type="date"
-        content={idea.approval.id ? new Date(idea.approval.createdDate) : undefined}
+        content={
+          idea?.approval?.id ? new Date(idea?.approval.createdDate) : undefined
+        }
         onChange={onInputChange}
         isEditable={false}
       />

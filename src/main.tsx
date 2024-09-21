@@ -7,6 +7,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import Layout from "./components/Pages/Layout/Layout.tsx";
 import Idea from "./components/Pages/Idea/Idea.tsx";
 import Ideas from "./components/Pages/Ideas/Ideas.tsx";
+import SubmitAnIdeaForm from "./components/FormComponents/SubmitAnIdea/SubmitAnIdea.tsx";
 const LazyLoadHelp = React.lazy(
   () => import("./components/Pages/Help/Help.tsx")
 );
@@ -38,8 +39,14 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
               }
             />
             <Route path="idea/:id" index element={<Idea />} />
+
             <Route path="*" element={<Ideas />} />
           </Route>
+          <Route
+            path="submitIdea"
+            index
+            element={<SubmitAnIdeaForm isAdmin={false} />}
+          />
         </Routes>
         {/* </AuthenticatedTemplate> */}
         {/* <UnauthenticatedTemplate>

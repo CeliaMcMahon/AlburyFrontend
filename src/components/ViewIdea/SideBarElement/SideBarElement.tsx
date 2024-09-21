@@ -1,13 +1,14 @@
 import { ReactNode } from "react";
-import { SubTitle,Text } from "../../Typography";
-
+import { SubTitle, Text } from "../../Typography";
 
 export function SideBarElement({
-   content, subtitle, hidden
+  content,
+  subtitle,
+  hidden,
 }: {
   content: ReactNode;
   subtitle: string;
-  hidden?: boolean
+  hidden?: boolean;
 }) {
   if (hidden) return null;
   return (

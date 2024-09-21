@@ -4,7 +4,7 @@ import {
   CheckBoxSelect,
   SelectOption,
 } from "../../FormComponents/CheckBoxSelect/CheckBoxSelect";
-import { Idea } from "../ViewIdea";
+import { Idea } from "../../../types";
 
 /**
  * Side Bar Input
@@ -21,11 +21,11 @@ import { Idea } from "../ViewIdea";
 
 type SideBarInputProps = {
   //special carve-outs for nested properties that are read only.
-  name: keyof Idea|"approvalDate"|"approvalUserId"|"generatedScore";
+  name: keyof Idea | "approvalDate" | "approvalUserId" | "generatedScore";
   subtitle: string;
   content: Idea[keyof Idea];
   onChange: (field: keyof Idea, content: Idea[keyof Idea]) => void;
-  type: "text" | "select" | "checkboxSelect" | "date"|"number";
+  type: "text" | "select" | "checkboxSelect" | "date" | "number";
   options?: { value: string; label: string }[];
   isEditable?: boolean;
 };
@@ -40,9 +40,13 @@ export function SideBarInput({
   isEditable = true,
 }: SideBarInputProps) {
   let inputElement: ReactNode;
-      
- 
-  if (isEditable && name !== "approvalDate" && name !== "approvalUserId" && name !== "generatedScore") {
+
+  if (
+    isEditable &&
+    name !== "approvalDate" &&
+    name !== "approvalUserId" &&
+    name !== "generatedScore"
+  ) {
     switch (type) {
       case "text":
         inputElement = (
@@ -71,7 +75,7 @@ export function SideBarInput({
         );
         break;
 
-      case "number":  
+      case "number":
         console.log(content);
         inputElement = (
           <input
@@ -82,7 +86,6 @@ export function SideBarInput({
           />
         );
         break;
-        
 
       case "checkboxSelect":
         inputElement = (
@@ -91,7 +94,9 @@ export function SideBarInput({
               (opt) => ({ value: opt.value, label: opt.label } as SelectOption)
             )}
             onSelectChange={(selected) => {
-              const selectedValues = selected.map((item) => item.value.toLocaleString());
+              const selectedValues = selected.map((item) =>
+                item.value.toLocaleString()
+              );
               onChange(name, selectedValues as string[]);
             }}
           />
@@ -112,22 +117,21 @@ export function SideBarInput({
       default:
         inputElement = null;
     }
-  }
-
-  else {
+  } else {
     //we need to check for if the content is a date, because reactnodes and dates do not get along well together apparently
-    inputElement = content instanceof Date ? (
-      content.toLocaleDateString()
-    ) : typeof content === "string" || typeof content === "number" ? (
-      content
-    ) : (
-      <div>
-        {content &&
-          Object.entries(content).map(([key, value]) => (
-            <p key={key}>{`${key}: ${value}`}</p>
-          ))}
-      </div>
-    );
+    inputElement =
+      content instanceof Date ? (
+        content.toLocaleDateString()
+      ) : typeof content === "string" || typeof content === "number" ? (
+        content
+      ) : (
+        <div>
+          {content &&
+            Object.entries(content).map(([key, value]) => (
+              <p key={key}>{`${key}: ${value}`}</p>
+            ))}
+        </div>
+      );
   }
 
   return (

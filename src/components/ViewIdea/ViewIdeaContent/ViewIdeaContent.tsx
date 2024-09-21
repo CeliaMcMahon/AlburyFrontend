@@ -3,7 +3,11 @@ import { Title, SubTitle } from "../../Typography";
 import { SideBarElement } from "../SideBarElement/SideBarElement";
 import { ViewIdeaLayout } from "../ViewIdeaLayout/ViewIdeaLayout";
 import IdeaVoteButtons from "../../IdeaHeader/IdeaVoteButtons/IdeaVoteButtons";
-import { Idea, Vote } from "../../../types";
+import { Idea, SuccessPillar, Toward2050, Vote } from "../../../types";
+import { useToward2050 } from "../../../hooks/Toward2050s/useToward2050s";
+import { useSuccessPillar } from "../../../hooks/SuccessPillars/useSuccessPillars";
+import { useImpact } from "../../../hooks/Impacts/useImpacts";
+import { idToString } from "../../../utils/StringUtils";
 
 export function ViewIdeaContent({
   idea,
@@ -22,6 +26,15 @@ export function ViewIdeaContent({
   userId: string;
   handleVote: (vote: Vote) => void;
 }) {
+  // Options for the Themes multi-select dropdown
+  const { toward2050s } = useToward2050();
+
+  // Options for the Success Pillars multi-select dropdown
+  const { successPillars } = useSuccessPillar();
+
+  // Options for the Impacts multi-select dropdown
+  const { impacts } = useImpact();
+
   const mainColumnContent = (
     <div className="flex flex-col gap-5">
       <div className="flex flex-col gap-2">
@@ -73,6 +86,7 @@ export function ViewIdeaContent({
             (id) => id?.userId === userId && id?.voteStatus > 0
           )
         }
+        s
         hasDownVoted={
           !!idea?.votes?.find(
             (id) => id?.userId === userId && id?.voteStatus < 0
@@ -102,17 +116,42 @@ export function ViewIdeaContent({
       />
       <SideBarElement
         // Todo: this needs to change on backend install.
-        content={idea?.towards2050Ids.length ? idea?.towards2050Ids : "-"}
+        content={
+          idea?.towards2050Ids.length
+            ? idea?.towards2050Ids
+                .map((towards) => {
+                  return idToString<Toward2050>(towards, toward2050s ?? []);
+                })
+                .join("\r\n")
+            : "-"
+        }
         subtitle="Toward 2050"
       />
       <SideBarElement
-        // Todo: this needs to change on backend install.
-        content={idea?.successPillarIds.length ? idea?.successPillarIds : "-"}
+        content={
+          idea?.successPillarIds.length
+            ? idea?.successPillarIds
+                .map((pillars) => {
+                  return idToString<SuccessPillar>(
+                    pillars,
+                    successPillars ?? []
+                  );
+                })
+                .join("\r\n")
+            : "-"
+        }
         subtitle="Success Pillars"
       />
       <SideBarElement
-        // Todo: this needs to change on backend install.
-        content={idea?.impactIds?.length > 0 ? idea?.impactIds : "-"}
+        content={
+          idea?.impactIds?.length > 0
+            ? idea?.impactIds
+                .map((impact) => {
+                  return idToString<SuccessPillar>(impact, impacts ?? []);
+                })
+                .join("\r\n")
+            : "-"
+        }
         subtitle="Impact"
       />
       <SideBarElement

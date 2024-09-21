@@ -5,7 +5,7 @@ import { SuccessPillar } from "../../../types";
  * @returns {Promise<SuccessPillar[]>} A promise that resolves to an array of SuccessPillar documents.
  */
 export const fetchSuccessPillarQuery = async (): Promise<SuccessPillar[]> => {
-  const response = await fetch("/api/successPillar");
+  const response = await fetch("/api/successPillars");
   const json = await response.json();
   return json;
 };

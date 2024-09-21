@@ -2,6 +2,7 @@ export type Approval = {
   id: string;
   isApproved: boolean;
   userId: string;
+  createdDate: Date;
 };
 
 export type Vote = {
@@ -14,7 +15,7 @@ export type Vote = {
 export type Comment = {
   id: string;
   ideaId: string;
-  userId: string;  
+  userId: string;
   content: string;
   createdAt: Date;
 };
@@ -38,9 +39,9 @@ export type Idea = {
   towards2050Ids: string[];
   successPillarIds: string[];
   impactIds: string[];
-  approval: Approval;
-  votes: Vote[];
-  comments: Comment[];
+  approval?: Approval;
+  votes?: Vote[];
+  comments?: Comment[];
   userId?: string;
 };
 

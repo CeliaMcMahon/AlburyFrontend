@@ -8,6 +8,8 @@ import Modal, { ButtonProps } from "../Modal/Modal";
 // import { useNavigate } from "react-router-dom";
 import Button from "../Button/Button";
 import IdeaHeader from "../IdeaHeader/IdeaHeader";
+import { useIdea } from "../../hooks/Ideas/useIdea";
+import { Idea, Vote } from "../../types";
 
 /**
  * Renders a page for viewing an idea. The page includes a title, description, and optional fields for benefits, innovation metrics, key stakeholders, and strategy alignment.
@@ -21,44 +23,15 @@ export default function ViewIdea({
   isAdmin,
   comments,
   commentCount,
+  ideaId,
 }: {
   isAdmin: boolean;
   comments?: ReactNode;
   commentCount?: number;
+  ideaId: string;
 }) {
   const [isEditing, setIsEditing] = useState(false);
-
-  // Todo replace with backend integration
-  const [idea, setIdea] = useState<Idea>({
-    id: "",
-    name: "My Idea",
-    description:
-      "Lorem ipsum odor amet, consectetuer adipiscing elit. In at mollis efficitur nunc non primis litora. Inceptos morbi inceptos tempor a iaculis leo dui. Lacinia duis neque in hac nec himenaeos habitasse? Tincidunt curabitur torquent congue convallis ultrices adipiscing. Faucibus feugiat habitasse egestas gravida; per mattis scelerisque platea. Interdum vivamus dapibus tellus non, semper conubia ultricies ornare. Nisi magnis pretium mus enim curae vivamus rutrum ridiculus.\r\n\r\nAptent pulvinar parturient fames habitant mauris curae egestas sapien turpis. Integer tristique fusce dolor congue commodo quam suspendisse nisi. Primis potenti diam nostra suscipit vitae inceptos commodo. Vestibulum odio ultrices risus nunc porttitor ligula; tincidunt hac sagittis. Dolor praesent nam dolor massa nulla posuere dolor. Et nisi cras est tellus, eu nullam.\r\n\r\nAuctor massa enim eleifend dictum, sagittis proin euismod rutrum. Sed scelerisque litora eget vehicula velit a, ligula cubilia dapibus. Morbi blandit hac risus maximus; libero vel tellus. Tempus quis molestie nullam; quisque libero lectus. Venenatis bibendum interdum tellus sapien nunc cras torquent varius. Suspendisse quisque consectetur leo eros euismod scelerisque inceptos! Adipiscing purus vitae nulla class volutpat ac. Vehicula tellus sodales pharetra pretium curabitur, ante sed curabitur. Nec egestas commodo turpis ultrices fermentum.\r\n\r\n",
-    benefit:
-      "Lorem ipsum odor amet, consectetuer adipiscing elit. Mus vestibulum dui felis vulputate tortor. Dis quis bibendum scelerisque ultrices quam litora. Egestas nulla ridiculus inceptos nibh mollis eleifend imperdiet fringilla. Facilisi diam praesent nisl porta nulla accumsan luctus turpis. Tempor quam interdum integer egestas urna montes nulla. Enim aptent facilisi duis vitae fames nec. Leo sit egestas vitae adipiscing ornare sollicitudin. Montes enim duis feugiat dictum penatibus eleifend malesuada orci. Nunc volutpat gravida suscipit ultricies vitae habitant?",
-    progressUpdate:
-      "Lorem ipsum odor amet, consectetuer adipiscing elit. Mus vestibulum dui felis vulputate tortor. Dis quis bibendum scelerisque ultrices quam litora. Egestas nulla ridiculus inceptos nibh mollis eleifend imperdiet fringilla. Facilisi diam praesent nisl porta nulla accumsan luctus turpis. Tempor quam interdum integer egestas urna montes nulla. Enim aptent facilisi duis vitae fames nec. Leo sit egestas vitae adipiscing ornare sollicitudin. Montes enim duis feugiat dictum penatibus eleifend malesuada orci. Nunc volutpat gravida suscipit ultricies vitae habitant?",
-    innovationMetric:
-      "Lorem ipsum odor amet, consectetuer adipiscing elit. Mus vestibulum dui felis vulputate tortor. Dis quis bibendum scelerisque ultrices quam litora. Egestas nulla ridiculus inceptos nibh mollis eleifend imperdiet fringilla. Facilisi diam praesent nisl porta nulla accumsan luctus turpis. Tempor quam interdum integer egestas urna montes nulla. Enim aptent facilisi duis vitae fames nec. Leo sit egestas vitae adipiscing ornare sollicitudin. Montes enim duis feugiat dictum penatibus eleifend malesuada orci. Nunc volutpat gravida suscipit ultricies vitae habitant?",
-    keyStakeholders:
-      "Lorem ipsum odor amet, consectetuer adipiscing elit. Mus vestibulum dui felis vulputate tortor. Dis quis bibendum scelerisque ultrices quam litora. Egestas nulla ridiculus inceptos nibh mollis eleifend imperdiet fringilla. Facilisi diam praesent nisl porta nulla accumsan luctus turpis. Tempor quam interdum integer egestas urna montes nulla. Enim aptent facilisi duis vitae fames nec. Leo sit egestas vitae adipiscing ornare sollicitudin. Montes enim duis feugiat dictum penatibus eleifend malesuada orci. Nunc volutpat gravida suscipit ultricies vitae habitant?",
-    strategyAlignment:
-      "Lorem ipsum odor amet, consectetuer adipiscing elit. Mus vestibulum dui felis vulputate tortor. Dis quis bibendum scelerisque ultrices quam litora. Egestas nulla ridiculus inceptos nibh mollis eleifend imperdiet fringilla. Facilisi diam praesent nisl porta nulla accumsan luctus turpis. Tempor quam interdum integer egestas urna montes nulla. Enim aptent facilisi duis vitae fames nec. Leo sit egestas vitae adipiscing ornare sollicitudin. Montes enim duis feugiat dictum penatibus eleifend malesuada orci. Nunc volutpat gravida suscipit ultricies vitae habitant?",
-
-    createdDate: new Date(),
-    innovationScore: 0,
-    towards2050Ids: [],
-    successPillarIds: [],
-    impactIds: [],
-    approval: {
-      id: "asdoajsodajodasiod",
-      isApproved: false,
-      userId: "",
-      createdDate: new Date(),
-    },
-    votes: [],
-    comments: [],
-  });
+  const { idea } = useIdea(ideaId);
 
   //Todo once Routing is complete and idea is on a routed page
   //const navigate = useNavigate();
@@ -79,7 +52,7 @@ export default function ViewIdea({
 
   // Function to handle form changes
   const onFormChange = (field: keyof Idea, value: Idea[keyof Idea]) => {
-    setIdea((old) => ({ ...old, [field]: value }));
+    // setIdea((old) => ({ ...old, [field]: value }));
   };
 
   // Modal button generators
@@ -128,7 +101,7 @@ export default function ViewIdea({
           <div className="flex gap-4 ">
             {isEditing ? (
               <>
-               <Button
+                <Button
                   size="sm"
                   fontSize="sm"
                   onClick={() =>
@@ -145,8 +118,8 @@ export default function ViewIdea({
                 >
                   Approve Idea
                 </Button>
-              
-              <IconButton
+
+                <IconButton
                   icon={<XIcon />}
                   tooltip="Discard Changes"
                   onClick={() =>
@@ -165,18 +138,14 @@ export default function ViewIdea({
                     setIsEditing(false);
                   }}
                 />
-            
-               
-                
               </>
             ) : (
               <>
-               
                 <IconButton
                   icon={<PencilLineIcon />}
                   onClick={() => setIsEditing(true)}
                 />
-                 <IconButton
+                <IconButton
                   icon={<Trash2 />}
                   tooltip="Delete Idea"
                   onClick={() =>
@@ -191,7 +160,6 @@ export default function ViewIdea({
                   }
                 />
               </>
-              
             )}
           </div>
         </div>
@@ -225,49 +193,3 @@ export default function ViewIdea({
     </>
   );
 }
-
-// Types
-export type Approval = {
-  id: string;
-  isApproved: boolean;
-  userId: string;
-  createdDate: Date;
-};
-
-export type Vote = {
-  id: string;
-  voteStatus: number;
-  ideaId: string;
-  userId: string;
-};
-
-export type Comment = {
-  id: string;
-  content: string;
-  userId: string;
-};
-
-export type Idea = {
-  id: string;
-  name: string;
-  description: string;
-  benefit: string;
-  progressUpdate: string;
-  innovationMetric: string;
-  keyStakeholders: string;
-  strategyAlignment: string;
-  panelDate?: Date;
-  createdDate: Date;
-  innovationScore: number;
-  assignedClusterId?: string;
-  ideatorClusterId?: string;
-  stageId?: string;
-  innovationTypeId?: string;
-  towards2050Ids: string[];
-  successPillarIds: string[];
-  impactIds: string[];
-  approval: Approval;
-  votes: Vote[];
-  comments: Comment[];
-  userId?: string;
-};

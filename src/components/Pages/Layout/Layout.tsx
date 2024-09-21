@@ -27,21 +27,12 @@ export default function Layout() {
               onClick: () => {},
             },
             {
-                title: "User Guide",
-                path: "/user-guide",
-                key: "User Guide",
-                onClick: () => {},
-              },
-
-            {
-              title: "Admin",
-              path: "/admin",
-              key: "admin",
+              title: "User Guide",
+              path: "/help",
+              key: "Ideas",
               onClick: () => {},
             },
-              
           ]}
-          
         />
       </header>
       <main className="w-full p-4 h-4/5">

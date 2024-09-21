@@ -2,10 +2,9 @@ import { ReactNode } from "react";
 import { Title, SubTitle } from "../../Typography";
 import { SideBarElement } from "../SideBarElement/SideBarElement";
 import { ViewIdeaLayout } from "../ViewIdeaLayout/ViewIdeaLayout";
-import { Idea, Vote } from "../ViewIdea";
 import IdeaVoteButtons from "../../IdeaHeader/IdeaVoteButtons/IdeaVoteButtons";
+import { Idea, Vote } from "../../../types";
 
-//!todo: when types are added swap out for IDEA
 export function ViewIdeaContent({
   idea,
   isAdmin,
@@ -27,16 +26,15 @@ export function ViewIdeaContent({
     <div className="flex flex-col gap-5">
       <div className="flex flex-col gap-2">
         {buttons}
-        
         <Title>{idea?.name}</Title>
         <div className="whitespace-pre-wrap resize-y max-h-1/4">
-          {idea?.description?idea?.description:"-"}
+          {idea?.description ? idea?.description : "-"}
         </div>
       </div>
       <div className="flex flex-col gap-2 justify">
         <Title>Benefit</Title>
         <div className="whitespace-pre-wrap resize-y max-h-1/4">
-          {idea?.benefit?idea?.description:"-"}
+          {idea?.benefit ? idea?.description : "-"}
         </div>
       </div>
       {isAdmin && (
@@ -67,26 +65,18 @@ export function ViewIdeaContent({
   const sideBarContent = (
     <>
       <IdeaVoteButtons
-        upVotes={
-          idea.votes.filter((id) => {
-            id.voteStatus > 1;
-          }).length
-        }
-        downVotes={
-          idea.votes.filter((id) => {
-            id.voteStatus < 1;
-          }).length
-        }
+        upVotes={idea?.votes?.filter((id) => id?.voteStatus > 0).length ?? 0}
+        downVotes={idea?.votes?.filter((id) => id?.voteStatus < 0).length ?? 0}
         ideaScore={0}
         hasUpvoted={
-          !!idea.votes.find((id) => {
-            id.userId === userId && id.voteStatus > 1;
-          })
+          !!idea?.votes?.find(
+            (id) => id?.userId === userId && id?.voteStatus > 0
+          )
         }
         hasDownVoted={
-          !!idea.votes.find((id) => {
-            id.userId === userId && id.voteStatus > 1;
-          })
+          !!idea?.votes?.find(
+            (id) => id?.userId === userId && id?.voteStatus < 0
+          )
         }
         onUpVote={() => {
           handleVote({
@@ -105,22 +95,24 @@ export function ViewIdeaContent({
         showIdeaScore={isAdmin}
       />
 
-    <SideBarElement content={idea?.userId ?? "-"} subtitle="Posted By " />
+      <SideBarElement content={idea?.userId ?? "-"} subtitle="Posted By " />
       <SideBarElement
-        content={idea?.createdDate?.toLocaleDateString() ?? "-"}
+        content={new Date(idea?.createdDate)?.toLocaleDateString() ?? "-"}
         subtitle="Posted on"
       />
-      <SideBarElement 
-        // Todo: this needs to change on backend install.
-      content={idea?.towards2050Ids.length ? idea?.towards2050Ids : "-"} subtitle="Toward 2050" />
       <SideBarElement
         // Todo: this needs to change on backend install.
-        content={idea?.successPillarIds.length ? idea?.successPillarIds :  "-"}
+        content={idea?.towards2050Ids.length ? idea?.towards2050Ids : "-"}
+        subtitle="Toward 2050"
+      />
+      <SideBarElement
+        // Todo: this needs to change on backend install.
+        content={idea?.successPillarIds.length ? idea?.successPillarIds : "-"}
         subtitle="Success Pillars"
       />
       <SideBarElement
         // Todo: this needs to change on backend install.
-        content={idea?.impactIds.length > 0 ? idea?.impactIds : "-"}
+        content={idea?.impactIds?.length > 0 ? idea?.impactIds : "-"}
         subtitle="Impact"
       />
       <SideBarElement
@@ -165,7 +157,11 @@ export function ViewIdeaContent({
         hidden={!isAdmin}
       />
       <SideBarElement
-        content={idea?.approval?.createdDate.toLocaleDateString() ?? "-"}
+        content={
+          idea?.approval?.createdDate
+            ? new Date(idea?.approval?.createdDate).toLocaleDateString()
+            : "-"
+        }
         subtitle="Approval Date"
         hidden={!isAdmin}
       />

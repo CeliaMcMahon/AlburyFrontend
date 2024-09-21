@@ -4,6 +4,7 @@ import IdeaCardSkeleton from "../IdeaCardSkeleton/IdeaCardSkeleton";
 import IdeaCard from "../IdeaCard/IdeaCard";
 import Text from "../Typography/Text";
 import useUser from "../../hooks/user/useUser";
+import { useNavigate } from "react-router-dom";
 
 /**
  * Props for the IdeaList component.
@@ -43,6 +44,7 @@ export function IdeaList({
   const { ideas, isLoading, isError } = useIdeas();
   const [sortOrder, setSortOrder] = useState<SortOrder>(SortOrder.Newest);
   const [showRejected, setShowRejected] = useState(false);
+  const navigate = useNavigate();
   const outerClassName = `flex flex-col gap-2 ${className || ""}`;
   const { isAdmin } = useUser();
 
@@ -51,7 +53,7 @@ export function IdeaList({
 
     const filteredIdeas = showRejected
       ? ideas
-      : ideas.filter((idea) => idea.approval.isApproved);
+      : ideas.filter((idea) => idea.approval?.isApproved ?? false);
 
     return filteredIdeas.sort((a, b) => {
       switch (sortOrder) {
@@ -70,7 +72,7 @@ export function IdeaList({
         case SortOrder.HighestScore:
           return b.innovationScore - a.innovationScore;
         case SortOrder.Stage:
-          return a.stageId.localeCompare(b.stageId);
+          return a?.stageId?.localeCompare(b?.stageId);
         default:
           return 0;
       }
@@ -91,14 +93,15 @@ export function IdeaList({
     return <div>Error loading ideas</div>;
   }
 
-  const handleOnClick = () => {
+  const handleOnClick = (id: string) => {
     console.log("Idea Clicked");
+    navigate(`/idea/${id}`);
   };
 
   return (
     <div className={outerClassName}>
       <div className="flex flex-row justify-between">
-        <div className="flex flex-row gap-4 justify-center items-center">
+        <div className="flex flex-row items-center justify-center gap-4">
           <input
             id="show-rejected"
             type="checkbox"
@@ -137,7 +140,7 @@ export function IdeaList({
               idea.votes.filter((vote) => vote.voteStatus === -1).length
             }
             commentCount={idea.comments.length}
-            onClick={handleOnClick}
+            onClick={() => handleOnClick(idea.id)}
           />
         ))}
       </div>

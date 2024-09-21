@@ -40,7 +40,7 @@ export type Idea = {
   towards2050Ids: string[];
   successPillarIds: string[];
   impactIds: string[];
-  approval: Approval;
+  approval?: Approval;
   votes: Vote[];
   comments: Comment[];
   userId?: string;

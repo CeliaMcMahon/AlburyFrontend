@@ -4,13 +4,13 @@
 
 In the "Ideas" page, click on "**Submit Your Idea**". 
 
-![alt text](../images/2024-09-22_01h49_45.png)
+![alt text](/2024-09-22_01h49_45.png)
 
 ## 2. **Fill out the idea form with data** ##
 
 For each of the given fields, insert data into the field that is relevant to your idea.
 
-![alt text](../images/2024-09-22_01h53_39.png)
+![alt text](/2024-09-22_01h53_39.png)
 
 The information you will need to fill out includes:
 *   **Requester** - The email address of the user (filled out automatically).
@@ -28,8 +28,8 @@ The information you will need to fill out includes:
 
 Once you've filled out the full details of your idea, click on the **"Submit"** button.
 
-![alt text](../images/2024-09-22_01h56_30.png)
+![alt text](/2024-09-22_01h56_30.png)
 
 Clicking on **"Yes"** within the modal, will submit your idea to the database.
 
-![alt text](../images/2024-09-22_01h58_02.png)
+![alt text](/2024-09-22_01h58_02.png)

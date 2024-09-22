@@ -3,8 +3,8 @@ import { useIdeas } from "../../hooks/Ideas/useIdeas";
 import IdeaCardSkeleton from "../IdeaCardSkeleton/IdeaCardSkeleton";
 import IdeaCard from "../IdeaCard/IdeaCard";
 import Text from "../Typography/Text";
-import useUser from "../../hooks/user/useUser";
 import { useStage } from "../../hooks/Stages/useStages";
+import useUser from "../../hooks/User/useUser";
 
 /**
  * Props for the IdeaList component.
@@ -97,8 +97,8 @@ export function IdeaList({
     return <div>Error loading ideas</div>;
   }
 
-  const handleOnClick = () => {
-    console.log("Idea Clicked");
+  const handleOnClick = (id: string) => {
+    console.log(`Idea ${id} clicked`);
   };
 
   return (
@@ -133,6 +133,9 @@ export function IdeaList({
         </select>
       </div>
       <div data-testid="idea-wrapper" className="flex flex-col gap-2">
+        {sortedIdeas.length === 0 && (
+          <div>There are currently no ideas to display</div>
+        )}
         {sortedIdeas.map((idea) => (
           <IdeaCard
             key={idea.id}
@@ -143,7 +146,7 @@ export function IdeaList({
               idea.votes.filter((vote) => vote.voteStatus === -1).length
             }
             commentCount={idea.comments.length}
-            onClick={handleOnClick}
+            onClick={() => handleOnClick(idea.id)}
           />
         ))}
       </div>

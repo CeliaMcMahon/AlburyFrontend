@@ -4,14 +4,13 @@
 
 In the "Ideas" page, click on "**Submit Your Idea**". 
 
-![template image - replace with permalink](https://t9016198047.p.clickup-attachments.com/t9016198047/bdda5bdd-90ba-49f2-9216-14e093e65585/image.png)
-
+![alt text](../images/2024-09-22_01h49_45.png)
 
 ## 2. **Fill out the idea form with data** ##
 
 For each of the given fields, insert data into the field that is relevant to your idea.
 
-![template image - replace with permalink](https://t9016198047.p.clickup-attachments.com/t9016198047/9dd01573-38f3-4b33-8a6c-b468d55ed138/image.png)
+![alt text](../images/2024-09-22_01h53_39.png)
 
 The information you will need to fill out includes:
 *   **Requester** - The email address of the user (filled out automatically).
@@ -29,8 +28,8 @@ The information you will need to fill out includes:
 
 Once you've filled out the full details of your idea, click on the **"Submit"** button.
 
-![template image - replace with permalink](https://t9016198047.p.clickup-attachments.com/t9016198047/ea9c2a36-eb23-4ec3-98a4-7db372d94e72/image.png)
+![alt text](../images/2024-09-22_01h56_30.png)
 
 Clicking on **"Yes"** within the modal, will submit your idea to the database.
 
-![template image - replace with permalink](https://t9016198047.p.clickup-attachments.com/t9016198047/1e1d3d0e-8c6c-4371-9ee1-59d9b9ba6c86/image.png)
+![alt text](../images/2024-09-22_01h58_02.png)

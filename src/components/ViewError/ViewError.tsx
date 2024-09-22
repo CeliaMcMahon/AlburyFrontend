@@ -11,7 +11,6 @@ import Shrug from "../../assets/images/shrug.png";
  */
 const ViewError = ({ errorCode }: { errorCode: number }): ReactElement => {
   return (
-    //TODO: add URL to hyperlink when available
     //Two column layout that wraps to one when small
     <div className="flex flex-col lg:flex-row gap-10 justify-center lg:justify-start mt-10 mx-10 lg:mr-[10%]">
       <div className="flex flex-col gap-12 lg:max-w-[55%] ">
@@ -22,7 +21,7 @@ const ViewError = ({ errorCode }: { errorCode: number }): ReactElement => {
           It appears that you've lost your way either through an outdated link
           or a typo on the page you were trying to reach. Please feel free to
           return to our{" "}
-          <a href="" className="text-blue-500 hover:underline">
+          <a href="/" className="text-blue-500 hover:underline">
             homepage
           </a>
           .

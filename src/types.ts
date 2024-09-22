@@ -13,8 +13,10 @@ export type Vote = {
 
 export type Comment = {
   id: string;
+  ideaId: string;
+  userId: string;  
   content: string;
-  userId: string;
+  createdAt: Date;
 };
 
 export type Idea = {

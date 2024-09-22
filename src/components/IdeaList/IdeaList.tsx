@@ -4,10 +4,8 @@ import IdeaCardSkeleton from "../IdeaCardSkeleton/IdeaCardSkeleton";
 import IdeaCard from "../IdeaCard/IdeaCard";
 import Text from "../Typography/Text";
 import useUser from "../../hooks/user/useUser";
+import { useStage } from "../../hooks/Stages/useStages";
 
-/**
- * Props for the IdeaList component.
- */
 /**
  * Props for the IdeaList component.
  */
@@ -16,8 +14,10 @@ interface IdeaListProps extends ComponentProps<"div"> {
 }
 
 /**
- * Sorting options for the idea list.
+ * The name of the stage that indicates an idea has been rejected.
  */
+const RejectedStageName = "Not Progressing";
+
 /**
  * Sorting options for the idea list.
  */
@@ -40,18 +40,24 @@ export function IdeaList({
   className,
   loadingSkeletonCount = 5,
 }: IdeaListProps) {
+  const outerClassName = `flex flex-col gap-2 ${className ?? ""}`;
   const { ideas, isLoading, isError } = useIdeas();
+  const { stages } = useStage();
   const [sortOrder, setSortOrder] = useState<SortOrder>(SortOrder.Newest);
   const [showRejected, setShowRejected] = useState(false);
-  const outerClassName = `flex flex-col gap-2 ${className || ""}`;
   const { isAdmin } = useUser();
 
+  const rejectedStage = useMemo(() => {
+    if (!stages) return null;
+    return stages.find((stage) => stage.name === RejectedStageName);
+  }, [stages]);
+
   const sortedIdeas = useMemo(() => {
-    if (!ideas) return [];
+    if (!ideas || !rejectedStage) return [];
 
     const filteredIdeas = showRejected
       ? ideas
-      : ideas.filter((idea) => idea.approval.isApproved);
+      : ideas.filter((idea) => idea.stageId !== rejectedStage?.id);
 
     return filteredIdeas.sort((a, b) => {
       switch (sortOrder) {
@@ -75,7 +81,7 @@ export function IdeaList({
           return 0;
       }
     });
-  }, [ideas, sortOrder, showRejected]);
+  }, [ideas, rejectedStage, showRejected, sortOrder]);
 
   if (isLoading) {
     return (
@@ -112,7 +118,7 @@ export function IdeaList({
           </label>
         </div>
         <select
-          className="text-black"
+          className="text-black p-2 w-[320px] border border-black"
           onChange={(e) => setSortOrder(e.target.value as SortOrder)}
         >
           <option className="text-inherit" value={SortOrder.Newest}>

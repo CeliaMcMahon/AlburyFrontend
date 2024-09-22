@@ -17,4 +17,6 @@ public struct Constants
         public const string SuccessPillar = "SuccessPillar";
         public const string Toward2050 = "Toward2050";
     }
+
+    public const string TenantID = "0542565e-7cf0-4c31-ad35-72deec83b26c";
 }

@@ -1,3 +1,4 @@
+using Albury.Auth;
 using MediatR;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -15,7 +16,7 @@ namespace Albury.Function
         /// The logger.
         /// </summary>
         private readonly ILogger<Toward2050Endpoints> _logger;
-        
+
         /// <summary>
         /// The sender.
         /// </summary>
@@ -41,6 +42,9 @@ namespace Albury.Function
         [Function("toward2050s")]
         public async Task<IActionResult> Run([HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "toward2050s/{id:guid?}")] HttpRequest req, Guid? id)
         {
+            var token = Utils.GetToken(req);
+            var principal = Utils.ValidateToken(token);
+
             switch (req.Method)
             {
                 case "GET":

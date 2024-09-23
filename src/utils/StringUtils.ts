@@ -1,8 +1,9 @@
-export function idToString<T extends { id: string; name: string }>(
+export function idToString<T extends { id: string; name: string; colour?: string | null }>(
   id: string,
   values: T[]
-): string | undefined {
+): { name: string; colour?: string | null } | undefined {
   const item = values.find((item) => item.id === id);
 
-  return item ? item.name : undefined;
+  // If the item exists, return an object with name and optional colour for stages
+  return item ? { name: item.name, colour: item.colour ?? null } : undefined;
 }

@@ -69,7 +69,7 @@ public class Idea : IResponseRepresentable<IdeaResponse>
     /// The date when the idea was created.
     /// </summary>
     [JsonProperty("createdDate")]
-    public DateOnly CreatedDate { get; private set; }
+    public DateTime CreatedDate { get; private set; }
 
     /// <summary>
     /// A numerical score representing the innovative value of the idea.
@@ -168,7 +168,7 @@ public class Idea : IResponseRepresentable<IdeaResponse>
         Name = name;
         Description = description;
         Benefit = benefit;
-        CreatedDate = DateOnly.FromDateTime(DateTime.UtcNow);
+        CreatedDate = DateTime.Now;
         IdeatorClusterId = ideatorClusterId;
         Towards2050Ids = towards2050Ids;
         SuccessPillarIds = successPillarIds;
@@ -222,7 +222,7 @@ public class Idea : IResponseRepresentable<IdeaResponse>
         string keyStakeholders,
         string strategyAlignment,
         DateOnly? panelDate,
-        DateOnly createdDate,
+        DateTime createdDate,
         int innovationScore,
         Guid? assignedClusterId,
         Guid? ideatorClusterId,

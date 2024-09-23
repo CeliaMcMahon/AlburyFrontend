@@ -1,0 +1,157 @@
+import { ComponentProps, useMemo, useState } from "react";
+import { useIdeas } from "../../hooks/Ideas/useIdeas";
+import IdeaCardSkeleton from "../IdeaCardSkeleton/IdeaCardSkeleton";
+import IdeaCard from "../IdeaCard/IdeaCard";
+import Text from "../Typography/Text";
+import { useStage } from "../../hooks/Stages/useStages";
+import useUser from "../../hooks/User/useUser";
+
+/**
+ * Props for the IdeaList component.
+ */
+interface IdeaListProps extends ComponentProps<"div"> {
+  loadingSkeletonCount?: number;
+}
+
+/**
+ * The name of the stage that indicates an idea has been rejected.
+ */
+const RejectedStageName = "Not Progressing";
+
+/**
+ * Sorting options for the idea list.
+ */
+enum SortOrder {
+  Newest = "Newest",
+  Oldest = "Oldest",
+  MostVotes = "MostVotes",
+  HighestScore = "HighestScore",
+  Stage = "Stage",
+}
+
+/**
+ * Display a list of IdeaCards for each idea in the system with controls for sorting and showing / hiding rejected ideas.
+ * @param className Additional classes to apply to the component. Can be used by the caller to
+ * apply custom styles.
+ * @param loadingSkeletonCount The number of loading skeletons to display while the ideas are loading.
+ * @returns
+ */
+export function IdeaList({
+  className,
+  loadingSkeletonCount = 5,
+}: IdeaListProps) {
+  const outerClassName = `flex flex-col gap-2 ${className ?? ""}`;
+  const { ideas, isLoading, isError } = useIdeas();
+  const { stages } = useStage();
+  const [sortOrder, setSortOrder] = useState<SortOrder>(SortOrder.Newest);
+  const [showRejected, setShowRejected] = useState(false);
+  const { isAdmin } = useUser();
+
+  const rejectedStage = useMemo(() => {
+    if (!stages) return null;
+    return stages.find((stage) => stage.name === RejectedStageName);
+  }, [stages]);
+
+  const sortedIdeas = useMemo(() => {
+    if (!ideas || !rejectedStage) return [];
+
+    const filteredIdeas = showRejected
+      ? ideas
+      : ideas.filter((idea) => idea.stageId !== rejectedStage?.id);
+
+    return filteredIdeas.sort((a, b) => {
+      switch (sortOrder) {
+        case SortOrder.Newest:
+          return (
+            new Date(b.createdDate).getTime() -
+            new Date(a.createdDate).getTime()
+          );
+        case SortOrder.Oldest:
+          return (
+            new Date(a.createdDate).getTime() -
+            new Date(b.createdDate).getTime()
+          );
+        case SortOrder.MostVotes:
+          return b.votes.length - a.votes.length;
+        case SortOrder.HighestScore:
+          return b.innovationScore - a.innovationScore;
+        case SortOrder.Stage:
+          return a.stageId.localeCompare(b.stageId);
+        default:
+          return 0;
+      }
+    });
+  }, [ideas, rejectedStage, showRejected, sortOrder]);
+
+  if (isLoading) {
+    return (
+      <div data-testid="loading-skeleton" className={outerClassName}>
+        {[...Array(loadingSkeletonCount)].map((_, index) => (
+          <IdeaCardSkeleton key={index} />
+        ))}
+      </div>
+    );
+  }
+
+  if (isError) {
+    return <div>Error loading ideas</div>;
+  }
+
+  const handleOnClick = (id: string) => {
+    console.log(`Idea ${id} clicked`);
+  };
+
+  return (
+    <div className={outerClassName}>
+      <div className="flex flex-row justify-between">
+        <div className="flex flex-row gap-4 justify-center items-center">
+          <input
+            id="show-rejected"
+            type="checkbox"
+            role="checkbox"
+            className="w-6 h-6"
+            checked={showRejected}
+            onChange={() => setShowRejected(!showRejected)}
+          />
+          <label htmlFor="show-rejected">
+            <Text>Show Rejected</Text>
+          </label>
+        </div>
+        <select
+          className="text-black p-2 w-[320px] border border-black"
+          onChange={(e) => setSortOrder(e.target.value as SortOrder)}
+        >
+          <option className="text-inherit" value={SortOrder.Newest}>
+            Newest
+          </option>
+          <option value={SortOrder.Oldest}>Oldest</option>
+          <option value={SortOrder.MostVotes}>Most Votes</option>
+          {isAdmin && (
+            <option value={SortOrder.HighestScore}>Highest Score</option>
+          )}
+          {isAdmin && <option value={SortOrder.Stage}>Stage</option>}
+        </select>
+      </div>
+      <div data-testid="idea-wrapper" className="flex flex-col gap-2">
+        {sortedIdeas.length === 0 && (
+          <div>There are currently no ideas to display</div>
+        )}
+        {sortedIdeas.map((idea) => (
+          <IdeaCard
+            key={idea.id}
+            title={idea.name}
+            body={idea.description}
+            upvotes={idea.votes.filter((vote) => vote.voteStatus === 1).length}
+            downVotes={
+              idea.votes.filter((vote) => vote.voteStatus === -1).length
+            }
+            commentCount={idea.comments.length}
+            onClick={() => handleOnClick(idea.id)}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export default IdeaList;

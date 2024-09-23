@@ -123,4 +123,26 @@ public class IdeaEndpoints
         var result = await _sender.Send(command);
         return new OkObjectResult(result);
     }
+
+    /// <summary>
+    /// Function to handle requests for approving an idea.
+    /// </summary>
+    /// <param name="req">The HTTP request containing the approval data.</param>
+    /// <param name="log">Logger instance.</param>
+    /// <param name="ideaId">The ID of the idea being approved.</param>
+    /// <returns>Result of processing the approval.</returns>
+    [Function("approvalOfIdea")]
+    public async Task<IActionResult> Approval(
+        [HttpTrigger(AuthorizationLevel.Anonymous, "post", Route = "ideas/{ideaId:guid}/approval")] HttpRequest req,
+        ILogger log, Guid ideaId)
+    {
+        var command = await req.Deserialize<ApprovalOfIdeaCommand>();
+        if (command is null || command.IdeaId != ideaId)
+        {
+            return new BadRequestResult();
+        }
+
+        var result = await _sender.Send(command);
+        return new OkObjectResult(result);
+    }
 }

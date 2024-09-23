@@ -5,7 +5,7 @@ import { InnovationType } from "../../../types";
  * @returns {Promise<InnovationType[]>} A promise that resolves to an array of InnovationType documents.
  */
 export const fetchInnovationTypeQuery = async (): Promise<InnovationType[]> => {
-  const response = await fetch("/api/innovationType");
+  const response = await fetch("/api/innovationTypes");
   const json = await response.json();
   return json;
 };

@@ -150,7 +150,7 @@ export function ViewIdeaContent({
                   return idToString<SuccessPillar>(
                     pillars,
                     successPillars ?? []
-                  );
+                  )?.name;
                 })
                 .join("\r\n")
             : "-"
@@ -174,7 +174,7 @@ export function ViewIdeaContent({
           idea?.impactIds?.length > 0
             ? idea?.impactIds
                 .map((impact) => {
-                  return idToString<SuccessPillar>(impact, impacts ?? []);
+                  return idToString<SuccessPillar>(impact, impacts ?? [])?.name;
                 })
                 .join("\r\n")
             : "-"
@@ -237,7 +237,6 @@ export function ViewIdeaContent({
         hidden={!isAdmin}
       />
       <SideBarElement
-        // Todo: this needs to change on backend install.
         content={idea?.approval?.userId === "" ? " -" : idea?.approval?.userId}
         subtitle="Approved By"
         hidden={!isAdmin}

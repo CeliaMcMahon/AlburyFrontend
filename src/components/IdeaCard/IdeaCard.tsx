@@ -55,9 +55,9 @@ export function IdeaCard({
   return (
     <div
       role="button"
-      className="w-full grid grid-cols-[80px_1fr_70px] min-h-[100px] 
+      className="w-full grid grid-cols-[20px_1fr_10px] md:grid-cols-[80px_1fr_70px] min-h-[100px]         
         border border-slate-300 cursor-pointer rounded
-         hover:bg-AlburyAqua/5 dropshadow"
+         hover:bg-AlburyAqua/5 dropshadow overflow-hidden"
       onClick={onClick}
       onKeyDown={(e) => {
         e.code === "Enter" && onClick();
@@ -67,7 +67,7 @@ export function IdeaCard({
     >
       {/* Colour bar: Admin sees stage colour, non-admin sees Albury Aqua */}
       <div
-        className={`w-[60px] h-full col-span-1 ${
+        className={`w-[20px] md:w-[60px] h-full col-span-1 ${
           !isAdmin ? "bg-AlburyAqua" : ""
         }`}
         style={{
@@ -75,8 +75,12 @@ export function IdeaCard({
         }}
       ></div>
 
-      <div className="flex flex-col gap-3 p-2">
-        <Title>{title}</Title>
+      <div className="flex flex-col gap-1 p-1 md:p-2 md:gap-3">
+        <Title>
+          <div className="md:overflow-auto overflow-clip text-ellipsis">
+            {title}
+          </div>
+        </Title>
         <Text>{body}</Text>
         <span className="flex items-center gap-6">
           <div className="flex items-center justify-center gap-2 font-bold">

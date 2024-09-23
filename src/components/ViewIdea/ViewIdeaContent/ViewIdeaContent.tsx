@@ -131,10 +131,11 @@ export function ViewIdeaContent({
       />
       <SideBarElement
         content={
-          idea?.towards2050Ids.length
+          idea?.towards2050Ids?.length
             ? idea?.towards2050Ids
                 .map((towards) => {
-                  return idToString<Toward2050>(towards, toward2050s ?? []);
+                  return idToString<Toward2050>(towards, toward2050s ?? [])
+                    ?.name;
                 })
                 .join("\r\n")
             : "-"
@@ -143,7 +144,7 @@ export function ViewIdeaContent({
       />
       <SideBarElement
         content={
-          idea?.successPillarIds.length
+          idea?.successPillarIds?.length
             ? idea?.successPillarIds
                 .map((pillars) => {
                   return idToString<SuccessPillar>(
@@ -161,7 +162,7 @@ export function ViewIdeaContent({
           idea?.impactIds?.length > 0
             ? idea?.impactIds
                 .map((impact) => {
-                  return idToString<SuccessPillar>(impact, impacts ?? []);
+                  return idToString<SuccessPillar>(impact, impacts ?? [])?.name;
                 })
                 .join("\r\n")
             : "-"
@@ -184,7 +185,7 @@ export function ViewIdeaContent({
       <SideBarElement
         content={
           idea?.ideatorClusterId
-            ? idToString<Cluster>(idea?.ideatorClusterId, clusters ?? [])
+            ? idToString<Cluster>(idea?.ideatorClusterId, clusters ?? [])?.name
             : "-"
         }
         subtitle="Cluster (Ideator)"
@@ -192,7 +193,9 @@ export function ViewIdeaContent({
       />
       <SideBarElement
         content={
-          idea?.stageId ? idToString<Stage>(idea?.stageId, stages ?? []) : "-"
+          idea?.stageId
+            ? idToString<Stage>(idea?.stageId, stages ?? [])?.name
+            : "-"
         }
         subtitle="Current Stage"
         hidden={!isAdmin}
@@ -203,7 +206,7 @@ export function ViewIdeaContent({
             ? idToString<InnovationType>(
                 idea?.innovationTypeId,
                 innovationTypes ?? []
-              )
+              )?.name
             : "-"
         }
         subtitle="Type Of Innovation"
@@ -212,7 +215,7 @@ export function ViewIdeaContent({
       <SideBarElement
         content={
           idea?.assignedClusterId
-            ? idToString<Cluster>(idea?.assignedClusterId, clusters ?? [])
+            ? idToString<Cluster>(idea?.assignedClusterId, clusters ?? [])?.name
             : "-"
         }
         subtitle="Cluster (Assigned)"

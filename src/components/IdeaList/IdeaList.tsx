@@ -143,6 +143,9 @@ export function IdeaList({
             key={idea.id}
             title={idea.name}
             body={idea.description}
+            isAdmin={isAdmin}
+            stageId={idea.stageId}
+            stages={stages ?? []}
             upvotes={
               idea?.votes?.filter((vote) => vote.voteStatus === 1).length ?? 0
             }

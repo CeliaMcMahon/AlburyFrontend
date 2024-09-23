@@ -3,12 +3,10 @@ import { useIdeas } from "../../hooks/Ideas/useIdeas";
 import IdeaCardSkeleton from "../IdeaCardSkeleton/IdeaCardSkeleton";
 import IdeaCard from "../IdeaCard/IdeaCard";
 import Text from "../Typography/Text";
-import useUser from "../../hooks/user/useUser";
+import { useStage } from "../../hooks/Stages/useStages";
+import useUser from "../../hooks/User/useUser";
 import { useNavigate } from "react-router-dom";
 
-/**
- * Props for the IdeaList component.
- */
 /**
  * Props for the IdeaList component.
  */
@@ -17,8 +15,10 @@ interface IdeaListProps extends ComponentProps<"div"> {
 }
 
 /**
- * Sorting options for the idea list.
+ * The name of the stage that indicates an idea has been rejected.
  */
+const RejectedStageName = "Not Progressing";
+
 /**
  * Sorting options for the idea list.
  */
@@ -41,19 +41,25 @@ export function IdeaList({
   className,
   loadingSkeletonCount = 5,
 }: IdeaListProps) {
+  const outerClassName = `flex flex-col gap-2 ${className ?? ""}`;
   const { ideas, isLoading, isError } = useIdeas();
+  const { stages } = useStage();
   const [sortOrder, setSortOrder] = useState<SortOrder>(SortOrder.Newest);
   const [showRejected, setShowRejected] = useState(false);
   const navigate = useNavigate();
-  const outerClassName = `flex flex-col gap-2 ${className || ""}`;
   const { isAdmin } = useUser();
 
+  const rejectedStage = useMemo(() => {
+    if (!stages) return null;
+    return stages.find((stage) => stage.name === RejectedStageName);
+  }, [stages]);
+
   const sortedIdeas = useMemo(() => {
-    if (!ideas) return [];
+    if (!ideas || !rejectedStage) return [];
 
     const filteredIdeas = showRejected
       ? ideas
-      : ideas.filter((idea) => idea.approval?.isApproved ?? false);
+      : ideas.filter((idea) => idea.stageId !== rejectedStage?.id);
 
     return filteredIdeas.sort((a, b) => {
       switch (sortOrder) {
@@ -77,7 +83,7 @@ export function IdeaList({
           return 0;
       }
     });
-  }, [ideas, sortOrder, showRejected]);
+  }, [ideas, rejectedStage, showRejected, sortOrder]);
 
   if (isLoading) {
     return (
@@ -94,7 +100,6 @@ export function IdeaList({
   }
 
   const handleOnClick = (id: string) => {
-    console.log("Idea Clicked");
     navigate(`/idea/${id}`);
   };
 
@@ -115,7 +120,7 @@ export function IdeaList({
           </label>
         </div>
         <select
-          className="text-black"
+          className="text-black p-2 w-[320px] border border-black"
           onChange={(e) => setSortOrder(e.target.value as SortOrder)}
         >
           <option className="text-inherit" value={SortOrder.Newest}>
@@ -130,6 +135,9 @@ export function IdeaList({
         </select>
       </div>
       <div data-testid="idea-wrapper" className="flex flex-col gap-2">
+        {sortedIdeas.length === 0 && (
+          <div>There are currently no ideas to display</div>
+        )}
         {sortedIdeas.map((idea) => (
           <IdeaCard
             key={idea.id}
@@ -143,9 +151,6 @@ export function IdeaList({
             }
             commentCount={idea?.comments?.length ?? 0}
             onClick={() => handleOnClick(idea.id)}
-            stageId={""}
-            stages={[]}
-            isAdmin={false}
           />
         ))}
       </div>

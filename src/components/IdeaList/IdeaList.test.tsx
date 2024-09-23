@@ -21,7 +21,7 @@ vi.mock("../../hooks/user/useUser", () => ({
   default: vi.fn(),
 }));
 
-import useUser from "../../hooks/user/useUser";
+import useUser from "../../hooks/User/useUser";
 
 // Test ideas
 const testIdeas = [
@@ -39,7 +39,7 @@ const testIdeas = [
     innovationScore: 10,
     assignedClusterId: null,
     ideatorClusterId: "00000000-0000-0000-0000-000000000000",
-    stageId: "00000000-0000-0000-0000-000000000000",
+    stageId: "6d129657-2a4c-473a-95cc-b44350d2863a",
     innovationTypeId: null,
     towards2050Ids: ["00000000-0000-0000-0000-000000000000"],
     successPillarIds: ["00000000-0000-0000-0000-000000000000"],
@@ -73,7 +73,7 @@ const testIdeas = [
     innovationScore: 0,
     assignedClusterId: null,
     ideatorClusterId: "00000000-0000-0000-0000-000000000000",
-    stageId: "00000000-0000-0000-0000-000000000000",
+    stageId: "6d129657-2a4c-473a-95cc-b44350d2863a",
     innovationTypeId: null,
     towards2050Ids: ["00000000-0000-0000-0000-000000000000"],
     successPillarIds: ["00000000-0000-0000-0000-000000000000"],
@@ -107,7 +107,7 @@ const testIdeas = [
     innovationScore: 0,
     assignedClusterId: null,
     ideatorClusterId: "00000000-0000-0000-0000-000000000000",
-    stageId: "00000000-0000-0000-0000-000000000000",
+    stageId: "20c29c8f-7e14-487b-bf96-837e0feb85ce",
     innovationTypeId: null,
     towards2050Ids: ["00000000-0000-0000-0000-000000000000"],
     successPillarIds: ["00000000-0000-0000-0000-000000000000"],
@@ -120,6 +120,19 @@ const testIdeas = [
     votes: [],
     comments: [],
     userId: null,
+  },
+];
+
+const testStages = [
+  {
+    id: "20c29c8f-7e14-487b-bf96-837e0feb85ce",
+    name: "Not Progressing",
+    colour: "#FF9F9F",
+  },
+  {
+    id: "6d129657-2a4c-473a-95cc-b44350d2863a",
+    name: "Unassigned",
+    colour: "#EAEAEA",
   },
 ];
 
@@ -143,6 +156,9 @@ const createTestQueryClient = () =>
 const server = setupServer(
   http.get(`api/ideas`, () => {
     return HttpResponse.json(testIdeas);
+  }),
+  http.get(`api/stages`, () => {
+    return HttpResponse.json(testStages);
   })
 );
 

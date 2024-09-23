@@ -1,7 +1,7 @@
 import { render, screen, fireEvent } from "@testing-library/react";
 import { describe, it, expect, vi } from "vitest";
 import { SideBarInput } from "./SideBarInput";
-import '@testing-library/jest-dom'
+import "@testing-library/jest-dom";
 
 describe("SideBarInput", () => {
   const onChangeMock = vi.fn();
@@ -70,7 +70,6 @@ describe("SideBarInput", () => {
   });
 
   it("renders correctly with 'date' type", () => {
-
     render(
       <SideBarInput
         name="approval"

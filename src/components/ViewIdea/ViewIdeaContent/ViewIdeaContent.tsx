@@ -3,11 +3,22 @@ import { Title, SubTitle } from "../../Typography";
 import { SideBarElement } from "../SideBarElement/SideBarElement";
 import { ViewIdeaLayout } from "../ViewIdeaLayout/ViewIdeaLayout";
 import IdeaVoteButtons from "../../IdeaHeader/IdeaVoteButtons/IdeaVoteButtons";
-import { Idea, SuccessPillar, Toward2050, Vote } from "../../../types";
+import {
+  Cluster,
+  Idea,
+  InnovationType,
+  Stage,
+  SuccessPillar,
+  Toward2050,
+  Vote,
+} from "../../../types";
 import { useToward2050 } from "../../../hooks/Toward2050s/useToward2050s";
 import { useSuccessPillar } from "../../../hooks/SuccessPillars/useSuccessPillars";
 import { useImpact } from "../../../hooks/Impacts/useImpacts";
 import { idToString } from "../../../utils/StringUtils";
+import { useCluster } from "../../../hooks/Clusters/useClusters";
+import { useStage } from "../../../hooks/Stages/useStages";
+import { useInnovationType } from "../../../hooks/InnovationType/useInnovationTypes";
 
 export function ViewIdeaContent({
   idea,
@@ -35,6 +46,11 @@ export function ViewIdeaContent({
   // Options for the Impacts multi-select dropdown
   const { impacts } = useImpact();
 
+  const { clusters } = useCluster();
+
+  const { stages } = useStage();
+
+  const { innovationTypes } = useInnovationType();
   const mainColumnContent = (
     <div className="flex flex-col gap-5">
       <div className="flex flex-col gap-2">
@@ -86,7 +102,6 @@ export function ViewIdeaContent({
             (id) => id?.userId === userId && id?.voteStatus > 0
           )
         }
-        s
         hasDownVoted={
           !!idea?.votes?.find(
             (id) => id?.userId === userId && id?.voteStatus < 0
@@ -115,7 +130,6 @@ export function ViewIdeaContent({
         subtitle="Posted on"
       />
       <SideBarElement
-        // Todo: this needs to change on backend install.
         content={
           idea?.towards2050Ids.length
             ? idea?.towards2050Ids
@@ -155,22 +169,52 @@ export function ViewIdeaContent({
         subtitle="Impact"
       />
       <SideBarElement
-        content={idea?.ideatorClusterId ? idea?.ideatorClusterId : "-"}
+        content={
+          idea?.impactIds?.length > 0
+            ? idea?.impactIds
+                .map((impact) => {
+                  return idToString<SuccessPillar>(impact, impacts ?? []);
+                })
+                .join("\r\n")
+            : "-"
+        }
+        subtitle="Impact"
+      />
+
+      <SideBarElement
+        content={
+          idea?.ideatorClusterId
+            ? idToString<Cluster>(idea?.ideatorClusterId, clusters ?? [])
+            : "-"
+        }
         subtitle="Cluster (Ideator)"
         hidden={!isAdmin}
       />
       <SideBarElement
-        content={idea?.stageId ? idea?.stageId : "-"}
+        content={
+          idea?.stageId ? idToString<Stage>(idea?.stageId, stages ?? []) : "-"
+        }
         subtitle="Current Stage"
         hidden={!isAdmin}
       />
       <SideBarElement
-        content={idea?.innovationTypeId ? idea?.innovationTypeId : "-"}
+        content={
+          idea?.innovationTypeId
+            ? idToString<InnovationType>(
+                idea?.innovationTypeId,
+                innovationTypes ?? []
+              )
+            : "-"
+        }
         subtitle="Type Of Innovation"
         hidden={!isAdmin}
       />
       <SideBarElement
-        content={idea?.assignedClusterId ? idea?.assignedClusterId : "-"}
+        content={
+          idea?.assignedClusterId
+            ? idToString<Cluster>(idea?.assignedClusterId, clusters ?? [])
+            : "-"
+        }
         subtitle="Cluster (Assigned)"
         hidden={!isAdmin}
       />

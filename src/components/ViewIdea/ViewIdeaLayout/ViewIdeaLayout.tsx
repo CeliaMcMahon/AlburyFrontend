@@ -2,7 +2,7 @@ import { ReactNode } from "react";
 import { Title } from "../../Typography";
 
 export function ViewIdeaLayout({
-  sideBarContent: sideBarContent,
+  sideBarContent,
   mainColumnContent,
   comments,
   commentCount,

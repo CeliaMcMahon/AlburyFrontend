@@ -68,11 +68,11 @@ export function IdeaList({
             new Date(b.createdDate).getTime()
           );
         case SortOrder.MostVotes:
-          return b.votes.length - a.votes.length;
+          return (b?.votes?.length ?? 0) - (a?.votes?.length ?? 0);
         case SortOrder.HighestScore:
           return b.innovationScore - a.innovationScore;
         case SortOrder.Stage:
-          return a?.stageId?.localeCompare(b?.stageId);
+          return a?.stageId?.localeCompare(b?.stageId ?? "");
         default:
           return 0;
       }
@@ -135,12 +135,17 @@ export function IdeaList({
             key={idea.id}
             title={idea.name}
             body={idea.description}
-            upvotes={idea.votes.filter((vote) => vote.voteStatus === 1).length}
-            downVotes={
-              idea.votes.filter((vote) => vote.voteStatus === -1).length
+            upvotes={
+              idea?.votes?.filter((vote) => vote.voteStatus === 1).length ?? 0
             }
-            commentCount={idea.comments.length}
+            downVotes={
+              idea?.votes?.filter((vote) => vote.voteStatus === -1).length ?? 0
+            }
+            commentCount={idea?.comments?.length ?? 0}
             onClick={() => handleOnClick(idea.id)}
+            stageId={""}
+            stages={[]}
+            isAdmin={false}
           />
         ))}
       </div>

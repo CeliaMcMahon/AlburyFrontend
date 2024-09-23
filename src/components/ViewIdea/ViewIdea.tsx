@@ -1,4 +1,4 @@
-import { ReactNode, useState } from "react";
+import { ReactNode, useCallback, useState } from "react";
 import { EditIdeaContent } from "./EditIdeaContent/EditIdeaContent";
 import { ViewIdeaContent } from "./ViewIdeaContent/ViewIdeaContent";
 import IconButton from "../IconButton/IconButton";
@@ -9,6 +9,7 @@ import IdeaHeader from "../IdeaHeader/IdeaHeader";
 import { useIdea } from "../../hooks/Ideas/useIdea";
 import { Idea, Vote } from "../../types";
 import { useNavigate } from "react-router-dom";
+import { useSubmitVote } from "../../hooks/Votes/useSubmitVote";
 
 /**
  * Renders a page for viewing an idea. The page includes a title, description, and optional fields for benefits, innovation metrics, key stakeholders, and strategy alignment.
@@ -45,9 +46,17 @@ export default function ViewIdea({
   const updateIdea = (idea: Idea) => console.log("Updating Idea", idea);
   const deleteIdea = (ideaId: string) => console.log("Deleting Idea", ideaId);
   const approveIdea = (ideaId: string) => console.log("Approving Idea", ideaId);
-  const handleVote = (vote: Vote) => console.log("Voting on Idea", vote);
+  const userId = "84ac4d6d-de19-485a-9dc1-8a197ff1f890";
 
-  const userId = "asdasjdioajodjaosidjaos";
+  const { voteOnIdea } = useSubmitVote();
+
+  const handleVote = useCallback((vote: Vote) => {
+    console.log("Voting on Idea", vote);
+    const x = async () => {
+      voteOnIdea(ideaId, userId, vote.voteStatus);
+    };
+    x();
+  }, []);
 
   // Function to handle form changes
   const onFormChange = (field: keyof Idea, value: Idea[keyof Idea]) => {};

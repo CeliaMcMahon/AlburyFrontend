@@ -18,29 +18,34 @@ interface UseSubmitVoteResult {
 /**
  * Custom hook for submitting a vote on an idea.
  * Uses a React Query mutation to handle the state and process of vote submission.
- * 
+ *
  * @returns {UseSubmitVoteResult} An object containing the mutation function (voteOnIdea) and mutation state.
  */
 export function useSubmitVote(): UseSubmitVoteResult {
   const queryClient = useQueryClient(); // Initialize query client
 
-  const { mutate, isPending, isError, error, data } = useMutation<Vote, Error, { ideaId: string, userId: string, voteStatus: number }>({
+  const { mutateAsync, isPending, isError, error, data } = useMutation<
+    Vote,
+    Error,
+    { ideaId: string; userId: string; voteStatus: number }
+  >({
     mutationFn: submitVote,
     onSuccess: (variables) => {
       // Invalidate the query for the specific idea to refresh it with the new data
-      queryClient.invalidateQueries({ queryKey: ["idea", variables.ideaId] });      
+      console.log("variables", variables);
+      queryClient.invalidateQueries({ queryKey: ["idea", variables.id] });
     },
   });
   // Wrap mutate to accept three parameters and pass them as an object
   const voteOnIdea = (ideaId: string, userId: string, voteStatus: number) => {
-    mutate({ ideaId, userId, voteStatus }); // Package the arguments as a single object
+    mutateAsync({ ideaId, userId, voteStatus }); // Package the arguments as a single object
   };
 
   return {
-    voteOnIdea,  // Mutation trigger function
-    isPending,  // Indicates whether the vote is being submitted
-    isError,     // Indicates whether an error occurred during the mutation
-    error,       // Contains error details, if any
-    data,        // Contains the result of the successful vote submission
+    voteOnIdea, // Mutation trigger function
+    isPending, // Indicates whether the vote is being submitted
+    isError, // Indicates whether an error occurred during the mutation
+    error, // Contains error details, if any
+    data, // Contains the result of the successful vote submission
   };
 }

@@ -4,6 +4,12 @@ import { SideBarInput } from "../SideBarInput/SideBarInput";
 import { ViewIdeaLayout } from "../ViewIdeaLayout/ViewIdeaLayout";
 import IdeaVoteButtons from "../../IdeaHeader/IdeaVoteButtons/IdeaVoteButtons";
 import { Idea, Vote } from "../../../types";
+import { useToward2050 } from "../../../hooks/Toward2050s/useToward2050s";
+import { useSuccessPillar } from "../../../hooks/SuccessPillars/useSuccessPillars";
+import { useImpact } from "../../../hooks/Impacts/useImpacts";
+import { useCluster } from "../../../hooks/Clusters/useClusters";
+import { useStage } from "../../../hooks/Stages/useStages";
+import { useInnovationType } from "../../../hooks/InnovationType/useInnovationTypes";
 
 export function EditIdeaContent({
   idea,
@@ -24,6 +30,13 @@ export function EditIdeaContent({
   comments?: ReactNode;
   commentCount?: number;
 }) {
+  const { toward2050s } = useToward2050();
+  const { successPillars } = useSuccessPillar();
+  const { impacts } = useImpact();
+  const { clusters } = useCluster();
+  const { stages } = useStage();
+  const { innovationTypes } = useInnovationType();
+
   const mainColumnContent = (
     <div className="flex flex-col gap-5">
       <div className="flex flex-col gap-2">
@@ -139,7 +152,7 @@ export function EditIdeaContent({
         name="userId"
         subtitle="Posted By"
         type="text"
-        content={idea.userId ?? "-"}
+        content={idea.userId ?? ""}
         onChange={onInputChange}
         isEditable={false}
       />
@@ -154,58 +167,88 @@ export function EditIdeaContent({
       <SideBarInput
         name="towards2050Ids"
         subtitle="Toward 2050"
-        type="select"
-        content={idea.towards2050Ids}
+        type="checkboxSelect"
+        content={idea.towards2050Ids ?? [""]}
         onChange={onInputChange}
-        options={[{ value: "", label: "Select Toward 2050" }]}
+        options={toward2050s?.map((towards2050) => ({
+          value: towards2050.id,
+          label: towards2050.name,
+        }))}
       />
       <SideBarInput
         name="successPillarIds"
         subtitle="Success Pillars"
-        type="select"
-        content={idea.successPillarIds}
+        type="checkboxSelect"
+        content={idea.successPillarIds ?? [""]}
         onChange={onInputChange}
-        options={[{ value: "", label: "Select Success Pillars" }]}
+        options={successPillars?.map((successPillar) => ({
+          value: successPillar.id,
+          label: successPillar.name,
+        }))}
       />
       <SideBarInput
         name="impactIds"
         subtitle="Impact"
-        type="select"
-        content={idea.impactIds}
+        type="checkboxSelect"
+        content={idea.impactIds ?? [""]}
         onChange={onInputChange}
-        options={[{ value: "", label: "Select Impact" }]}
+        options={impacts?.map((impact) => ({
+          value: impact.id,
+          label: impact.name,
+        }))}
       />
       <SideBarInput
         name="ideatorClusterId"
         subtitle="Cluster (Ideator)"
         type="select"
-        content={idea.ideatorClusterId}
+        content={idea.ideatorClusterId ?? ""}
         onChange={onInputChange}
-        options={[{ value: "", label: "Select Cluster (Ideator)" }]}
+        options={clusters?.map((cluster) => ({
+          value: cluster.id,
+          label: cluster.name,
+        }))}
       />
       <SideBarInput
         name="stageId"
         subtitle="Current Stage"
         type="select"
-        content={idea.stageId}
+        content={idea.stageId ?? ""}
         onChange={onInputChange}
-        options={[{ value: "", label: "Select Current Stage" }]}
+        options={stages?.map((stage) => ({
+          value: stage.id,
+          label: stage.name,
+        }))}
       />
       <SideBarInput
         name="innovationMetric"
         subtitle="Type Of Innovation"
         type="checkboxSelect"
-        content={idea.innovationMetric}
+        content={idea.innovationMetric ?? ""}
         onChange={onInputChange}
-        options={[{ value: "", label: "Select Type Of Innovation" }]}
+        options={[
+          ...(innovationTypes?.map((innovationMetric) => ({
+            value: innovationMetric.id,
+            label: innovationMetric.name,
+          })) ?? []),
+          {
+            value: "",
+            label: "No selection",
+          },
+        ]}
       />
       <SideBarInput
         name="assignedClusterId"
         subtitle="Cluster (Assigned)"
         type="checkboxSelect"
-        content={idea.assignedClusterId}
+        content={idea.assignedClusterId ?? []}
         onChange={onInputChange}
-        options={[{ value: "", label: "Select Cluster (Assigned)" }]}
+        options={[
+          { value: "", label: "No selection" },
+          ...(clusters?.map((cluster) => ({
+            value: cluster.id,
+            label: cluster.name,
+          })) ?? []),
+        ]}
       />
       <SideBarInput
         name="innovationScore"
@@ -213,7 +256,6 @@ export function EditIdeaContent({
         type="number"
         content={idea.innovationScore ?? 0}
         onChange={onInputChange}
-        options={[{ value: "", label: "Select Innovation Score" }]}
       />
       <SideBarInput
         name="generatedScore"

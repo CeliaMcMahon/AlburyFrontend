@@ -110,7 +110,6 @@ export function IdeaList({
           <input
             id="show-rejected"
             type="checkbox"
-            role="checkbox"
             className="w-6 h-6"
             checked={showRejected}
             onChange={() => setShowRejected(!showRejected)}

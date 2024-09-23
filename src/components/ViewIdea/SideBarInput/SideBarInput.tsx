@@ -62,10 +62,15 @@ export function SideBarInput({
       case "select":
         inputElement = (
           <select
-            value={content as string}
+            value={options?.find((opt) => opt.value === content)?.value ?? ""}
+            defaultValue={""}
             onChange={(event) => onChange(name, event.target.value)}
             className="w-full p-2 border border-gray-300 rounded-sm focus:border-blue-500 focus:outline-none"
           >
+            <option disabled selected value="">
+              {" "}
+              -- select an option --{" "}
+            </option>
             {options?.map((option) => (
               <option key={option.value} value={option.value}>
                 {option.label}

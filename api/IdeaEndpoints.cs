@@ -101,6 +101,10 @@ public class IdeaEndpoints
         [HttpTrigger(AuthorizationLevel.Anonymous, "post", Route = "ideas/{ideaId:guid}/vote")] HttpRequest req,
         ILogger log, Guid ideaId)
     {
+        var token = Utils.GetToken(req);
+        var principal = Utils.ValidateToken(token);
+        var isAdmin = Utils.IsAdmin(principal);
+
         var command = await req.Deserialize<VoteOnIdeaCommand>();
         if (command is null || command.IdeaId != ideaId)
         {

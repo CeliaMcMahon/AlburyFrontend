@@ -9,7 +9,7 @@ import { useCluster } from "../../../hooks/Clusters/useClusters";
 import { useSuccessPillar } from "../../../hooks/SuccessPillars/useSuccessPillars";
 import { useImpact } from "../../../hooks/Impacts/useImpacts";
 import { useToward2050 } from "../../../hooks/Toward2050s/useToward2050s";
-
+import { useCreateIdea } from "../../../hooks/Ideas/usecreateIdea";
 // Props interface specifying whether the user is an admin
 interface SubmitAnIdeaFormProps {
   isAdmin: boolean;
@@ -51,6 +51,7 @@ const SubmitAnIdeaForm: React.FC<SubmitAnIdeaFormProps> = ({ isAdmin }) => {
     problemDescription: "",
     benefitDescription: "",
   });
+  const { createIdea } = useCreateIdea();
 
   // State to keep track of which form fields have validation errors
   const [errors, setErrors] = useState<{ [key in keyof FormState]?: boolean }>(
@@ -162,10 +163,25 @@ const SubmitAnIdeaForm: React.FC<SubmitAnIdeaFormProps> = ({ isAdmin }) => {
    */
   const handleSubmit = () => {
     if (validateForm()) {
-      console.log("Form Data Submitted:", formState);
+      createIdea({
+        name: formState.subject,
+        description: formState.problemDescription,
+        benefit: formState.benefitDescription,
+        ideatorClusterId: formState.selectedCluster?.value as string,
+        towards2050Ids: formState.selectedThemes.map(
+          (theme) => theme.value
+        ) as string[],
+        successPillarIds: formState.selectedPillars.map(
+          (pillar) => pillar.value
+        ) as string[],
+        impactIds: formState.selectedImpacts.map(
+          (impact) => impact.value
+        ) as string[],
+      });
       showSuccessToast(
         "Thank you! Your idea has been submitted. It will appear in the list once it has been approved."
       );
+      navigate("/");
     } else {
       showErrorToast("Please complete all required fields.");
     }

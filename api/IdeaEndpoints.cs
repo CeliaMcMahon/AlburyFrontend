@@ -114,4 +114,26 @@ public class IdeaEndpoints
         var result = await _sender.Send(command);
         return new OkObjectResult(result);
     }
+
+    /// <summary>
+    /// Function to handle requests for commenting on an idea.
+    /// </summary>
+    /// <param name="req">The HTTP request containing the comment data.</param>
+    /// <param name="log">Logger instance.</param>
+    /// <param name="ideaId">The ID of the idea being commented on.</param>
+    /// <returns>Result of processing the comment.</returns>
+    [Function("commentOnIdea")]
+    public async Task<IActionResult> Comment(
+        [HttpTrigger(AuthorizationLevel.Anonymous, "post", Route = "ideas/{ideaId:guid}/comment")] HttpRequest req,
+        ILogger log, Guid ideaId)
+    {
+        var command = await req.Deserialize<CommentOnIdeaCommand>();
+        if (command is null || command.IdeaId != ideaId)
+        {
+            return new BadRequestResult();
+        }
+
+        var result = await _sender.Send(command);
+        return new OkObjectResult(result);
+    }
 }

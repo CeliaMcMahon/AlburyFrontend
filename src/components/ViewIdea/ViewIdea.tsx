@@ -10,6 +10,7 @@ import { useIdea } from "../../hooks/Ideas/useIdea";
 import { Idea, Vote } from "../../types";
 import { useNavigate } from "react-router-dom";
 import { useSubmitVote } from "../../hooks/Votes/useSubmitVote";
+import Comments from "../Comments/Comments/Comments";
 
 /**
  * Renders a page for viewing an idea. The page includes a title, description, and optional fields for benefits, innovation metrics, key stakeholders, and strategy alignment.
@@ -21,13 +22,9 @@ import { useSubmitVote } from "../../hooks/Votes/useSubmitVote";
  */
 export default function ViewIdea({
   isAdmin,
-  comments,
-  commentCount,
   ideaId,
 }: {
   isAdmin: boolean;
-  comments?: ReactNode;
-  commentCount?: number;
   ideaId: string;
 }) {
   const [isEditing, setIsEditing] = useState(false);
@@ -189,8 +186,10 @@ export default function ViewIdea({
         <ViewIdeaContent
           idea={idea}
           isAdmin={isAdmin}
-          comments={comments}
-          commentCount={commentCount}
+          comments={
+            <Comments comments={idea?.comments} id={ideaId} userId={userId} />
+          }
+          commentCount={idea?.comments?.length ?? 0}
           buttons={buttons}
           handleVote={handleVote}
           userId={userId}

@@ -6,7 +6,7 @@ exports[`CommentComponent > matches snapshot 1`] = `
     class="box-border p-6"
   >
     <div
-      class="flex items-center justify-start space-x-40"
+      class="flex items-center justify-start space-x-10"
     >
       <a
         class="underline"
@@ -15,8 +15,8 @@ exports[`CommentComponent > matches snapshot 1`] = `
       </a>
       <time
         class=""
-        datetime="1726616944856"
-        timeago-id="606"
+        datetime="1727022558916"
+        timeago-id="616"
       >
         just now
       </time>

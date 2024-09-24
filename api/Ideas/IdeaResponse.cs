@@ -28,7 +28,7 @@ public record IdeaResponse(
     string KeyStakeholders,
     string StrategyAlignment,
     DateOnly? PanelDate,
-    DateOnly CreatedDate,
+    DateTime CreatedDate,
     int InnovationScore,
     Guid? AssignedClusterId,
     Guid? IdeatorClusterId,

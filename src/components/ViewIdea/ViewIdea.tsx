@@ -48,13 +48,16 @@ export default function ViewIdea({
 
   const { voteOnIdea } = useSubmitVote();
 
-  const handleVote = useCallback((vote: Vote) => {
-    console.log("Voting on Idea", vote);
-    const x = async () => {
-      voteOnIdea(ideaId, userId, vote.voteStatus);
-    };
-    x();
-  }, []);
+  const handleVote = useCallback(
+    (vote: Vote) => {
+      console.log("Voting on Idea", vote);
+      const x = async () => {
+        voteOnIdea(ideaId, userId, vote.voteStatus);
+      };
+      x();
+    },
+    [ideaId, userId, voteOnIdea]
+  );
 
   // Function to handle form changes
   const onFormChange = (field: keyof Idea, value: Idea[keyof Idea]) => {};

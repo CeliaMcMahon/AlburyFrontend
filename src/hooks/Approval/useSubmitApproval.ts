@@ -18,17 +18,21 @@ interface UseSubmitApprovalResult {
 /**
  * Custom hook for submitting an approval on an idea.
  * Uses a React Query mutation to handle the state and process of approval submission.
- * 
+ *
  * @returns {UseSubmitApprovalResult} An object containing the mutation function (approvalOfIdea) and mutation state.
  */
 export function useSubmitApproval(): UseSubmitApprovalResult {
   const queryClient = useQueryClient(); // Initialize query client
 
-  const { mutate, isPending, isError, error, data } = useMutation<Approval, Error, { ideaId: string, userId: string }>({
+  const { mutate, isPending, isError, error, data } = useMutation<
+    Approval,
+    Error,
+    { ideaId: string; userId: string }
+  >({
     mutationFn: submitApproval,
     onSuccess: (variables) => {
       // Invalidate the query for the specific idea to refresh it with the new data
-      queryClient.invalidateQueries({ queryKey: ["idea", variables.ideaId] });      
+      queryClient.invalidateQueries({ queryKey: ["idea", variables.id] });
     },
   });
   // Wrap mutate to accept three parameters and pass them as an object
@@ -37,10 +41,10 @@ export function useSubmitApproval(): UseSubmitApprovalResult {
   };
 
   return {
-    approvalOfIdea,  // Mutation trigger function
-    isPending,  // Indicates whether the approval is being submitted
-    isError,     // Indicates whether an error occurred during the mutation
-    error,       // Contains error details, if any
-    data,        // Contains the result of the successful approval submission
+    approvalOfIdea, // Mutation trigger function
+    isPending, // Indicates whether the approval is being submitted
+    isError, // Indicates whether an error occurred during the mutation
+    error, // Contains error details, if any
+    data, // Contains the result of the successful approval submission
   };
 }

@@ -1,4 +1,4 @@
-import { ReactNode, useCallback, useState } from "react";
+import { useCallback, useState } from "react";
 import { EditIdeaContent } from "./EditIdeaContent/EditIdeaContent";
 import { ViewIdeaContent } from "./ViewIdeaContent/ViewIdeaContent";
 import IconButton from "../IconButton/IconButton";
@@ -11,6 +11,7 @@ import { Idea, Vote } from "../../types";
 import { useNavigate } from "react-router-dom";
 import { useSubmitVote } from "../../hooks/Votes/useSubmitVote";
 import Comments from "../Comments/Comments/Comments";
+import { useSubmitApproval } from "../../hooks/Approval/useSubmitApproval";
 
 /**
  * Renders a page for viewing an idea. The page includes a title, description, and optional fields for benefits, innovation metrics, key stakeholders, and strategy alignment.
@@ -29,6 +30,7 @@ export default function ViewIdea({
 }) {
   const [isEditing, setIsEditing] = useState(false);
   const { idea } = useIdea(ideaId);
+  const { approvalOfIdea } = useSubmitApproval();
 
   const navigate = useNavigate();
 
@@ -42,7 +44,6 @@ export default function ViewIdea({
   // Todo replace with backend integration
   const updateIdea = (idea: Idea) => console.log("Updating Idea", idea);
   const deleteIdea = (ideaId: string) => console.log("Deleting Idea", ideaId);
-  const approveIdea = (ideaId: string) => console.log("Approving Idea", ideaId);
   const userId = "84ac4d6d-de19-485a-9dc1-8a197ff1f890";
 
   const { voteOnIdea } = useSubmitVote();
@@ -104,23 +105,25 @@ export default function ViewIdea({
           <div className="flex gap-4 ">
             {isEditing ? (
               <>
-                <Button
-                  size="sm"
-                  fontSize="sm"
-                  onClick={() =>
-                    showModal(
-                      "Approve",
-                      "Are you sure you want to approve this idea and save all progress? Once an idea has been approved, it will be visible to all users.",
-                      () => {
-                        approveIdea(idea.id);
-                        updateIdea(idea);
-                        setIsEditing(false);
-                      }
-                    )
-                  }
-                >
-                  Approve Idea
-                </Button>
+                {(idea.approval?.isApproved ?? true) && (
+                  <Button
+                    size="sm"
+                    fontSize="sm"
+                    onClick={() =>
+                      showModal(
+                        "Approve",
+                        "Are you sure you want to approve this idea and save all progress? Once an idea has been approved, it will be visible to all users.",
+                        () => {
+                          approvalOfIdea(idea.id, userId);
+                          updateIdea(idea);
+                          setIsEditing(false);
+                        }
+                      )
+                    }
+                  >
+                    Approve Idea
+                  </Button>
+                )}
 
                 <IconButton
                   icon={<XIcon />}

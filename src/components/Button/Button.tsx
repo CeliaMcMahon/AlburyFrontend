@@ -41,8 +41,8 @@ const Button = ({
     sm: "text-base",
     lg: "text-2xl",
   };
- 
-  if(!isVisible){
+
+  if (!isVisible) {
     return null;
   }
 

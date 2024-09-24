@@ -7,7 +7,7 @@ import { deleteIdeaMutation } from "./mutations/deleteIdea";
  */
 export function useDeleteIdea() {
   const {
-    mutate: deleteIdea,
+    mutateAsync: deleteIdea,
     isPending,
     isError,
     error,

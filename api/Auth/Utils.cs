@@ -98,5 +98,5 @@ public static class Utils
     /// <param name="principal">The ClaimsPrincipal representing the authenticated user.</param>
     /// <returns>The user ID as a GUID.</returns>
     public static Guid GetUserId(ClaimsPrincipal principal) =>
-        Guid.Parse(principal.Claims.FirstOrDefault(c => c.Type == "http://schemas.microsoft.com/identity/claims/objectidentifier")?.Value ?? throw new BadHttpRequestException("User ID not found in claims."));
+        Guid.Parse(principal.Claims.FirstOrDefault(c => c.Type == "http://schemas.microsoft.com/identity/claims/objectidentifier")?.Value ?? throw new AuthException("User ID not found in claims."));
 }

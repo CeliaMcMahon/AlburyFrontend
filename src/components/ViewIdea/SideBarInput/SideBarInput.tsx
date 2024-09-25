@@ -63,7 +63,6 @@ export function SideBarInput({
         inputElement = (
           <select
             value={options?.find((opt) => opt.value === content)?.value ?? ""}
-            defaultValue={""}
             onChange={(event) => onChange(name, event.target.value)}
             className="w-full p-2 border border-gray-300 rounded-sm focus:border-blue-500 focus:outline-none"
           >
@@ -81,7 +80,6 @@ export function SideBarInput({
         break;
 
       case "number":
-        console.log(content);
         inputElement = (
           <input
             type="number"
@@ -95,6 +93,15 @@ export function SideBarInput({
       case "checkboxSelect":
         inputElement = (
           <CheckBoxSelect
+            value={
+              content
+                ? (content as string[])?.map((value) => ({
+                    value,
+                    label:
+                      options?.find((opt) => opt.value === value)?.label ?? "",
+                  }))
+                : []
+            }
             items={(options ?? []).map(
               (opt) => ({ value: opt.value, label: opt.label } as SelectOption)
             )}

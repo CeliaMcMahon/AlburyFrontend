@@ -252,7 +252,7 @@ export function EditIdeaContent({
       />
       <SideBarInput
         name="innovationScore"
-        subtitle="Innovation Score asasdasdasd"
+        subtitle="Innovation Score"
         type="number"
         content={idea.innovationScore ?? 0}
         onChange={onInputChange}

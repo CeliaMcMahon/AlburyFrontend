@@ -21,7 +21,7 @@ export interface SelectOption {
  */
 const Option = (
   props: OptionProps<SelectOption, true, GroupBase<SelectOption>>
-) => {
+): JSX.Element => {
   const { isSelected, label } = props;
 
   return (
@@ -41,7 +41,9 @@ const Option = (
 /**
  * Custom ClearIndicator component to clear the selection.
  */
-const ClearIndicator = (props: ClearIndicatorProps<any>) => {
+const ClearIndicator = (
+  props: ClearIndicatorProps<SelectOption, true>
+): JSX.Element => {
   const { clearValue } = props;
 
   return (
@@ -60,32 +62,31 @@ const ClearIndicator = (props: ClearIndicatorProps<any>) => {
  * @param {Object} props - The props for the CheckBoxSelect component.
  * @param {Array<SelectOption>} props.items - The options for the select dropdown.
  * @param {Function} props.onSelectChange - The function to call when the selected options change.
+ * @param {MultiValue<SelectOption>?} props.value - The current selected options.
  * @returns {JSX.Element} - The JSX element representing the CheckBoxSelect component.
  */
 export function CheckBoxSelect({
   items,
   onSelectChange,
+  value,
 }: {
   items: SelectOption[];
   onSelectChange: (
     selected: MultiValue<SelectOption>
   ) => Promise<boolean> | void;
+  value: MultiValue<SelectOption>;
 }) {
-  const [selectedOptions, setSelectedOptions] = useState<
-    MultiValue<SelectOption>
-  >([]);
+  const [selectedOptions, setSelectedOptions] =
+    useState<MultiValue<SelectOption>>(value);
 
+  console.log(value);
   const handleChange = async (
     selected: MultiValue<SelectOption>
   ): Promise<void> => {
-    if (onSelectChange) {
-      const isSelectionValid = await onSelectChange(selected);
+    const isSelectionValid = await onSelectChange(selected);
 
-      if (isSelectionValid !== false) {
-        setSelectedOptions(selected || []); // Handle clear selections properly
-      }
-    } else {
-      setSelectedOptions(selected || []); // Ensure empty array is set on clear
+    if (isSelectionValid !== false) {
+      setSelectedOptions(selected || []); // Handle clear selections properly
     }
   };
 

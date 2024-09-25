@@ -19,19 +19,26 @@ namespace Albury.Auth
 
         public async Task<IEnumerable<SecurityKey>> GetSigningKeysAsync()
         {
-            var response = await _httpClient.GetAsync(_metadataAddress);
-            response.EnsureSuccessStatusCode();
+            try
+            {
+                var response = await _httpClient.GetAsync(_metadataAddress);
+                response.EnsureSuccessStatusCode();
 
-            var json = await response.Content.ReadAsStringAsync();
-            var jwksUri = JObject.Parse(json)["jwks_uri"].ToString();
+                var json = await response.Content.ReadAsStringAsync();
+                var jwksUri = JObject.Parse(json)["jwks_uri"].ToString();
 
-            var jwksResponse = await _httpClient.GetAsync(jwksUri);
-            jwksResponse.EnsureSuccessStatusCode();
+                var jwksResponse = await _httpClient.GetAsync(jwksUri);
+                jwksResponse.EnsureSuccessStatusCode();
 
-            var jwksJson = await jwksResponse.Content.ReadAsStringAsync();
-            var keys = new JsonWebKeySet(jwksJson).Keys;
+                var jwksJson = await jwksResponse.Content.ReadAsStringAsync();
+                var keys = new JsonWebKeySet(jwksJson).Keys;
 
-            return keys;
+                return keys;
+            }
+            catch (Exception e)
+            {
+                throw new AuthException("Failed to get signing keys.", e);
+            }
         }
 
         public string GetToken(HttpRequest req)

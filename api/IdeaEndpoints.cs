@@ -35,7 +35,7 @@ public class IdeaEndpoints
     /// <returns>Result of executing the function.</returns>
     [Function("ideas")]
     public async Task<IActionResult> Run(
-        [HttpTrigger(AuthorizationLevel.Anonymous, "get", "post", "put", Route = "ideas/{id:guid?}")] HttpRequest req,
+        [HttpTrigger(AuthorizationLevel.Anonymous, "get", "post", "put", "delete", Route = "ideas/{id:guid?}")] HttpRequest req,
         ILogger log, Guid? id)
     {
         switch (req.Method)
@@ -75,6 +75,27 @@ public class IdeaEndpoints
                     var result = await _sender.Send(command);
                     return new OkObjectResult(result);
                 }
+            case "DELETE":
+                {
+                    if (id is null)
+                    {
+                        return new BadRequestResult();
+                    }
+
+                    // Create and send the DeleteIdeaCommand
+                    var command = new DeleteIdeaCommand(id.Value);
+                    var success = await _sender.Send(command);
+
+                    if (success)
+                    {
+                        return new NoContentResult(); // Return 204 No Content if successful
+                    }
+                    else
+                    {
+                        return new NotFoundResult(); // Return 404 Not Found if deletion fails
+                    }
+                }
+
             default:
                 return new BadRequestResult();
         }
@@ -93,6 +114,50 @@ public class IdeaEndpoints
         ILogger log, Guid ideaId)
     {
         var command = await req.Deserialize<VoteOnIdeaCommand>();
+        if (command is null || command.IdeaId != ideaId)
+        {
+            return new BadRequestResult();
+        }
+
+        var result = await _sender.Send(command);
+        return new OkObjectResult(result);
+    }
+
+    /// <summary>
+    /// Function to handle requests for commenting on an idea.
+    /// </summary>
+    /// <param name="req">The HTTP request containing the comment data.</param>
+    /// <param name="log">Logger instance.</param>
+    /// <param name="ideaId">The ID of the idea being commented on.</param>
+    /// <returns>Result of processing the comment.</returns>
+    [Function("commentOnIdea")]
+    public async Task<IActionResult> Comment(
+        [HttpTrigger(AuthorizationLevel.Anonymous, "post", Route = "ideas/{ideaId:guid}/comment")] HttpRequest req,
+        ILogger log, Guid ideaId)
+    {
+        var command = await req.Deserialize<CommentOnIdeaCommand>();
+        if (command is null || command.IdeaId != ideaId)
+        {
+            return new BadRequestResult();
+        }
+
+        var result = await _sender.Send(command);
+        return new OkObjectResult(result);
+    }
+
+    /// <summary>
+    /// Function to handle requests for approving an idea.
+    /// </summary>
+    /// <param name="req">The HTTP request containing the approval data.</param>
+    /// <param name="log">Logger instance.</param>
+    /// <param name="ideaId">The ID of the idea being approved.</param>
+    /// <returns>Result of processing the approval.</returns>
+    [Function("approvalOfIdea")]
+    public async Task<IActionResult> Approval(
+        [HttpTrigger(AuthorizationLevel.Anonymous, "post", Route = "ideas/{ideaId:guid}/approval")] HttpRequest req,
+        ILogger log, Guid ideaId)
+    {
+        var command = await req.Deserialize<ApprovalOfIdeaCommand>();
         if (command is null || command.IdeaId != ideaId)
         {
             return new BadRequestResult();

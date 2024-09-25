@@ -6,13 +6,11 @@ import Comment from "./Comment";
 const dummyComment: {
   id: string;
   name: string;
-  userId: string;
   timePosted: Date;
   message: string;
 } = {
   id: "test_id",
   name: "Test Name",
-  userId: "testUserID",
   timePosted: new Date(),
   message: "Test Message",
 };
@@ -36,4 +34,9 @@ describe("CommentComponent", () => {
     const { getByText } = render(<Comment {...dummyComment} />);
     expect(getByText("Test Message")).toBeInTheDocument();
   });
+
+  it("matches snapshot", () => {
+    const { container } = render(<Comment {...dummyComment} />);
+    expect(container).toMatchSnapshot();
+  });  
 });

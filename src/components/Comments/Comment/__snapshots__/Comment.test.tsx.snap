@@ -1,0 +1,35 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`CommentComponent > matches snapshot 1`] = `
+<div>
+  <div
+    class="box-border p-6"
+  >
+    <div
+      class="flex items-center justify-start space-x-10"
+    >
+      <a
+        class="underline"
+      >
+        Test Name
+      </a>
+      <time
+        class=""
+        datetime="1727022558916"
+        timeago-id="616"
+      >
+        just now
+      </time>
+    </div>
+    <div
+      class="py-1 text-sm text-left break-words"
+    >
+      <div
+        class="text-normal font-normal text-black"
+      >
+        Test Message
+      </div>
+    </div>
+  </div>
+</div>
+`;

@@ -1,7 +1,7 @@
 namespace Albury.InnovationTypes;
 
 /// <summary>
-/// Response representing a InnovationType.
+/// Response representing an InnovationType.
 /// </summary>
 /// <param name="Id"></param>
 /// <param name="Name"></param>

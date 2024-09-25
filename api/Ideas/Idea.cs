@@ -1,3 +1,4 @@
+using Albury.Approvals;
 using Albury.Comments;
 using Albury.Votes;
 using Newtonsoft.Json;
@@ -69,7 +70,7 @@ public class Idea : IResponseRepresentable<IdeaResponse>
     /// The date when the idea was created.
     /// </summary>
     [JsonProperty("createdDate")]
-    public DateOnly CreatedDate { get; private set; }
+    public DateTime CreatedDate { get; private set; }
 
     /// <summary>
     /// A numerical score representing the innovative value of the idea.
@@ -123,7 +124,7 @@ public class Idea : IResponseRepresentable<IdeaResponse>
     /// The approval status and details for this idea.
     /// </summary>
     [JsonProperty("approval")]
-    public Approval Approval { get; private set; }
+    public Approval? Approval { get; set; }
 
     /// <summary>
     /// List of votes cast for this idea.
@@ -168,7 +169,7 @@ public class Idea : IResponseRepresentable<IdeaResponse>
         Name = name;
         Description = description;
         Benefit = benefit;
-        CreatedDate = DateOnly.FromDateTime(DateTime.UtcNow);
+        CreatedDate = DateTime.Now;
         IdeatorClusterId = ideatorClusterId;
         Towards2050Ids = towards2050Ids;
         SuccessPillarIds = successPillarIds;
@@ -176,7 +177,7 @@ public class Idea : IResponseRepresentable<IdeaResponse>
 
         // Defaults for a new Idea.
         InnovationScore = 0;
-        Approval = new Approval();
+        Approval = null;
         Votes = new List<Vote>();
         Comments = new List<Comment>();
         KeyStakeholders = "";
@@ -222,7 +223,7 @@ public class Idea : IResponseRepresentable<IdeaResponse>
         string keyStakeholders,
         string strategyAlignment,
         DateOnly? panelDate,
-        DateOnly createdDate,
+        DateTime createdDate,
         int innovationScore,
         Guid? assignedClusterId,
         Guid? ideatorClusterId,
@@ -339,7 +340,7 @@ public class Idea : IResponseRepresentable<IdeaResponse>
             Towards2050Ids,
             SuccessPillarIds,
             ImpactIds,
-            Approval,
+            Approval ?? null,
             Votes,
             Comments,
             UserId

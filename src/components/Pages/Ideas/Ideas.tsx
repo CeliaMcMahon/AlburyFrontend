@@ -3,7 +3,7 @@ import IntroSection from "../../IntroSection/IntroSection";
 
 export default function Ideas() {
   return (
-    <div className="flex flex-col w-full gap-4 my-5 gap-y-10 md:p-4 md:px-16">
+    <div className="flex flex-col w-full gap-4 p-2 my-5 gap-y-10 md:p-4 md:px-16">
       <IntroSection textSize="sm">
         Welcome to the Council's Innovations Hub! This dynamic platform is
         designed for staff to engage and collaborate on shaping the future of

@@ -25,7 +25,7 @@ function HelpMarkDown() {
 
   return (
     <div className="p-4 mx-auto max-w-7xl">
-      <h1 className="mb-6 text-4xl font-semibold">Help Topics</h1>
+      <h1 className="mb-6 text-4xl font-semibold text-AlburyNavy">User Guide</h1>
       <div className="space-y-4 markdown-body">
         {helpFiles.map((file) => (
           <details key={file.filename} className="bg-white border border-gray-200 rounded-lg shadow-md">

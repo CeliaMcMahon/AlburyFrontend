@@ -9,7 +9,6 @@ import Text from "../../Typography/Text";
  *
  * @param {string} id - The identifier of the comment itself. Used to stablize the list.
  * @param {string} name - The name of the account posting the comment.
- * @param {string} userId - The identifier of the account.
  * @param {Date} timePosted - The timestamp at which the message was posted.
  * @param {string} message - The main content of the comment.
  */
@@ -29,7 +28,7 @@ const Comment = ({
 
   return (
     <div key={id} className="box-border p-6">
-      <div className="flex items-center justify-start space-x-40">
+      <div className="flex items-center justify-start space-x-10">
         <a className="underline">
           {name}
         </a>

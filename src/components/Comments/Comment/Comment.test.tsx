@@ -6,13 +6,11 @@ import Comment from "./Comment";
 const dummyComment: {
   id: string;
   name: string;
-  userId: string;
   timePosted: Date;
   message: string;
 } = {
   id: "test_id",
   name: "Test Name",
-  userId: "testUserID",
   timePosted: new Date(),
   message: "Test Message",
 };

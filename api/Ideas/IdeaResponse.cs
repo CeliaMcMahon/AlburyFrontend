@@ -1,3 +1,4 @@
+using Albury.Approvals;
 using Albury.Comments;
 using Albury.Votes;
 
@@ -27,7 +28,7 @@ public record IdeaResponse(
     string KeyStakeholders,
     string StrategyAlignment,
     DateOnly? PanelDate,
-    DateOnly CreatedDate,
+    DateTime CreatedDate,
     int InnovationScore,
     Guid? AssignedClusterId,
     Guid? IdeatorClusterId,
@@ -36,7 +37,7 @@ public record IdeaResponse(
     List<Guid> Towards2050Ids,
     List<Guid> SuccessPillarIds,
     List<Guid> ImpactIds,
-    Approval Approval,
+    Approval? Approval,
     List<Vote> Votes,
     List<Comment> Comments,
     Guid? UserId

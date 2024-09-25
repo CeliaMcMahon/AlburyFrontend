@@ -5,7 +5,7 @@ import { Cluster } from "../../../types";
  * @returns {Promise<Cluster[]>} A promise that resolves to an array of Cluster documents.
  */
 export const fetchClusterQuery = async (): Promise<Cluster[]> => {
-  const response = await fetch("/api/cluster");
+  const response = await fetch("/api/clusters");
   const json = await response.json();
   return json;
 };

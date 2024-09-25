@@ -1,3 +1,4 @@
+using Albury.Auth;
 using MediatR;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -15,21 +16,27 @@ namespace Albury.Function
         /// The logger.
         /// </summary>
         private readonly ILogger<StageEndpoints> _logger;
-        
+
         /// <summary>
         /// The sender.
         /// </summary>
         private readonly ISender _sender;
 
         /// <summary>
+        /// The authentication service.
+        /// </summary>
+        private readonly IAuthService _authService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="StageEndpoints"/> class.
         /// </summary>
         /// <param name="logger"></param>
         /// <param name="sender"></param>
-        public StageEndpoints(ILogger<StageEndpoints> logger, ISender sender)
+        public StageEndpoints(ILogger<StageEndpoints> logger, ISender sender, IAuthService authService)
         {
             _logger = logger;
             _sender = sender;
+            _authService = authService;
         }
 
         /// <summary>
@@ -41,6 +48,9 @@ namespace Albury.Function
         [Function("stages")]
         public async Task<IActionResult> Run([HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "stages/{id:guid?}")] HttpRequest req, Guid? id)
         {
+            var token = _authService.GetToken(req);
+            _ = await _authService.ValidateTokenAsync(token);
+
             switch (req.Method)
             {
                 case "GET":

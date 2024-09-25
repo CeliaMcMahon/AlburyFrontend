@@ -160,7 +160,11 @@ export function EditIdeaContent({
         name="createdDate"
         subtitle="Posted on"
         type="date"
-        content={idea.createdDate}
+        content={
+          idea.createdDate
+            ? new Date(idea.createdDate).toLocaleDateString()
+            : new Date()
+        }
         onChange={onInputChange}
         isEditable={false}
       />
@@ -223,12 +227,12 @@ export function EditIdeaContent({
         name="innovationMetric"
         subtitle="Type Of Innovation"
         type="checkboxSelect"
-        content={idea.innovationMetric ?? ""}
+        content={idea.innovationTypeId ?? ""}
         onChange={onInputChange}
         options={[
-          ...(innovationTypes?.map((innovationMetric) => ({
-            value: innovationMetric.id,
-            label: innovationMetric.name,
+          ...(innovationTypes?.map((innovationTypeId) => ({
+            value: innovationTypeId.id,
+            label: innovationTypeId.name,
           })) ?? []),
           {
             value: "",
@@ -275,7 +279,7 @@ export function EditIdeaContent({
         name="panelDate"
         subtitle="Panel Date"
         type="date"
-        content={idea.panelDate}
+        content={idea.panelDate ? new Date(idea.panelDate) : undefined}
         onChange={onInputChange}
       />
       <SideBarInput

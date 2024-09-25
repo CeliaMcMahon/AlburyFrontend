@@ -157,18 +157,7 @@ export function ViewIdeaContent({
         }
         subtitle="Success Pillars"
       />
-      <SideBarElement
-        content={
-          idea?.impactIds?.length > 0
-            ? idea?.impactIds
-                .map((impact) => {
-                  return idToString<SuccessPillar>(impact, impacts ?? [])?.name;
-                })
-                .join("\r\n")
-            : "-"
-        }
-        subtitle="Impact"
-      />
+
       <SideBarElement
         content={
           idea?.impactIds?.length > 0

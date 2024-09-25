@@ -49,7 +49,7 @@ namespace Albury.Function
         public async Task<IActionResult> Run([HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "clusters/{id:guid?}")] HttpRequest req, Guid? id)
         {
             var token = _authService.GetToken(req);
-            var principal = await _authService.ValidateTokenAsync(token);
+            _ = await _authService.ValidateTokenAsync(token);
 
             switch (req.Method)
             {

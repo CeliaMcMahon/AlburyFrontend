@@ -135,7 +135,7 @@ public class IdeaEndpoints
         Guid ideaId)
     {
         var token = _authService.GetToken(req);
-        var principal = await _authService.ValidateTokenAsync(token);
+        _ = await _authService.ValidateTokenAsync(token);
 
         var command = await req.Deserialize<VoteOnIdeaCommand>();
         if (command is null || command.IdeaId != ideaId)
@@ -160,7 +160,7 @@ public class IdeaEndpoints
         Guid ideaId)
     {
         var token = _authService.GetToken(req);
-        var principal = await _authService.ValidateTokenAsync(token);
+        _ = await _authService.ValidateTokenAsync(token);
 
         var command = await req.Deserialize<CommentOnIdeaCommand>();
         if (command is null || command.IdeaId != ideaId)
@@ -185,7 +185,7 @@ public class IdeaEndpoints
         Guid ideaId)
     {
         var token = _authService.GetToken(req);
-        var principal = await _authService.ValidateTokenAsync(token);
+        _ = await _authService.ValidateTokenAsync(token);
 
         var command = await req.Deserialize<ApprovalOfIdeaCommand>();
         if (command is null || command.IdeaId != ideaId)

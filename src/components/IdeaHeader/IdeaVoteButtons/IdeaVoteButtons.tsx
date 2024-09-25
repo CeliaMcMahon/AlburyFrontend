@@ -45,7 +45,7 @@ const IdeaVoteButtons = ({
 
   return (
     <div
-      className={`flex gap-5 align-right ${
+      className={`flex gap-5 col-span-2 align-right ${
         !showIdeaScore ? "justify-start gap-[33%]" : "justify-between"
       }`}
     >

@@ -4,13 +4,13 @@ As an administrator, you will see everything a user will see, with some addition
 
 Each idea card will have a colour on the left hand side, indicating the current stage of the idea. It will also have two additional icons - the innovation score and the current stage.
 
-![alt text](../../../public/adminList.png)
+![alt text](/adminList.png)
 
 ### Sorting Ideas
 
 Ideas can be sorted by the following criteria:
 
-![alt text](../../../public/2024-09-23_18h33_01.png)
+![alt text](/2024-09-23_18h33_01.png)
 
 **Newest** - The most recently created ideas.
 
@@ -26,4 +26,4 @@ Ideas can be sorted by the following criteria:
 
 Additionally, ideas that have been rejected can be toggled on and off using the "Show rejected" checkbox. These ideas will appear with a red colour bar on the left hand side of the idea card.
 
-![alt text](../../../public/rejectedList.png)
+![alt text](/rejectedList.png)

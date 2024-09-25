@@ -20,12 +20,24 @@ public class IdeaEndpoints
     private readonly ISender _sender;
 
     /// <summary>
+    /// The authentication service.
+    /// </summary>
+    private readonly IAuthService _authService;
+
+    /// <summary>
+    /// The logger.
+    /// </summary>
+    private readonly ILogger<IdeaEndpoints> _logger;
+
+    /// <summary>
     /// Initializes a new instance of the <see cref="IdeaEndpoints"/> class.
     /// </summary>
     /// <param name="sender"></param>
-    public IdeaEndpoints(ISender sender)
+    public IdeaEndpoints(ISender sender, ILogger<IdeaEndpoints> logger, IAuthService authService)
     {
         _sender = sender;
+        _logger = logger;
+        _authService = authService;
     }
 
     /// <summary>
@@ -37,11 +49,11 @@ public class IdeaEndpoints
     [Function("ideas")]
     public async Task<IActionResult> Run(
         [HttpTrigger(AuthorizationLevel.Anonymous, "get", "post", "put", "delete", Route = "ideas/{id:guid?}")] HttpRequest req,
-        ILogger log, Guid? id)
+        Guid? id)
     {
-        var token = Utils.GetToken(req);
-        var principal = Utils.ValidateToken(token);
-        var isAdmin = Utils.IsAdmin(principal);
+        var token = _authService.GetToken(req);
+        var principal = await _authService.ValidateTokenAsync(token);
+        var isAdmin = _authService.IsAdmin(principal);
 
         switch (req.Method)
         {
@@ -120,11 +132,10 @@ public class IdeaEndpoints
     [Function("voteOnIdea")]
     public async Task<IActionResult> Vote(
         [HttpTrigger(AuthorizationLevel.Anonymous, "post", Route = "ideas/{ideaId:guid}/vote")] HttpRequest req,
-        ILogger log, Guid ideaId)
+        Guid ideaId)
     {
-        var token = Utils.GetToken(req);
-        var principal = Utils.ValidateToken(token);
-        var isAdmin = Utils.IsAdmin(principal);
+        var token = _authService.GetToken(req);
+        var principal = await _authService.ValidateTokenAsync(token);
 
         var command = await req.Deserialize<VoteOnIdeaCommand>();
         if (command is null || command.IdeaId != ideaId)
@@ -146,8 +157,11 @@ public class IdeaEndpoints
     [Function("commentOnIdea")]
     public async Task<IActionResult> Comment(
         [HttpTrigger(AuthorizationLevel.Anonymous, "post", Route = "ideas/{ideaId:guid}/comment")] HttpRequest req,
-        ILogger log, Guid ideaId)
+        Guid ideaId)
     {
+        var token = _authService.GetToken(req);
+        var principal = await _authService.ValidateTokenAsync(token);
+
         var command = await req.Deserialize<CommentOnIdeaCommand>();
         if (command is null || command.IdeaId != ideaId)
         {
@@ -168,8 +182,11 @@ public class IdeaEndpoints
     [Function("approvalOfIdea")]
     public async Task<IActionResult> Approval(
         [HttpTrigger(AuthorizationLevel.Anonymous, "post", Route = "ideas/{ideaId:guid}/approval")] HttpRequest req,
-        ILogger log, Guid ideaId)
+        Guid ideaId)
     {
+        var token = _authService.GetToken(req);
+        var principal = await _authService.ValidateTokenAsync(token);
+
         var command = await req.Deserialize<ApprovalOfIdeaCommand>();
         if (command is null || command.IdeaId != ideaId)
         {

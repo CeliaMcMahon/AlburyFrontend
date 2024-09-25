@@ -1,3 +1,4 @@
+using Albury.Auth;
 using MediatR;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -22,14 +23,20 @@ namespace Albury.Function
     private readonly ISender _sender;
 
     /// <summary>
+    /// The authentication service.
+    /// </summary>
+    private readonly IAuthService _authService;
+
+    /// <summary>
     /// Initializes a new instance of the <see cref="ImpactEndpoints"/> class.
     /// </summary>
     /// <param name="logger"></param>
     /// <param name="sender"></param>
-    public ImpactEndpoints(ILogger<ImpactEndpoints> logger, ISender sender)
+    public ImpactEndpoints(ILogger<ImpactEndpoints> logger, ISender sender, IAuthService authService)
     {
       _logger = logger;
       _sender = sender;
+      _authService = authService;
     }
 
     /// <summary>
@@ -41,6 +48,9 @@ namespace Albury.Function
     [Function("impacts")]
     public async Task<IActionResult> Run([HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "impacts/{id:guid?}")] HttpRequest req, Guid? id)
     {
+      var token = _authService.GetToken(req);
+      var principal = await _authService.ValidateTokenAsync(token);
+
       switch (req.Method)
       {
         case "GET":

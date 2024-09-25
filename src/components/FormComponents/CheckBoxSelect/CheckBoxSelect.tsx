@@ -4,6 +4,7 @@ import Select, {
   GroupBase,
   OptionProps,
   MultiValue,
+  ClearIndicatorProps,
 } from "react-select";
 
 export interface SelectOption {
@@ -21,20 +22,34 @@ export interface SelectOption {
 const Option = (
   props: OptionProps<SelectOption, true, GroupBase<SelectOption>>
 ) => {
-  // Destructure the isSelected and label properties from the props object.
   const { isSelected, label } = props;
 
-  // Return the JSX element representing the Option component.
   return (
     <components.Option {...props}>
-      {/* Render a div element with flexbox properties to align the checkbox and label. */}
       <div className="flex items-center gap-2">
-        {/* Render an input element of type checkbox with the checked state based on isSelected. */}
-        <input type="checkbox" defaultChecked={isSelected} />
-        {/* Render a label element with the label text. */}
-        <label htmlFor="checkbox-select">{label}</label>
+        <input
+          type="checkbox"
+          checked={isSelected}
+          onChange={() => null} // Prevent React warning, checkbox state is controlled by Select
+        />
+        <label>{label}</label>
       </div>
     </components.Option>
+  );
+};
+
+/**
+ * Custom ClearIndicator component to clear the selection.
+ */
+const ClearIndicator = (props: ClearIndicatorProps<any>) => {
+  const { clearValue } = props;
+
+  return (
+    <div onClick={clearValue} style={{ cursor: "pointer" }}>
+      <components.ClearIndicator {...props}>
+        <span>✕</span>
+      </components.ClearIndicator>
+    </div>
   );
 };
 
@@ -56,16 +71,10 @@ export function CheckBoxSelect({
     selected: MultiValue<SelectOption>
   ) => Promise<boolean> | void;
 }) {
-  // Initialize the state for the selected options.
   const [selectedOptions, setSelectedOptions] = useState<
     MultiValue<SelectOption>
   >([]);
 
-  /**
-   * Handles the change event of the select dropdown.
-   * @param {MultiValue<SelectOption>} selected - The selected options.
-   * @returns {Promise<void>} - A promise that resolves when the selected options are updated.
-   */
   const handleChange = async (
     selected: MultiValue<SelectOption>
   ): Promise<void> => {
@@ -73,11 +82,10 @@ export function CheckBoxSelect({
       const isSelectionValid = await onSelectChange(selected);
 
       if (isSelectionValid !== false) {
-        setSelectedOptions(selected);
+        setSelectedOptions(selected || []); // Handle clear selections properly
       }
     } else {
-      // If no validation function is provided, update the selected options.
-      setSelectedOptions(selected);
+      setSelectedOptions(selected || []); // Ensure empty array is set on clear
     }
   };
 
@@ -88,10 +96,11 @@ export function CheckBoxSelect({
       isMulti
       closeMenuOnSelect={false}
       hideSelectedOptions={false}
-      components={{ Option }}
+      components={{ Option, ClearIndicator }}
       value={selectedOptions}
       onChange={handleChange}
       placeholder="Choose all applicable options..."
+      isClearable
       styles={{
         option: (provided) => ({
           ...provided,

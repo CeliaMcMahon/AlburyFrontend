@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { EditIdeaContent } from "./EditIdeaContent/EditIdeaContent";
 import { ViewIdeaContent } from "./ViewIdeaContent/ViewIdeaContent";
 import IconButton from "../IconButton/IconButton";
@@ -12,15 +12,10 @@ import { useNavigate } from "react-router-dom";
 import { useSubmitVote } from "../../hooks/Votes/useSubmitVote";
 import Comments from "../Comments/Comments/Comments";
 import { useSubmitApproval } from "../../hooks/Approval/useSubmitApproval";
+import { useDeleteIdea } from "../../hooks/Ideas/useDeleteIdea";
+import Loader from "../Loader/Loader";
+import { useUpdateIdea } from "../../hooks/Ideas/useUpdateIdea";
 
-/**
- * Renders a page for viewing an idea. The page includes a title, description, and optional fields for benefits, innovation metrics, key stakeholders, and strategy alignment.
- *
- * @param {boolean} isAdmin - Indicates if the user has admin rights. Admins can edit the email field, while non-admins cannot.
- * @param {ReactNode} [comments] - Optional comments react node to be rendered on the page.
- * @param {number} [commentCount] - Optional comment count to be displayed on the page.
- * @returns {ReactElement} The ViewIdea component to be rendered.
- */
 export default function ViewIdea({
   isAdmin,
   ideaId,
@@ -29,10 +24,14 @@ export default function ViewIdea({
   ideaId: string;
 }) {
   const [isEditing, setIsEditing] = useState(false);
-  const { idea } = useIdea(ideaId);
+  const { idea, isError, isLoading } = useIdea(ideaId);
   const { approvalOfIdea } = useSubmitApproval();
 
   const navigate = useNavigate();
+  const [tempIdea, setTempIdea] = useState<Idea>(idea);
+  const { voteOnIdea } = useSubmitVote();
+  const { deleteIdea } = useDeleteIdea();
+  const { updateIdea } = useUpdateIdea();
 
   const [modalProps, setModalProps] = useState({
     showModal: false,
@@ -41,28 +40,34 @@ export default function ViewIdea({
     buttons: [] as ButtonProps[],
   });
 
-  // Todo replace with backend integration
-  const updateIdea = (idea: Idea) => console.log("Updating Idea", idea);
-  const deleteIdea = (ideaId: string) => console.log("Deleting Idea", ideaId);
-  const userId = "84ac4d6d-de19-485a-9dc1-8a197ff1f890";
+  // Sync tempIdea with idea when it changes
+  useEffect(() => {
+    setTempIdea(idea);
+  }, [idea]);
 
-  const { voteOnIdea } = useSubmitVote();
+  useEffect(() => {
+    if (isError && !isLoading && !idea) {
+      navigate("/404");
+    }
+  }, [idea, isError, isLoading, navigate]);
+
+  const userId = "84ac4d6d-de19-485a-9dc1-8a197ff1f890";
 
   const handleVote = useCallback(
     (vote: Vote) => {
-      console.log("Voting on Idea", vote);
-      const x = async () => {
-        voteOnIdea(ideaId, userId, vote.voteStatus);
-      };
-      x();
+      voteOnIdea(ideaId, userId, vote.voteStatus);
     },
     [ideaId, userId, voteOnIdea]
   );
 
-  // Function to handle form changes
-  const onFormChange = (field: keyof Idea, value: Idea[keyof Idea]) => {};
+  // Update the form data in local state
+  const onFormChange = (field: keyof Idea, value: Idea[keyof Idea]) => {
+    setTempIdea((prevIdea) => ({
+      ...prevIdea,
+      [field]: value,
+    }));
+  };
 
-  // Modal button generators
   const generateModalButtons: (confirmCallback: () => void) => ButtonProps[] = (
     confirmCallback: () => void
   ) => [
@@ -103,12 +108,13 @@ export default function ViewIdea({
       <div>
         <IdeaHeader />
       </div>
+
       {isAdmin && (
         <div className="grid items-stretch justify-end">
           <div className="flex gap-4 ">
             {isEditing ? (
               <>
-                {(idea.approval?.isApproved ?? true) && (
+                {(idea?.approval?.isApproved ?? true) && (
                   <Button
                     size="sm"
                     fontSize="sm"
@@ -118,7 +124,9 @@ export default function ViewIdea({
                         "Are you sure you want to approve this idea and save all progress? Once an idea has been approved, it will be visible to all users.",
                         () => {
                           approvalOfIdea(idea.id, userId);
-                          updateIdea(idea);
+                          if (tempIdea) {
+                            updateIdea({ id: idea?.id, updatedIdea: tempIdea });
+                          }
                           setIsEditing(false);
                         }
                       )
@@ -143,7 +151,9 @@ export default function ViewIdea({
                   icon={<Save />}
                   tooltip="Save Changes"
                   onClick={() => {
-                    updateIdea(idea);
+                    if (tempIdea) {
+                      updateIdea({ id: idea?.id, updatedIdea: tempIdea }); // Save the updated idea to the database
+                    }
                     setIsEditing(false);
                   }}
                 />
@@ -176,14 +186,27 @@ export default function ViewIdea({
     </div>
   );
 
+  if (isLoading) {
+    return (
+      <>
+        <IdeaHeader />
+        <div className="flex items-center justify-center w-full h-full">
+          <Loader isLoading={true} size={"2xl"}>
+            <></>
+          </Loader>
+        </div>
+      </>
+    );
+  }
+
   return (
     <>
       <Modal {...modalProps} />
       {isEditing ? (
         <EditIdeaContent
-          idea={idea}
+          idea={tempIdea} // Pass the updated idea to EditIdeaContent
           isAdmin={isAdmin}
-          onInputChange={onFormChange}
+          onInputChange={onFormChange} // Pass the change handler
           buttons={buttons}
           handleVote={handleVote}
           userId={userId}

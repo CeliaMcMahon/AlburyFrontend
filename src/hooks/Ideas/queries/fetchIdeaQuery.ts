@@ -18,5 +18,11 @@ export const fetchIdeaQuery = async ({
   const [, ideaId] = queryKey; // Extract ideaId from queryKey
   const response = await fetch("/api/ideas/" + ideaId);
   const json = await response.json();
+
+  // check for errors
+  if (!response.ok) {
+    throw new Error("Failed to fetch idea");
+  }
+
   return { idea: json };
 };

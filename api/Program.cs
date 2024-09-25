@@ -4,6 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Albury.Ideas;
 using Albury.Middleware;
 using Microsoft.Azure.Cosmos;
+using Albury.Auth;
 
 var host = new HostBuilder()
     .ConfigureFunctionsWebApplication(builder =>
@@ -18,6 +19,8 @@ var host = new HostBuilder()
         // Dependency Injection.
         services.AddApplicationInsightsTelemetryWorkerService();
         services.ConfigureFunctionsApplicationInsights();
+        services.AddLogging();
+        services.AddHttpClient();
         services.AddMediatR(cfg =>
         {
             cfg.RegisterServicesFromAssemblyContaining<Program>();
@@ -30,6 +33,7 @@ var host = new HostBuilder()
         services.AddScoped<IInnovationTypeRepository, CosmosInnovationTypeRepository>();
         services.AddScoped<IStageRepository, CosmosStageRepository>();
         services.AddScoped<IImpactRepository, CosmosImpactRepository>();
+        services.AddScoped<IAuthService, AuthService>();
     })
     .Build();
 

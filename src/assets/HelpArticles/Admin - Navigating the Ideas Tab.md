@@ -1,24 +1,29 @@
-# Navigating the Ideas Tab
+## 1. Navigate to the "Ideas" page
 
-As an administrator, you can see everything that a user would see, including two new criteria:
-**Idea Score** - (i don't have the full context to what this directly quantifies!)
-**Stage** - The stage of development that the idea is into being implemented. Also represented in the colored strip on the side of the idea.
+As an administrator, you will see everything a user will see, with some additional features.
 
-![alt text](../../../public/2024-09-23_18h16_38.png)
+Each idea card will have a colour on the left hand side, indicating the current stage of the idea. It will also have two additional icons - the innovation score and the current stage.
 
+![alt text](../../../public/adminList.png)
 
-## Sorting 
+### Sorting Ideas
 
 Ideas can be sorted by the following criteria:
 
 ![alt text](../../../public/2024-09-23_18h33_01.png)
 
 **Newest** - The most recently created ideas.
+
 **Oldest** - The least recently created ideas.
+
 **Most Votes** - The ideas with the highest amount of user upvotes.
-**Highest Score** - The ideas with the highest idea score.
+
+**Highest Score** - The ideas with the highest innovation score.
+
 **Stage** - The ideas furthest along into implementation.
 
-Additionally, ideas that have been rejected can be toggled on and off using the "Show rejected" checkbox.
+### Viewing Rejected Ideas
 
-[alt text](../../../public/2024-09-23_18h33_20.png)
+Additionally, ideas that have been rejected can be toggled on and off using the "Show rejected" checkbox. These ideas will appear with a red colour bar on the left hand side of the idea card.
+
+![alt text](../../../public/rejectedList.png)

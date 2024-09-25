@@ -14,50 +14,60 @@ import ViewError from "./components/ViewError/ViewError.tsx";
 const LazyLoadHelp = React.lazy(
   () => import("./components/Pages/Help/Help.tsx")
 );
+import { msalConfig } from "./auth/authConfig.ts";
+import {
+  AuthenticatedTemplate,
+  MsalProvider,
+  UnauthenticatedTemplate,
+} from "@azure/msal-react";
+import SilentSSO from "./auth/SilentSSO.tsx";
+import { Configuration, PublicClientApplication } from "@azure/msal-browser";
+
 // Create a client
 const queryClient = new QueryClient();
-
+const msalInstance = new PublicClientApplication(msalConfig as Configuration);
+await msalInstance.initialize();
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
-    {/* <MsalProvider instance={msalInstance}> */}
-    <QueryClientProvider client={queryClient}>
-      <ReactQueryDevtools />
-      <BrowserRouter>
-        {/* set up the initial route to app on * and / */}
-        {/* <AuthenticatedTemplate> */}
-        <Routes>
-          <Route path="/" element={<Layout />}>
-            <Route index element={<App />} />
-            <Route
-              path="help"
-              element={
-                <Suspense
-                  fallback={
-                    <div className="flex items-center justify-center w-full h-full">
-                      Loading...
-                    </div>
+    <MsalProvider instance={msalInstance}>
+      <QueryClientProvider client={queryClient}>
+        <ReactQueryDevtools />
+        <BrowserRouter>
+          {/* set up the initial route to app on * and / */}
+          <AuthenticatedTemplate>
+            <Routes>
+              <Route path="/" element={<Layout />}>
+                <Route index element={<App />} />
+                <Route
+                  path="help"
+                  element={
+                    <Suspense
+                      fallback={
+                        <div className="flex items-center justify-center w-full h-full">
+                          Loading...
+                        </div>
+                      }
+                    >
+                      <LazyLoadHelp />
+                    </Suspense>
                   }
-                >
-                  <LazyLoadHelp />
-                </Suspense>
-              }
-            />
-            <Route path="idea/:id" index element={<Idea />} />
-            <Route path="/404" element={<ViewError errorCode={404} />} />
-            <Route path="*" element={<Ideas />} />
-          </Route>
-          <Route
-            path="submitIdea"
-            index
-            element={<SubmitAnIdeaForm isAdmin={false} />}
-          />
-        </Routes>
-        {/* </AuthenticatedTemplate> */}
-        {/* <UnauthenticatedTemplate>
-          <Login />
-        </UnauthenticatedTemplate> */}
-      </BrowserRouter>
-    </QueryClientProvider>
-    {/* </MsalProvider> */}
+                />
+                <Route path="idea/:id" index element={<Idea />} />
+                <Route path="/404" element={<ViewError errorCode={404} />} />
+                <Route path="*" element={<Ideas />} />
+              </Route>
+              <Route
+                path="submitIdea"
+                index
+                element={<SubmitAnIdeaForm isAdmin={false} />}
+              />
+            </Routes>
+          </AuthenticatedTemplate>
+          <UnauthenticatedTemplate>
+            <SilentSSO />
+          </UnauthenticatedTemplate>
+        </BrowserRouter>
+      </QueryClientProvider>
+    </MsalProvider>
   </React.StrictMode>
 );

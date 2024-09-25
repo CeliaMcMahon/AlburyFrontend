@@ -11,6 +11,9 @@ import { LogLevel } from "@azure/msal-browser";
  * https://github.com/AzureAD/microsoft-authentication-library-for-js/blob/dev/lib/msal-browser/docs/configuration.md
  */
 
+/**
+ * TODO: Add in Albury Entra ID details.
+ */
 export const msalConfig = {
   auth: {
     clientId: "f7173e39-19a1-4864-9b1f-bd2273a1e9b3", // This is the ONLY mandatory field that you need to supply.

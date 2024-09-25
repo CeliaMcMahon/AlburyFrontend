@@ -35,7 +35,7 @@ public class IdeaEndpoints
     /// <returns>Result of executing the function.</returns>
     [Function("ideas")]
     public async Task<IActionResult> Run(
-        [HttpTrigger(AuthorizationLevel.Anonymous, "get", "post", "put", Route = "ideas/{id:guid?}")] HttpRequest req,
+        [HttpTrigger(AuthorizationLevel.Anonymous, "get", "post", "put", "delete", Route = "ideas/{id:guid?}")] HttpRequest req,
         ILogger log, Guid? id)
     {
         switch (req.Method)
@@ -75,6 +75,27 @@ public class IdeaEndpoints
                     var result = await _sender.Send(command);
                     return new OkObjectResult(result);
                 }
+            case "DELETE":
+                {
+                    if (id is null)
+                    {
+                        return new BadRequestResult();
+                    }
+
+                    // Create and send the DeleteIdeaCommand
+                    var command = new DeleteIdeaCommand(id.Value);
+                    var success = await _sender.Send(command);
+
+                    if (success)
+                    {
+                        return new NoContentResult(); // Return 204 No Content if successful
+                    }
+                    else
+                    {
+                        return new NotFoundResult(); // Return 404 Not Found if deletion fails
+                    }
+                }
+
             default:
                 return new BadRequestResult();
         }

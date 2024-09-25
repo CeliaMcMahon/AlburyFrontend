@@ -83,4 +83,17 @@ public class CosmosIdeaRepository : IIdeaRepository
         var response = await container.ReadItemAsync<Idea>(id.ToString(), new PartitionKey(id.ToString()));
         return response.Resource;
     }
+
+    /// <summary>
+    /// Deletes an Idea entity from the Cosmos DB container by its ID.
+    /// </summary>
+    /// <param name="id">The unique identifier of the Idea to delete.</param>
+    /// <returns>True if idea was successfully deleted.</returns>
+    public async Task<bool> DeleteAsync(Guid id)
+    {
+        var container = _client.GetContainer(databaseName, containerName);
+        await container.DeleteItemAsync<Idea>(id.ToString(), new PartitionKey(id.ToString()));
+        return true;
+    }
+
 }

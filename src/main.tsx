@@ -10,6 +10,7 @@ import Layout from "./components/Pages/Layout/Layout.tsx";
 import Idea from "./components/Pages/Idea/Idea.tsx";
 import Ideas from "./components/Pages/Ideas/Ideas.tsx";
 import SubmitAnIdeaForm from "./components/FormComponents/SubmitAnIdea/SubmitAnIdea.tsx";
+import ViewError from "./components/ViewError/ViewError.tsx";
 const LazyLoadHelp = React.lazy(
   () => import("./components/Pages/Help/Help.tsx")
 );
@@ -42,7 +43,7 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
               }
             />
             <Route path="idea/:id" index element={<Idea />} />
-
+            <Route path="/404" element={<ViewError errorCode={404} />} />
             <Route path="*" element={<Ideas />} />
           </Route>
           <Route

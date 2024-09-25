@@ -12,7 +12,7 @@ Fill out the form, ensuring all required fields are completed.
 
 The fields to be filled out are:
 1. **Requester** - The email address of the user submitting the idea. This will be pre-filled in and cannot be changed.
-2. **Cluster** - The general theme of which the idea falls under.
+2. **Cluster** - The cluster of the user submitting the idea.
 3. **Towards Albury 2050 Theme** - The social milestones of which implementing the idea would contribute towards fulfilling.
 4. **AlburyCity Corporate Success Pillars** - The corporate milestones of which implementing the idea would contribute towards fulfilling.
 5. **Impacted Parties** - The scopes to who implementing the idea would affect, ranging from individual people, to full communities and businesses.

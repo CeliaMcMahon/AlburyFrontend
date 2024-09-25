@@ -40,16 +40,23 @@ public static class Utils
 
     public static ClaimsPrincipal ValidateToken(string token)
     {
-        var tokenValidationParams = new TokenValidationParameters
+        try
         {
-            ValidateIssuer = true,
-            ValidateAudience = false,
-            ValidIssuer = "https://login.microsoftonline.com/0542565e-7cf0-4c31-ad35-72deec83b26c/v2.0",
-            IssuerSigningKeys = GetSigningKeysAsync().Result
-        };
+            var tokenValidationParams = new TokenValidationParameters
+            {
+                ValidateIssuer = true,
+                ValidateAudience = false,
+                ValidIssuer = "https://login.microsoftonline.com/0542565e-7cf0-4c31-ad35-72deec83b26c/v2.0",
+                IssuerSigningKeys = GetSigningKeysAsync().Result
+            };
 
-        var handler = new JwtSecurityTokenHandler();
-        return handler.ValidateToken(token, tokenValidationParams, out SecurityToken validatedToken);
+            var handler = new JwtSecurityTokenHandler();
+            return handler.ValidateToken(token, tokenValidationParams, out SecurityToken validatedToken);
+        }
+        catch (Exception e)
+        {
+            throw new AuthException("Token validation failed.", e);
+        }
     }
 
     public static bool IsAdmin(ClaimsPrincipal principal) =>

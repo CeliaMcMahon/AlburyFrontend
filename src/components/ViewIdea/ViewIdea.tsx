@@ -143,7 +143,10 @@ export default function ViewIdea({
                     showModal(
                       "Cancel",
                       "Are you sure you want to cancel? All unsaved progress will be lost.",
-                      () => setIsEditing(false)
+                      () => {
+                        setIsEditing(false);
+                        setTempIdea(idea);
+                      }
                     )
                   }
                 />

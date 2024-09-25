@@ -21,7 +21,7 @@ vi.mock("../../hooks/user/useUser", () => ({
   default: vi.fn(),
 }));
 
-import useUser from "../../hooks/User/useUser";
+import useUser from "../../hooks/user/useUser";
 
 // Test ideas
 const testIdeas = [

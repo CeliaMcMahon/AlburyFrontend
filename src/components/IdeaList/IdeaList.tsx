@@ -4,7 +4,7 @@ import IdeaCardSkeleton from "../IdeaCardSkeleton/IdeaCardSkeleton";
 import IdeaCard from "../IdeaCard/IdeaCard";
 import Text from "../Typography/Text";
 import { useStage } from "../../hooks/Stages/useStages";
-import useUser from "../../hooks/User/useUser";
+import useUser from "../../hooks/user/useUser";
 
 /**
  * Props for the IdeaList component.

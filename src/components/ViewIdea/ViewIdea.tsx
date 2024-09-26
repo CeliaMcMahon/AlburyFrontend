@@ -11,7 +11,7 @@ import { Idea, Vote } from "../../types";
 import { useNavigate } from "react-router-dom";
 import { useSubmitVote } from "../../hooks/Votes/useSubmitVote";
 import Comments from "../Comments/Comments/Comments";
-import { useSubmitApproval } from "../../hooks/Approval/useSubmitApproval";
+import { useSubmitApproval } from "../../hooks/Approvals/useSubmitApproval";
 import { useDeleteIdea } from "../../hooks/Ideas/useDeleteIdea";
 import Loader from "../Loader/Loader";
 import { useUpdateIdea } from "../../hooks/Ideas/useUpdateIdea";

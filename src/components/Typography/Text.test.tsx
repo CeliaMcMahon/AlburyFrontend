@@ -23,6 +23,6 @@ describe("Text", () => {
   it("applies the correct size class to the text", () => {
     const { container } = render(<Text>Test</Text>);
     const text = container.querySelector("div");
-    expect(text).toHaveClass("text-normal");
+    expect(text).toHaveClass("text-base");
   });
 });

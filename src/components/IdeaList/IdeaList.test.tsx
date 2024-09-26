@@ -16,12 +16,12 @@ import "@testing-library/jest-dom/vitest";
 import { act } from "react";
 import { MockedFunction } from "vitest";
 
-vi.mock("../../hooks/user/useUser", () => ({
+vi.mock("../../hooks/Auth/useUser", () => ({
   useUser: vi.fn(),
   default: vi.fn(),
 }));
 
-import useUser from "../../hooks/User/useUser";
+import useUser from "../../hooks/Auth/useUser";
 import { BrowserRouter } from "react-router-dom";
 
 // Test ideas

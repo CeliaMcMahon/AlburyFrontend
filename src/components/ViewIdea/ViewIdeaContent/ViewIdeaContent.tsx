@@ -63,7 +63,7 @@ export function ViewIdeaContent({
       <div className="flex flex-col gap-2 justify">
         <Title>Benefit</Title>
         <div className="whitespace-pre-wrap resize-y max-h-1/4">
-          {idea?.benefit ? idea?.description : "-"}
+          {idea?.benefit ? idea?.benefit : "-"}
         </div>
       </div>
       {isAdmin && (

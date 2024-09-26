@@ -2,7 +2,8 @@ import "@testing-library/jest-dom";
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { ViewIdeaContent } from "./ViewIdeaContent";
-import { Idea } from "../ViewIdea";
+import { Idea } from "../../../types";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 const mockIdea: Idea = {
   name: "Sample Idea",
@@ -22,6 +23,8 @@ const mockIdea: Idea = {
     createdDate: new Date(),
     isApproved: false,
     userId: "",
+    ideaId: "",
+    approvalDate: new Date(),
   },
   id: "",
   progressUpdate: "",
@@ -34,16 +37,17 @@ const mockIdea: Idea = {
 describe("ViewIdeaContent", () => {
   it("renders the idea's name, description, and benefit", () => {
     render(
-      <ViewIdeaContent
-        idea={mockIdea}
-        buttons={<div>Buttons Here</div>}
-        isAdmin={false}
-        comments={<div>Comments Here</div>}
-        commentCount={5}
-         handleVote={() => {}}
-         userId=""
-         
-      />
+      <QueryClientProvider client={new QueryClient()}>
+        <ViewIdeaContent
+          idea={mockIdea}
+          buttons={<div>Buttons Here</div>}
+          isAdmin={false}
+          comments={<div>Comments Here</div>}
+          commentCount={5}
+          handleVote={() => {}}
+          userId=""
+        />
+      </QueryClientProvider>
     );
 
     expect(screen.getByText("Sample Idea")).toBeInTheDocument();
@@ -53,16 +57,17 @@ describe("ViewIdeaContent", () => {
 
   it("renders admin fields when isAdmin is true", () => {
     render(
-      <ViewIdeaContent
-        idea={mockIdea}
-        buttons={<div>Buttons Here</div>}
-        isAdmin={true}
-        comments={<div>Comments Here</div>}
-        commentCount={5}
-        handleVote={() => {}}
-         userId=""
-      />
-
+      <QueryClientProvider client={new QueryClient()}>
+        <ViewIdeaContent
+          idea={mockIdea}
+          buttons={<div>Buttons Here</div>}
+          isAdmin={true}
+          comments={<div>Comments Here</div>}
+          commentCount={5}
+          handleVote={() => {}}
+          userId=""
+        />
+      </QueryClientProvider>
     );
 
     expect(screen.getByText("Progress Update")).toBeInTheDocument();
@@ -73,15 +78,17 @@ describe("ViewIdeaContent", () => {
 
   it("hides admin fields when isAdmin is false", () => {
     render(
-      <ViewIdeaContent
-        idea={mockIdea}
-        buttons={<div>Buttons Here</div>}
-        isAdmin={false}
-        comments={<div>Comments Here</div>}
-        commentCount={5}
-        handleVote={() => {}}
-         userId=""
-      />
+      <QueryClientProvider client={new QueryClient()}>
+        <ViewIdeaContent
+          idea={mockIdea}
+          buttons={<div>Buttons Here</div>}
+          isAdmin={false}
+          comments={<div>Comments Here</div>}
+          commentCount={5}
+          handleVote={() => {}}
+          userId=""
+        />
+      </QueryClientProvider>
     );
 
     expect(screen.queryByText("Progress Update")).toBeNull();

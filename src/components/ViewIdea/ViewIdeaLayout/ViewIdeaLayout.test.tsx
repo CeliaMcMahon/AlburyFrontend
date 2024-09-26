@@ -38,7 +38,7 @@ describe("ViewIdeaLayout", () => {
       />
     );
 
-    expect(screen.getByText("Comments(5)")).toBeInTheDocument();
+    expect(screen.getByText("Comments (5)")).toBeInTheDocument();
     expect(screen.getByText("Sample Comment")).toBeInTheDocument();
   });
 

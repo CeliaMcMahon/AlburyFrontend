@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { submitApproval } from "./mutations/submitApproval";
 import { Approval } from "../../types";
-import { useGraphToken } from "../Auth/useGraphToken";
+import useUser from "../Auth/useUser";
 
 interface UseSubmitApprovalResult {
   // Function to trigger the approval mutation, accepts ideaId and userId as arguments.
@@ -24,7 +24,7 @@ interface UseSubmitApprovalResult {
  */
 export function useSubmitApproval(): UseSubmitApprovalResult {
   const queryClient = useQueryClient(); // Initialize query client
-  const { token, isLoading: tokenLoading } = useGraphToken(); // Retrieve token
+  const { bearerToken } = useUser(); // Retrieve bearer token
 
   const { mutateAsync, isPending, isError, error, data } = useMutation<
     Approval,
@@ -40,8 +40,8 @@ export function useSubmitApproval(): UseSubmitApprovalResult {
 
   // Wrap mutate to include the token and submit approval
   const approvalOfIdea = (ideaId: string, userId: string) => {
-    if (token && !tokenLoading) {
-      mutateAsync({ ideaId, userId, token }); // Package the arguments as a single object
+    if (bearerToken) {
+      mutateAsync({ ideaId, userId, token: bearerToken }); // Package the arguments as a single object
     }
   };
 

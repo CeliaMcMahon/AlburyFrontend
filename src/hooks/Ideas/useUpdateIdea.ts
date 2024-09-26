@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { updateIdeaMutation } from "./mutations/updateIdea";
 import { Idea } from "../../types";
-import { useGraphToken } from "../Auth/useGraphToken";
+import useUser from "../Auth/useUser";
 
 /**
  * Custom hook for updating an idea.
@@ -9,7 +9,7 @@ import { useGraphToken } from "../Auth/useGraphToken";
  */
 export function useUpdateIdea() {
   const queryClient = useQueryClient();
-  const { token, isLoading: tokenLoading } = useGraphToken(); // Retrieve token
+  const { bearerToken: token } = useUser(); // Retrieve bearerToken
 
   const {
     mutateAsync: updateIdea, // The function to call when you want to update the idea
@@ -28,7 +28,7 @@ export function useUpdateIdea() {
 
   // Wrap updateIdea to include the token when calling the mutation
   const wrappedUpdateIdea = async (id: string, updatedIdea: Partial<Idea>) => {
-    if (token && !tokenLoading) {
+    if (token) {
       return await updateIdea({ id, updatedIdea, token }); // Pass the token
     } else {
       throw new Error("Authorization token is not available.");

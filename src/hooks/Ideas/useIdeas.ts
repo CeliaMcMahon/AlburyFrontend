@@ -2,7 +2,7 @@ import { useInfiniteQuery } from "@tanstack/react-query";
 import { fetchIdeasQuery } from "./queries/fetchIdeasQuery";
 import { useEffect, useMemo } from "react";
 import { Idea } from "../../types";
-import { useGraphToken } from "../Auth/useGraphToken";
+import useUser from "../Auth/useUser";
 
 interface UseIdeasResult {
   // Array of fetched ideas, or undefined if not yet loaded.
@@ -28,8 +28,8 @@ interface UseIdeasResult {
  * @returns {UseIdeasResult} An object containing the fetched ideas and query state.
  */
 export function useIdeas(): UseIdeasResult {
-  // Retrieve token using useGraphToken custom hook
-  const { token, isLoading: tokenLoading } = useGraphToken();
+  // Retrieve token using useUser custom hook
+  const { bearerToken: token } = useUser(); // Retrieve bearerToken
 
   const {
     data,
@@ -44,10 +44,10 @@ export function useIdeas(): UseIdeasResult {
     // Fetch ideas using fetchIdeasQuery with token.
     queryFn: ({ pageParam = 0 }) => fetchIdeasQuery({ pageParam, token: token! }),
     // Enable query only when token is available and not loading.
-    enabled: !!token && !tokenLoading,
+    enabled: !!token,
     initialPageParam: 0,
     // Future-proof pagination structure, but no further pages are fetched for now
-    getNextPageParam: (lastPage) => null, // Always return null to stop further pagination
+    getNextPageParam: () => null, // Always return null to stop further pagination
   });
 
   // Fetch all pages as long as there are more pages to fetch

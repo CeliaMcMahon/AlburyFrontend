@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Impact } from "../../types";
-import { useGraphToken } from "../Auth/useGraphToken";
 import { fetchImpactQuery } from "./queries/fetchImpactsQuery";
+import useUser from "../Auth/useUser";
 
 interface UseImpactResult {
   // Array of fetched Impact documents, or undefined if not yet loaded.
@@ -19,8 +19,8 @@ interface UseImpactResult {
  * @returns {UseImpactResult} An object containing the fetched impacts and the query state.
  */
 export function useImpact(): UseImpactResult {
-  // Retrieve token using useGraphToken custom hook
-  const { token, isLoading: tokenLoading } = useGraphToken();
+  // Retrieve token using useUser custom hook\
+  const { bearerToken: token } = useUser(); // Retrieve bearerToken
 
   const {
     data: impacts,
@@ -33,7 +33,7 @@ export function useImpact(): UseImpactResult {
     // Fetch impacts using fetchImpactQuery function with the token.
     queryFn: () => fetchImpactQuery(token!),
     // Enable the query only when token is available and not loading.
-    enabled: !!token && !tokenLoading,
+    enabled: !!token,
     // Cache the data for 1 hour.
     staleTime: 1000 * 60 * 60,
   });

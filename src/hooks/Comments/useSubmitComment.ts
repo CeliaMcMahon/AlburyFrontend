@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { submitComment } from "./mutations/submitComment";
 import { Comment } from "../../types";
-import { useGraphToken } from "../Auth/useGraphToken";
+import useUser from "../Auth/useUser";
 
 interface UseSubmitCommentResult {
   // Function to trigger the comment mutation, accepts ideaId, userId and content as arguments.
@@ -24,7 +24,7 @@ interface UseSubmitCommentResult {
  */
 export function useSubmitComment(): UseSubmitCommentResult {
   const queryClient = useQueryClient(); // Initialize query client
-  const { token, isLoading: tokenLoading } = useGraphToken(); // Retrieve token
+  const { bearerToken: token } = useUser(); // Retrieve bearerToken
 
   const { mutateAsync, isPending, isError, error, data } = useMutation<
     Comment,
@@ -40,7 +40,7 @@ export function useSubmitComment(): UseSubmitCommentResult {
 
   // Wrap mutate to include the token and submit comment
   const commentOnIdea = (ideaId: string, userId: string, content: string) => {
-    if (token && !tokenLoading) {
+    if (token) {
       mutateAsync({ ideaId, userId, content, token }); // Package the arguments as a single object
     }
   };

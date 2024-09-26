@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { createIdeaMutation } from "./mutations/createIdeaMutation";
 import { Idea } from "../../types";
-import { useGraphToken } from "../Auth/useGraphToken";
+import useUser from "../Auth/useUser";
 
 interface UseCreateIdeaResult {
   // Function to trigger the idea mutation, accepts ideaId, userId, content and createdAt as arguments.
@@ -32,7 +32,7 @@ export interface CreateIdeaInput {
  */
 export function useCreateIdea(): UseCreateIdeaResult {
   const queryClient = useQueryClient(); // Initialize query client
-  const { token, isLoading: tokenLoading } = useGraphToken(); // Retrieve token
+  const { bearerToken: token } = useUser(); // Retrieve bearerToken
 
   const { mutateAsync, isPending, isError, error } = useMutation<
     Idea,
@@ -49,7 +49,7 @@ export function useCreateIdea(): UseCreateIdeaResult {
 
   // Wrap mutateAsync to include the token in the request
   const createIdea = async (idea: CreateIdeaInput) => {
-    if (token && !tokenLoading) {
+    if (token) {
       return await mutateAsync({ idea, token }); // Pass idea and token
     } else {
       throw new Error("Authorization token is not available.");

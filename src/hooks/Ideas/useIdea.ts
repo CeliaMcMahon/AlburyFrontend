@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Idea } from "../../types";
-import { useGraphToken } from "../Auth/useGraphToken";
 import { fetchIdeaQuery } from "./queries/fetchIdeaQuery";
+import useUser from "../Auth/useUser";
 
 interface UseIdeaResult {
   idea?: Idea;
@@ -17,8 +17,8 @@ interface UseIdeaResult {
  * @returns {UseIdeaResult} An object containing the fetched idea and the query state.
  */
 export function useIdea(ideaId: string): UseIdeaResult {
-  // Retrieve token using useGraphToken custom hook
-  const { token, isLoading: tokenLoading } = useGraphToken();
+  // Retrieve token using useUser custom hook
+  const { bearerToken: token } = useUser(); // Retrieve bearerToken
 
   const { data, isLoading, isError, error } = useQuery({
     queryKey: ["idea", ideaId],
@@ -26,7 +26,7 @@ export function useIdea(ideaId: string): UseIdeaResult {
     queryFn: () =>
       fetchIdeaQuery({ queryKey: ["idea", ideaId], token: token! }),
     // Enable query only when the token is available and not loading.
-    enabled: !!token && !tokenLoading,
+    enabled: !!token,
     staleTime: 1000 * 60 * 60, // Cache the data for 1 hour
   });
 

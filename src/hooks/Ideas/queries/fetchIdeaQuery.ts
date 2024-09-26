@@ -8,30 +8,18 @@ interface FetchIdeaQueryResult {
 }
 
 /**
- * Fetches an idea from the API using the provided ideaId and token.
- * 
- * @param queryKey The queryKey array, with the second element being the ideaId.
- * @param token The Bearer token for authorization.
  * @returns {Promise<FetchIdeaQueryResult>} A promise that resolves to an object containing the fetched idea.
  */
 export const fetchIdeaQuery = async ({
   queryKey,
-  token,
 }: {
   queryKey: [string, string];
-  token: string;
 }): Promise<FetchIdeaQueryResult> => {
   const [, ideaId] = queryKey; // Extract ideaId from queryKey
-
-  // Fetch the idea with authorization using the provided token
-  const response = await fetch(`/api/ideas/${ideaId}`, {
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
-  });
+  const response = await fetch("/api/ideas/" + ideaId);
   const json = await response.json();
 
-  // Check for errors
+  // check for errors
   if (!response.ok) {
     throw new Error("Failed to fetch idea");
   }

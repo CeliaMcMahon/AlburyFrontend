@@ -2,7 +2,6 @@ import { useInfiniteQuery } from "@tanstack/react-query";
 import { fetchIdeasQuery } from "./queries/fetchIdeasQuery";
 import { useEffect, useMemo } from "react";
 import { Idea } from "../../types";
-import { useGraphToken } from "../Auth/useGraphToken";
 
 interface UseIdeasResult {
   // Array of fetched ideas, or undefined if not yet loaded.
@@ -22,15 +21,11 @@ interface UseIdeasResult {
 }
 
 /**
- * Custom hook for fetching ideas with pagination and authorization.
- * Pagination is structured but disabled for now (no next page logic).
- * 
+ * Custom hook for fetching ideas.
+ * TODO: Pagination should be added.
  * @returns {UseIdeasResult} An object containing the fetched ideas and query state.
  */
 export function useIdeas(): UseIdeasResult {
-  // Retrieve token using useGraphToken custom hook
-  const { token, isLoading: tokenLoading } = useGraphToken();
-
   const {
     data,
     isLoading,
@@ -41,16 +36,12 @@ export function useIdeas(): UseIdeasResult {
     isFetchingNextPage,
   } = useInfiniteQuery({
     queryKey: ["ideas"],
-    // Fetch ideas using fetchIdeasQuery with token.
-    queryFn: ({ pageParam = 0 }) => fetchIdeasQuery({ pageParam, token: token! }),
-    // Enable query only when token is available and not loading.
-    enabled: !!token && !tokenLoading,
+    queryFn: fetchIdeasQuery,
     initialPageParam: 0,
-    // Future-proof pagination structure, but no further pages are fetched for now
-    getNextPageParam: (lastPage) => null, // Always return null to stop further pagination
+    getNextPageParam: (lastPage) => lastPage.nextPage,
   });
 
-  // Fetch all pages as long as there are more pages to fetch
+  // Fetch all pages
   useEffect(() => {
     if (hasNextPage && !isFetchingNextPage) {
       fetchNextPage();

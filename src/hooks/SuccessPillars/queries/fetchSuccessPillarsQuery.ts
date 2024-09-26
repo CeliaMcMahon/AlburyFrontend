@@ -1,11 +1,15 @@
 import { SuccessPillar } from "../../../types";
+import { requestHelper } from "../../../utils/requestHelper";
 
 /**
- * Fetches the SuccessPillar data from the API.
+ * Fetches the SuccessPillar data from the API using the requestHelper.
+ * 
+ * @param token The Bearer token for authorization.
  * @returns {Promise<SuccessPillar[]>} A promise that resolves to an array of SuccessPillar documents.
  */
-export const fetchSuccessPillarQuery = async (): Promise<SuccessPillar[]> => {
-  const response = await fetch("/api/successPillars");
-  const json = await response.json();
-  return json;
+export const fetchSuccessPillarQuery = async (token: string): Promise<SuccessPillar[]> => {
+  // Use the requestHelper function to fetch successPillars with authorization
+  const response = await requestHelper<null, SuccessPillar[]>("/api/successPillars", "GET", null, token);
+  
+  return response;
 };

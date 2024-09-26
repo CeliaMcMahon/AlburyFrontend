@@ -1,15 +1,11 @@
 import { Stage } from "../../../types";
-import { requestHelper } from "../../../utils/requestHelper";
 
 /**
- * Fetches the Stage data from the API using the requestHelper.
- * 
- * @param token The Bearer token for authorization.
+ * Fetches the Stage data from the API.
  * @returns {Promise<Stage[]>} A promise that resolves to an array of Stage documents.
  */
-export const fetchStageQuery = async (token: string): Promise<Stage[]> => {
-  // Use the requestHelper function to fetch stages with authorization
-  const response = await requestHelper<null, Stage[]>("/api/stages", "GET", null, token);
-  
-  return response;
+export const fetchStageQuery = async (): Promise<Stage[]> => {
+  const response = await fetch("/api/stages");
+  const json = await response.json();
+  return json;
 };

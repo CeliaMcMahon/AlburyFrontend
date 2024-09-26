@@ -1,15 +1,11 @@
 import { Impact } from "../../../types";
-import { requestHelper } from "../../../utils/requestHelper";
 
 /**
- * Fetches the Impact data from the API using the requestHelper.
- * 
- * @param token The Bearer token for authorization.
+ * Fetches the Impact data from the API.
  * @returns {Promise<Impact[]>} A promise that resolves to an array of Impact documents.
  */
-export const fetchImpactQuery = async (token: string): Promise<Impact[]> => {
-  // Use the requestHelper function to fetch clusters with authorization
-  const response = await requestHelper<null, Impact[]>("/api/impacts", "GET", null, token);
-  
-  return response;
+export const fetchImpactQuery = async (): Promise<Impact[]> => {
+  const response = await fetch("/api/impacts");
+  const json = await response.json();
+  return json;
 };

@@ -5,7 +5,6 @@ import { Idea } from "../../../types";
  */
 interface FetchIdeasQueryProps {
   pageParam: number | null;
-  token: string; // Add token to props
 }
 
 /**
@@ -17,25 +16,13 @@ interface FetchIdeasQueryResult {
 }
 
 /**
- * Fetches ideas from the API with pagination and authorization.
- * 
  * @param {FetchIdeasQueryProps} props - The function props.
  * @returns {Promise<FetchIdeasQueryResult>} A promise that resolves to an object containing the fetched ideas and the next page number.
  */
 export const fetchIdeasQuery = async ({
-  pageParam = 0,
-  token,
+  pageParam = null,
 }: FetchIdeasQueryProps): Promise<FetchIdeasQueryResult> => {
-  const response = await fetch(`/api/ideas?page=${pageParam}`, {
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
-  });
+  const response = await fetch("api/ideas?page=" + (pageParam ?? 0));
   const json = await response.json();
-
-  if (!response.ok) {
-    throw new Error("Failed to fetch ideas");
-  }
-
-  return { ideas: json, nextPage: null }; // Modify to return nextPage when backend supports it
+  return { ideas: json, nextPage: null };
 };

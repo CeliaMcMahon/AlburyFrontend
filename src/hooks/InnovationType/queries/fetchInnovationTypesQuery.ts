@@ -1,15 +1,11 @@
 import { InnovationType } from "../../../types";
-import { requestHelper } from "../../../utils/requestHelper";
 
 /**
- * Fetches the InnovationType data from the API using the requestHelper.
- * 
- * @param token The Bearer token for authorization.
+ * Fetches the InnovationType data from the API.
  * @returns {Promise<InnovationType[]>} A promise that resolves to an array of InnovationType documents.
  */
-export const fetchInnovationTypeQuery = async (token: string): Promise<InnovationType[]> => {
-  // Use the requestHelper function to fetch innovationTypes with authorization
-  const response = await requestHelper<null, InnovationType[]>("/api/innovationTypes", "GET", null, token);
-  
-  return response;
+export const fetchInnovationTypeQuery = async (): Promise<InnovationType[]> => {
+  const response = await fetch("/api/innovationTypes");
+  const json = await response.json();
+  return json;
 };

@@ -1,14 +1,11 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { submitComment } from "./mutations/submitComment";
 import { Comment } from "../../types";
+import useUser from "../Auth/useUser";
 
 interface UseSubmitCommentResult {
-  // Function to trigger the comment mutation, accepts ideaId, userId, content and createdAt as arguments.
-  commentOnIdea: (
-    ideaId: string,
-    userId: string,
-    content: string
-  ) => Promise<void>;
+  // Function to trigger the comment mutation, accepts ideaId, userId and content as arguments.
+  commentOnIdea: (ideaId: string, userId: string, content: string) => void;
   // Indicates whether the comment is currently being submitted.
   isPending: boolean;
   // Indicates whether an error occurred during the comment submission.
@@ -20,18 +17,19 @@ interface UseSubmitCommentResult {
 }
 
 /**
- * Custom hook for submitting a comment on an idea.
- * Uses a React Query mutation to handle the state and process of comment submission.
+ * Custom hook for submitting a comment on an idea, with authorization.
+ * Uses a React Query mutation to handle the state and process the comment submission.
  *
  * @returns {UseSubmitCommentResult} An object containing the mutation function (commentOnIdea) and mutation state.
  */
 export function useSubmitComment(): UseSubmitCommentResult {
   const queryClient = useQueryClient(); // Initialize query client
+  const { bearerToken: token } = useUser(); // Retrieve bearerToken
 
   const { mutateAsync, isPending, isError, error, data } = useMutation<
     Comment,
     Error,
-    { ideaId: string; userId: string; content: string }
+    { ideaId: string; userId: string; content: string; token: string }
   >({
     mutationFn: submitComment,
     onSuccess: (variables) => {
@@ -39,13 +37,12 @@ export function useSubmitComment(): UseSubmitCommentResult {
       queryClient.invalidateQueries({ queryKey: ["idea", variables.id] });
     },
   });
-  // Wrap mutate to accept three parameters and pass them as an object
-  const commentOnIdea = async (
-    ideaId: string,
-    userId: string,
-    content: string
-  ) => {
-    await mutateAsync({ ideaId, userId, content }); // Package the arguments as a single object
+
+  // Wrap mutate to include the token and submit comment
+  const commentOnIdea = (ideaId: string, userId: string, content: string) => {
+    if (token) {
+      mutateAsync({ ideaId, userId, content, token }); // Package the arguments as a single object
+    }
   };
 
   return {

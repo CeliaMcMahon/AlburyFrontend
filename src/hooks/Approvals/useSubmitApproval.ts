@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { submitApproval } from "./mutations/submitApproval";
 import { Approval } from "../../types";
+import useUser from "../Auth/useUser";
 
 interface UseSubmitApprovalResult {
   // Function to trigger the approval mutation, accepts ideaId and userId as arguments.
@@ -16,31 +17,39 @@ interface UseSubmitApprovalResult {
 }
 
 /**
- * Custom hook for submitting an approval on an idea.
+ * Custom hook for submitting an approval on an idea, with authorization.
  * Uses a React Query mutation to handle the state and process of approval submission.
  * 
  * @returns {UseSubmitApprovalResult} An object containing the mutation function (approvalOfIdea) and mutation state.
  */
 export function useSubmitApproval(): UseSubmitApprovalResult {
   const queryClient = useQueryClient(); // Initialize query client
+  const { bearerToken } = useUser(); // Retrieve bearer token
 
-  const { mutate, isPending, isError, error, data } = useMutation<Approval, Error, { ideaId: string, userId: string }>({
+  const { mutateAsync, isPending, isError, error, data } = useMutation<
+    Approval,
+    Error,
+    { ideaId: string; userId: string; token: string }
+  >({
     mutationFn: submitApproval,
     onSuccess: (variables) => {
       // Invalidate the query for the specific idea to refresh it with the new data
-      queryClient.invalidateQueries({ queryKey: ["idea", variables.ideaId] });      
+      queryClient.invalidateQueries({ queryKey: ["idea", variables.id] });
     },
   });
-  // Wrap mutate to accept three parameters and pass them as an object
+
+  // Wrap mutate to include the token and submit approval
   const approvalOfIdea = (ideaId: string, userId: string) => {
-    mutate({ ideaId, userId }); // Package the arguments as a single object
+    if (bearerToken) {
+      mutateAsync({ ideaId, userId, token: bearerToken }); // Package the arguments as a single object
+    }
   };
 
   return {
     approvalOfIdea,  // Mutation trigger function
-    isPending,  // Indicates whether the approval is being submitted
-    isError,     // Indicates whether an error occurred during the mutation
-    error,       // Contains error details, if any
-    data,        // Contains the result of the successful approval submission
+    isPending,       // Indicates whether the approval is being submitted
+    isError,         // Indicates whether an error occurred during the mutation
+    error,           // Contains error details, if any
+    data,            // Contains the result of the successful approval submission
   };
 }

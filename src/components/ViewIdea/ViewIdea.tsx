@@ -28,7 +28,7 @@ export default function ViewIdea({
   const { approvalOfIdea } = useSubmitApproval();
 
   const navigate = useNavigate();
-  const [tempIdea, setTempIdea] = useState<Idea>(idea);
+  const [tempIdea, setTempIdea] = useState<Idea | undefined>(idea);
   const { voteOnIdea } = useSubmitVote();
   const { deleteIdea } = useDeleteIdea();
   const { updateIdea } = useUpdateIdea();
@@ -62,8 +62,11 @@ export default function ViewIdea({
 
   // Update the form data in local state
   const onFormChange = (field: keyof Idea, value: Idea[keyof Idea]) => {
+    if (!idea) {
+      return;
+    }
     setTempIdea((prevIdea) => ({
-      ...prevIdea,
+      ...(prevIdea ?? ({} as Idea)),
       [field]: value,
     }));
   };
@@ -123,9 +126,9 @@ export default function ViewIdea({
                         "Approve",
                         "Are you sure you want to approve this idea and save all progress? Once an idea has been approved, it will be visible to all users.",
                         () => {
-                          approvalOfIdea(idea.id, userId);
+                          approvalOfIdea(idea?.id ?? "", userId);
                           if (tempIdea) {
-                            updateIdea({ id: idea?.id, updatedIdea: tempIdea });
+                            updateIdea(idea?.id ?? "", tempIdea);
                           }
                           setIsEditing(false);
                         }
@@ -155,7 +158,7 @@ export default function ViewIdea({
                   tooltip="Save Changes"
                   onClick={() => {
                     if (tempIdea) {
-                      updateIdea({ id: idea?.id, updatedIdea: tempIdea }); // Save the updated idea to the database
+                      updateIdea(idea?.id ?? "", tempIdea); // Save the updated idea to the database
                     }
                     setIsEditing(false);
                   }}
@@ -175,7 +178,7 @@ export default function ViewIdea({
                       "Delete",
                       "Are you sure you wish to permanently delete this idea? Please note this action cannot be undone.",
                       () => {
-                        deleteIdea(idea.id);
+                        deleteIdea(idea?.id ?? "");
                         navigate("/");
                       }
                     )
@@ -207,7 +210,7 @@ export default function ViewIdea({
       <Modal {...modalProps} />
       {isEditing ? (
         <EditIdeaContent
-          idea={tempIdea} // Pass the updated idea to EditIdeaContent
+          idea={tempIdea ?? ({} as Idea)} // Pass the updated idea to EditIdeaContent
           isAdmin={isAdmin}
           onInputChange={onFormChange} // Pass the change handler
           buttons={buttons}
@@ -216,7 +219,7 @@ export default function ViewIdea({
         />
       ) : (
         <ViewIdeaContent
-          idea={idea}
+          idea={idea ?? ({} as Idea)}
           isAdmin={isAdmin}
           comments={
             <Comments comments={idea?.comments} id={ideaId} userId={userId} />

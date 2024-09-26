@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { submitVote } from "./mutations/submitVote";
 import { Vote } from "../../types";
+import { useGraphToken } from "../Auth/useGraphToken";
 
 interface UseSubmitVoteResult {
   // Function to trigger the vote mutation, accepts ideaId, userId, and voteStatus as arguments.
@@ -23,22 +24,24 @@ interface UseSubmitVoteResult {
  */
 export function useSubmitVote(): UseSubmitVoteResult {
   const queryClient = useQueryClient(); // Initialize query client
+  const { token, isLoading: tokenLoading } = useGraphToken(); // Retrieve token
 
   const { mutateAsync, isPending, isError, error, data } = useMutation<
     Vote,
     Error,
-    { ideaId: string; userId: string; voteStatus: number }
+    { ideaId: string; userId: string; voteStatus: number; token: string }
   >({
     mutationFn: submitVote,
     onSuccess: (variables) => {
       // Invalidate the query for the specific idea to refresh it with the new data
-      console.log("variables", variables);
       queryClient.invalidateQueries({ queryKey: ["idea", variables.id] });
     },
   });
-  // Wrap mutate to accept three parameters and pass them as an object
+  // Wrap mutate to include the token and submit vote
   const voteOnIdea = (ideaId: string, userId: string, voteStatus: number) => {
-    mutateAsync({ ideaId, userId, voteStatus }); // Package the arguments as a single object
+    if (token && !tokenLoading) {
+      mutateAsync({ ideaId, userId, voteStatus, token }); // Package the arguments as a single object
+    }
   };
 
   return {

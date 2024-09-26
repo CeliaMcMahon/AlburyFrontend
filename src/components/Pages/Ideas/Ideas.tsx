@@ -8,7 +8,7 @@ export default function Ideas() {
         Welcome to the Council's Innovations Hub! This dynamic platform is
         designed for staff to engage and collaborate on shaping the future of
         our community. Here, you can explore a variety of innovative ideas, vote
-        for your favorites, and leave comments to provide valuable feedback.
+        for your favourites, and leave comments to provide valuable feedback.
         Have a brilliant idea of your own? Submit it to the Innovations Hub and
         join your colleagues in driving positive change within our Council and
         its surroundings. Let's innovate together!

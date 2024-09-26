@@ -3,16 +3,19 @@ import { Idea } from "../../../types";
 /**
  * @param {string} ideaId - The ID of the idea to update.
  * @param {Partial<Idea>} updatedIdea - The object with the updated idea properties.
+ * @param {string} token - The Bearer token for authorization.
  * @returns {Promise<Idea>} A promise that resolves to the updated idea data.
  */
 export const updateIdeaMutation = async (
     ideaId: string,
-    updatedIdea: Partial<Idea>
+    updatedIdea: Partial<Idea>,
+    token: string,
   ): Promise<Idea> => {
     const response = await fetch(`/api/ideas/${ideaId}`, {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
       },
       body: JSON.stringify(updatedIdea),
     });

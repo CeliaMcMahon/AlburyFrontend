@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Cluster } from "../../types";
-import { useGraphToken } from "../Auth/useGraphToken";
+import useUser from "../Auth/useUser";
 import { fetchClusterQuery } from "./queries/fetchClustersQuery";
 
 interface UseClusterResult {
@@ -19,8 +19,8 @@ interface UseClusterResult {
  * @returns {UseClusterResult} An object containing the fetched clusters and the query state.
  */
 export function useCluster(): UseClusterResult {
-  // Retrieve token using useGraphToken custom hook
-  const { token, isLoading: tokenLoading } = useGraphToken();
+  // Retrieve token using useUser custom hook
+  const { bearerToken: token } = useUser(); // Retrieve bearerToken
 
   const {
     data: clusters,
@@ -33,7 +33,7 @@ export function useCluster(): UseClusterResult {
     // Fetch clusters using fetchClusterQuery function with the token.
     queryFn: () => fetchClusterQuery(token!),
     // Enable the query only when token is available and not loading.
-    enabled: !!token && !tokenLoading,
+    enabled: !!token,
     // Cache the data for 1 hour.
     staleTime: 1000 * 60 * 60,
   });

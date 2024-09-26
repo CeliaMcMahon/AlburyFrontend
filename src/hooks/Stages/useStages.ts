@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Stage } from "../../types";
-import { useGraphToken } from "../Auth/useGraphToken";
 import { fetchStageQuery } from "./queries/fetchStagesQuery";
+import useUser from "../Auth/useUser";
 
 interface UseStageResult {
   // Array of fetched Stage documents, or undefined if not yet loaded.
@@ -19,8 +19,8 @@ interface UseStageResult {
  * @returns {UseStageResult} An object containing the fetched stages and the query state.
  */
 export function useStage(): UseStageResult {
-  // Retrieve token using useGraphToken custom hook
-  const { token, isLoading: tokenLoading } = useGraphToken();
+  // Retrieve token using useUser custom hook
+  const { bearerToken: token } = useUser(); // Retrieve bearerToken
 
   const {
     data: stages,
@@ -33,7 +33,7 @@ export function useStage(): UseStageResult {
     // Fetch stages using fetchStageQuery function with the token.
     queryFn: () => fetchStageQuery(token!),
     // Enable the query only when token is available and not loading.
-    enabled: !!token && !tokenLoading,
+    enabled: !!token,
     // Cache the data for 1 hour.
     staleTime: 1000 * 60 * 60,
   });

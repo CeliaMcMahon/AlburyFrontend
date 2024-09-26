@@ -1,13 +1,12 @@
 import { useMutation } from "@tanstack/react-query";
 import { deleteIdeaMutation } from "./mutations/deleteIdea";
-import { useGraphToken } from "../Auth/useGraphToken"; // Import token hook
-
+import useUser from "../Auth/useUser";
 /**
  * Custom hook for deleting an idea.
  * @returns An object containing the mutation function and its state.
  */
 export function useDeleteIdea() {
-  const { token, isLoading: tokenLoading } = useGraphToken();
+  const { bearerToken: token } = useUser(); // Retrieve bearerToken
 
   const {
     mutateAsync: deleteIdea,
@@ -21,7 +20,7 @@ export function useDeleteIdea() {
 
   // Wrap deleteIdea to include token when calling the mutation
   const wrappedDeleteIdea = async (ideaId: string) => {
-    if (token && !tokenLoading) {
+    if (token) {
       return await deleteIdea({ ideaId, token });
     } else {
       throw new Error("Authorization token is not available.");

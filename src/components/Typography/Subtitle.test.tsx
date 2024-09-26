@@ -23,6 +23,6 @@ describe("Subtitle", () => {
   it("applies the correct size class to the subtitle", () => {
     const { container } = render(<SubTitle>Test</SubTitle>);
     const subtitle = container.querySelector("div");
-    expect(subtitle).toHaveClass("text-xl");
+    expect(subtitle).toHaveClass("text-base");
   });
 });

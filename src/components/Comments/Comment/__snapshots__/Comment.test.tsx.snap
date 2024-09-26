@@ -15,8 +15,8 @@ exports[`CommentComponent > matches snapshot 1`] = `
       </a>
       <time
         class=""
-        datetime="1727022558916"
-        timeago-id="616"
+        datetime="1727353607356"
+        timeago-id="606"
       >
         just now
       </time>
@@ -25,7 +25,7 @@ exports[`CommentComponent > matches snapshot 1`] = `
       class="py-1 text-sm text-left break-words"
     >
       <div
-        class="text-normal font-normal text-black"
+        class="text-base font-normal text-black"
       >
         Test Message
       </div>

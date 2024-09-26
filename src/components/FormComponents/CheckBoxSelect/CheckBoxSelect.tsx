@@ -79,7 +79,6 @@ export function CheckBoxSelect({
   const [selectedOptions, setSelectedOptions] =
     useState<MultiValue<SelectOption>>(value);
 
-  console.log(value);
   const handleChange = async (
     selected: MultiValue<SelectOption>
   ): Promise<void> => {

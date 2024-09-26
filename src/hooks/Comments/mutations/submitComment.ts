@@ -1,26 +1,31 @@
 import { Comment } from "../../../types";
 
 /**
- * Submits a comment to the API.
+ * Submits a comment to the API with authorization.
+ * 
  * @param {Object} params - The parameters required to submit a comment.
- * @param {string} params.ideaId - The ID of the idea being commentd on.
- * @param {string} params.userId - The ID of the user casting the comment.
+ * @param {string} params.ideaId - The ID of the idea being commented on.
+ * @param {string} params.userId - The ID of the user making the comment.
  * @param {string} params.content - The content of the comment.
+ * @param {string} params.token - The Bearer token for authorization.
  * @returns {Promise<Comment>} A promise that resolves to the updated comment result.
  */
 export const submitComment = async ({
   ideaId,
   userId,
   content,
+  token,
 }: {
   ideaId: string;
   userId: string;
   content: string;
+  token: string;
 }): Promise<Comment> => {
   const response = await fetch(`/api/ideas/${ideaId}/comment`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
     },
     body: JSON.stringify({
       ideaId,
@@ -30,7 +35,7 @@ export const submitComment = async ({
   });
 
   if (!response.ok) {
-    throw new Error("Failed to submit comment");
+    throw new Error("Failed to submit comment.");
   }
 
   const json = await response.json();

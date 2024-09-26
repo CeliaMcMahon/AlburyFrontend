@@ -4,7 +4,8 @@ import IdeaCardSkeleton from "../IdeaCardSkeleton/IdeaCardSkeleton";
 import IdeaCard from "../IdeaCard/IdeaCard";
 import Text from "../Typography/Text";
 import { useStage } from "../../hooks/Stages/useStages";
-import useUser from "../../hooks/user/useUser";
+import useUser from "../../hooks/Auth/useUser";
+import { useNavigate } from "react-router-dom";
 
 /**
  * Props for the IdeaList component.
@@ -45,6 +46,7 @@ export function IdeaList({
   const { stages } = useStage();
   const [sortOrder, setSortOrder] = useState<SortOrder>(SortOrder.Newest);
   const [showRejected, setShowRejected] = useState(false);
+  const navigate = useNavigate();
   const { isAdmin } = useUser();
 
   const rejectedStage = useMemo(() => {
@@ -72,11 +74,11 @@ export function IdeaList({
             new Date(b.createdDate).getTime()
           );
         case SortOrder.MostVotes:
-          return b.votes.length - a.votes.length;
+          return (b?.votes?.length ?? 0) - (a?.votes?.length ?? 0);
         case SortOrder.HighestScore:
           return b.innovationScore - a.innovationScore;
         case SortOrder.Stage:
-          return a.stageId.localeCompare(b.stageId);
+          return a?.stageId?.localeCompare(b?.stageId ?? "");
         default:
           return 0;
       }
@@ -98,17 +100,16 @@ export function IdeaList({
   }
 
   const handleOnClick = (id: string) => {
-    console.log(`Idea ${id} clicked`);
+    navigate(`/idea/${id}`);
   };
 
   return (
     <div className={outerClassName}>
       <div className="flex flex-row justify-between">
-        <div className="flex flex-row gap-4 justify-center items-center">
+        <div className="flex flex-row items-center justify-center gap-4">
           <input
             id="show-rejected"
             type="checkbox"
-            role="checkbox"
             className="w-6 h-6"
             checked={showRejected}
             onChange={() => setShowRejected(!showRejected)}
@@ -141,11 +142,16 @@ export function IdeaList({
             key={idea.id}
             title={idea.name}
             body={idea.description}
-            upvotes={idea.votes.filter((vote) => vote.voteStatus === 1).length}
-            downVotes={
-              idea.votes.filter((vote) => vote.voteStatus === -1).length
+            isAdmin={isAdmin ?? false}
+            stageId={idea.stageId}
+            stages={stages ?? []}
+            upvotes={
+              idea?.votes?.filter((vote) => vote.voteStatus === 1).length ?? 0
             }
-            commentCount={idea.comments.length}
+            downVotes={
+              idea?.votes?.filter((vote) => vote.voteStatus === -1).length ?? 0
+            }
+            commentCount={idea?.comments?.length ?? 0}
             onClick={() => handleOnClick(idea.id)}
           />
         ))}

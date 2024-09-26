@@ -5,7 +5,11 @@ import Button from "../../Button/Button";
 import Modal from "../../Modal/Modal";
 import { useNavigate } from "react-router-dom";
 import { showSuccessToast, showErrorToast } from "../../../utils/Toast";
-
+import { useCluster } from "../../../hooks/Clusters/useClusters";
+import { useSuccessPillar } from "../../../hooks/SuccessPillars/useSuccessPillars";
+import { useImpact } from "../../../hooks/Impacts/useImpacts";
+import { useToward2050 } from "../../../hooks/Toward2050s/useToward2050s";
+import { useCreateIdea } from "../../../hooks/Ideas/usecreateIdea";
 // Props interface specifying whether the user is an admin
 interface SubmitAnIdeaFormProps {
   isAdmin: boolean;
@@ -26,15 +30,16 @@ interface FormState {
 
 /**
  * SubmitAnIdeaForm Component
- * This component renders a form that allows users to submit innovative ideas. 
+ * This component renders a form that allows users to submit innovative ideas.
  * The form includes multiple select fields for choosing clusters, themes, success pillars, and impacts, as well as text areas for detailed descriptions.
  * Validation is applied to required fields, and a confirmation modal is displayed if the user attempts to cancel the submission.
- * 
+ *
  * @param {boolean} isAdmin - Indicates if the user has admin rights. Admins can edit the email field, while non-admins cannot.
  * @returns {ReactElement} The SubmitAnIdeaForm component to be rendered.
  */
 const SubmitAnIdeaForm: React.FC<SubmitAnIdeaFormProps> = ({ isAdmin }) => {
   // Initial state setup for the form, including default values for each field
+  // const { mutateAsync } = useCreateIdea();
   const [formState, setFormState] = useState<FormState>({
     email: "david.wong@alburycity.nsw.gov.au",
     selectedCluster: null,
@@ -46,9 +51,12 @@ const SubmitAnIdeaForm: React.FC<SubmitAnIdeaFormProps> = ({ isAdmin }) => {
     problemDescription: "",
     benefitDescription: "",
   });
+  const { createIdea } = useCreateIdea();
 
   // State to keep track of which form fields have validation errors
-  const [errors, setErrors] = useState<{ [key in keyof FormState]?: boolean }>({});
+  const [errors, setErrors] = useState<{ [key in keyof FormState]?: boolean }>(
+    {}
+  );
 
   // State to control the visibility of the cancel confirmation modal
   const [showModal, setShowModal] = useState(false);
@@ -56,46 +64,22 @@ const SubmitAnIdeaForm: React.FC<SubmitAnIdeaFormProps> = ({ isAdmin }) => {
   // React Router hook for programmatic navigation
   const navigate = useNavigate();
 
-  // Options for the Cluster select dropdown
-  const clusters = [
-    { value: "cluster1", label: "Assets, Sustainability & Environment" },
-    { value: "cluster2", label: "Business & Lifestyle" },
-    { value: "cluster3", label: "City Development" },
-    { value: "cluster4", label: "City Landscapes" },
-    { value: "cluster5", label: "City Projects" },
-    { value: "cluster6", label: "Community & Place" },
-    { value: "cluster7", label: "Engagement" },
-    { value: "cluster8", label: "People and Culture" },
-    { value: "cluster9", label: "Strategy & Performance" },
-    { value: "cluster10", label: "Water & Wastewater" },
-    { value: "cluster11", label: "Ideathon" },
-  ];
+  const { clusters } = useCluster();
 
   // Options for the Themes multi-select dropdown
-  const themes = [
-    { value: "theme1", label: "A caring community" },
-    { value: "theme2", label: "A growing sustainable economy" },
-    { value: "theme3", label: "A leading community" },
-    { value: "theme4", label: "An enhanced natural environment" },
-  ];
+  const { toward2050s } = useToward2050();
 
   // Options for the Success Pillars multi-select dropdown
-  const pillars = [
-    { value: "Option 1", label: "Option 1" },
-    { value: "Option 2", label: "Option 2" },
-  ];
+  const { successPillars } = useSuccessPillar();
 
   // Options for the Impacts multi-select dropdown
-  const impacts = [
-    { value: "Option A", label: "Option A" },
-    { value: "Option B", label: "Option B" },
-  ];
+  const { impacts } = useImpact();
 
   /**
    * handleInputChange
    * Updates the form state when the user types in an input or textarea field.
    * This function is also responsible for clearing validation errors for the field if the input becomes valid.
-   * 
+   *
    * @param {React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>} e - The event triggered by user input.
    */
   const handleInputChange = (
@@ -120,7 +104,7 @@ const SubmitAnIdeaForm: React.FC<SubmitAnIdeaFormProps> = ({ isAdmin }) => {
    * handleMultiSelectChange
    * Updates the form state when the user selects or deselects options in a multi-select field.
    * This function also clears validation errors for the field if a valid selection is made.
-   * 
+   *
    * @param {string} name - The name of the field being updated.
    * @returns {(selected: MultiValue<SelectOption>) => Promise<boolean>} - A function that updates the selected options in the form state.
    */
@@ -145,7 +129,7 @@ const SubmitAnIdeaForm: React.FC<SubmitAnIdeaFormProps> = ({ isAdmin }) => {
    * validateForm
    * Performs validation checks on the required form fields.
    * If any required fields are missing or invalid, this function updates the `errors` state with the relevant flags.
-   * 
+   *
    * @returns {boolean} - Returns true if all required fields are valid, otherwise false.
    */
   const validateForm = () => {
@@ -179,10 +163,25 @@ const SubmitAnIdeaForm: React.FC<SubmitAnIdeaFormProps> = ({ isAdmin }) => {
    */
   const handleSubmit = () => {
     if (validateForm()) {
-      console.log("Form Data Submitted:", formState);
+      createIdea({
+        name: formState.subject,
+        description: formState.problemDescription,
+        benefit: formState.benefitDescription,
+        ideatorClusterId: formState.selectedCluster?.value as string,
+        towards2050Ids: formState.selectedThemes.map(
+          (theme) => theme.value
+        ) as string[],
+        successPillarIds: formState.selectedPillars.map(
+          (pillar) => pillar.value
+        ) as string[],
+        impactIds: formState.selectedImpacts.map(
+          (impact) => impact.value
+        ) as string[],
+      });
       showSuccessToast(
         "Thank you! Your idea has been submitted. It will appear in the list once it has been approved."
       );
+      navigate("/");
     } else {
       showErrorToast("Please complete all required fields.");
     }
@@ -214,8 +213,8 @@ const SubmitAnIdeaForm: React.FC<SubmitAnIdeaFormProps> = ({ isAdmin }) => {
 
   return (
     <>
-      <div className="w-full mx-auto p-6 bg-white sm:px-28">
-        <h1 className="text-2xl font-bold mb-6">Submit an idea</h1>
+      <div className="w-full p-6 mx-auto bg-white sm:px-28">
+        <h1 className="mb-6 text-2xl font-bold">Submit an idea</h1>
 
         {/* Email input field */}
         <div className="mb-4">
@@ -241,7 +240,7 @@ const SubmitAnIdeaForm: React.FC<SubmitAnIdeaFormProps> = ({ isAdmin }) => {
         </div>
 
         {/* Cluster select field */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-4">
+        <div className="grid grid-cols-1 gap-6 mb-4 sm:grid-cols-2">
           <div className="w-full">
             <label
               htmlFor="selectedCluster"
@@ -252,12 +251,15 @@ const SubmitAnIdeaForm: React.FC<SubmitAnIdeaFormProps> = ({ isAdmin }) => {
             <Select
               id="selectedCluster"
               placeholder="Not specified"
-              options={clusters}
+              options={clusters?.map((cluster) => ({
+                label: cluster.name,
+                value: cluster.id,
+              }))}
               value={formState.selectedCluster}
               onChange={(option) =>
                 setFormState({ ...formState, selectedCluster: option })
               }
-              className="h-13 mt-1 w-full"
+              className="w-full mt-1 h-13"
             />
           </div>
 
@@ -271,16 +273,21 @@ const SubmitAnIdeaForm: React.FC<SubmitAnIdeaFormProps> = ({ isAdmin }) => {
             </label>
             <div
               id="selectedThemes"
-              className="h-13 mt-1 w-full"
+              className="w-full mt-1 h-13"
               aria-labelledby="selectedThemesLabel"
             >
               <CheckBoxSelect
-                items={themes}
+                items={
+                  toward2050s?.map((towards2050Theme) => ({
+                    label: towards2050Theme.name ?? "",
+                    value: towards2050Theme.id ?? "",
+                  })) ?? []
+                }
                 onSelectChange={handleMultiSelectChange("selectedThemes")}
               />
             </div>
             {errors.selectedThemes && (
-              <p className="text-red-500 text-sm">This field is required.</p>
+              <p className="text-sm text-red-500">This field is required.</p>
             )}
           </div>
 
@@ -295,16 +302,21 @@ const SubmitAnIdeaForm: React.FC<SubmitAnIdeaFormProps> = ({ isAdmin }) => {
             </label>
             <div
               id="selectedPillars"
-              className="h-13 mt-1 w-full"
+              className="w-full mt-1 h-13"
               aria-labelledby="selectedPillarsLabel"
             >
               <CheckBoxSelect
-                items={pillars}
+                items={
+                  successPillars?.map((successPillar) => ({
+                    label: successPillar.name ?? "",
+                    value: successPillar.id ?? "",
+                  })) ?? []
+                }
                 onSelectChange={handleMultiSelectChange("selectedPillars")}
               />
             </div>
             {errors.selectedPillars && (
-              <p className="text-red-500 text-sm">This field is required.</p>
+              <p className="text-sm text-red-500">This field is required.</p>
             )}
           </div>
 
@@ -318,22 +330,27 @@ const SubmitAnIdeaForm: React.FC<SubmitAnIdeaFormProps> = ({ isAdmin }) => {
             </label>
             <div
               id="selectedImpacts"
-              className="h-13 mt-1 w-full"
+              className="w-full mt-1 h-13"
               aria-labelledby="selectedImpactsLabel"
             >
               <CheckBoxSelect
-                items={impacts}
+                items={
+                  impacts?.map((impact) => ({
+                    label: impact.name,
+                    value: impact.id,
+                  })) ?? []
+                }
                 onSelectChange={handleMultiSelectChange("selectedImpacts")}
               />
             </div>
             {errors.selectedImpacts && (
-              <p className="text-red-500 text-sm">This field is required.</p>
+              <p className="text-sm text-red-500">This field is required.</p>
             )}
           </div>
         </div>
 
         {/* Subject input field */}
-        <div className="mb-4 w-full">
+        <div className="w-full mb-4">
           <label
             htmlFor="subject"
             className="block text-sm font-medium text-gray-700"
@@ -351,12 +368,12 @@ const SubmitAnIdeaForm: React.FC<SubmitAnIdeaFormProps> = ({ isAdmin }) => {
             } rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm`}
           />
           {errors.subject && (
-            <p className="text-red-500 text-sm">This field is required.</p>
+            <p className="text-sm text-red-500">This field is required.</p>
           )}
         </div>
 
         {/* Innovation Idea text area */}
-        <div className="mb-4 w-full">
+        <div className="w-full mb-4">
           <label
             htmlFor="innovationIdea"
             className="block text-sm font-medium text-gray-700"
@@ -368,12 +385,12 @@ const SubmitAnIdeaForm: React.FC<SubmitAnIdeaFormProps> = ({ isAdmin }) => {
             name="innovationIdea"
             value={formState.innovationIdea}
             onChange={handleInputChange}
-            className="mt-1 min-h-24 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+            className="block w-full p-2 mt-1 border border-gray-300 rounded-md shadow-sm min-h-24 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
           />
         </div>
 
         {/* Problem Description text area */}
-        <div className="mb-4 w-full">
+        <div className="w-full mb-4">
           <label
             htmlFor="problemDescription"
             className="block text-sm font-medium text-gray-700"
@@ -385,12 +402,12 @@ const SubmitAnIdeaForm: React.FC<SubmitAnIdeaFormProps> = ({ isAdmin }) => {
             name="problemDescription"
             value={formState.problemDescription}
             onChange={handleInputChange}
-            className="mt-1 min-h-32 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+            className="block w-full p-2 mt-1 border border-gray-300 rounded-md shadow-sm min-h-32 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
           />
         </div>
 
         {/* Benefit Description text area */}
-        <div className="mb-6 w-full">
+        <div className="w-full mb-6">
           <label
             htmlFor="benefitDescription"
             className="block text-sm font-medium text-gray-700"
@@ -408,7 +425,7 @@ const SubmitAnIdeaForm: React.FC<SubmitAnIdeaFormProps> = ({ isAdmin }) => {
             } rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm placeholder:text-sm sm:placeholder:text-xs`}
           />
           {errors.benefitDescription && (
-            <p className="text-red-500 text-sm">This field is required.</p>
+            <p className="text-sm text-red-500">This field is required.</p>
           )}
         </div>
 

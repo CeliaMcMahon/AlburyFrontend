@@ -5,7 +5,7 @@ import { ReactNode } from "react";
  * @param param0 children
  */
 export function Text({ children }: { children: ReactNode }) {
-  return <div className="text-normal font-normal text-black">{children}</div>;
+  return <div className="text-base font-normal text-black">{children}</div>;
 }
 
 export default Text;

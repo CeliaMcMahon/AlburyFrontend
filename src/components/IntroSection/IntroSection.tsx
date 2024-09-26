@@ -1,6 +1,7 @@
 import { ReactElement, ReactNode } from "react";
 import Button from "../Button/Button";
 import Text from "../Typography/Text";
+import { useNavigate } from "react-router-dom";
 
 /**
  * IntroSection component
@@ -19,8 +20,9 @@ const IntroSection = ({
   textSize?: "sm" | "lg";
 }): ReactElement => {
   //handleClick - Takes the user to the idea submission page
+  const navigate = useNavigate();
   const handleClick = () => {
-    //TODO: implement when idea page exists
+    navigate("/submitIdea");
   };
 
   //Define different sizes for the text
@@ -30,8 +32,8 @@ const IntroSection = ({
   };
 
   return (
-    <div className="flex items-start w-full">
-      <div className={`${textSizeClasses[textSize]} pr-48 `}>
+    <div className="flex flex-col items-center justify-center w-full gap-2 md:items-start md:flex-row md:gap-10">
+      <div className={`${textSizeClasses[textSize]} md:pr-48 `}>
         <Text>{children}</Text>
       </div>
       <Button onClick={handleClick} className="min-w-56 ">

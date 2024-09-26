@@ -72,15 +72,15 @@ public class VoteOnIdeaCommandHandler : IRequestHandler<VoteOnIdeaCommand, IdeaR
 
             if (existingVote != null)
             {
-                // If the user already has a vote:
-                // - If it's 1 (thumbs up) or -1 (thumbs down), reset it to 0.
-                if (existingVote.VoteStatus == 1 || existingVote.VoteStatus == -1)
+                // Toggle between vote states based on current vote status and request
+                if (existingVote.VoteStatus == request.VoteStatus)
                 {
+                    // If they click the same vote (1->1 or -1->-1), reset to 0
                     existingVote.UpdateVoteStatus(0);
                 }
-                // If it's 0, update it to the requested vote status (1 or -1).
-                else if (existingVote.VoteStatus == 0)
+                else
                 {
+                    // Otherwise, update to the requested vote status (either 1 or -1)
                     existingVote.UpdateVoteStatus(request.VoteStatus);
                 }
             }

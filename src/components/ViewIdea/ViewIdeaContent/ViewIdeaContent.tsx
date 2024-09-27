@@ -232,8 +232,8 @@ export function ViewIdeaContent({
       />
       <SideBarElement
         content={
-          idea?.approval?.createdDate
-            ? new Date(idea?.approval?.createdDate).toLocaleDateString()
+          idea?.approval?.approvalDate
+            ? new Date(idea?.approval?.approvalDate).toLocaleDateString()
             : "-"
         }
         subtitle="Approval Date"

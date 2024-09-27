@@ -297,7 +297,9 @@ export function EditIdeaContent({
         subtitle="Approval Date"
         type="date"
         content={
-          idea?.approval?.id ? new Date(idea?.approval.createdDate) : undefined
+          idea?.approval?.approvalDate
+            ? new Date(idea?.approval?.approvalDate).toLocaleDateString()
+            : "-"
         }
         onChange={onInputChange}
         isEditable={false}

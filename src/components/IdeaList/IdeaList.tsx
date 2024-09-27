@@ -57,9 +57,12 @@ export function IdeaList({
   const sortedIdeas = useMemo(() => {
     if (!ideas || !rejectedStage) return [];
 
-    const filteredIdeas = showRejected
-      ? ideas
-      : ideas.filter((idea) => idea.stageId !== rejectedStage?.id);
+    const filteredIdeas = isAdmin
+    ? showRejected
+      ? ideas //Admin can see all ideas if showRejected is true
+      : ideas.filter((idea) => idea.stageId !== rejectedStage?.id) // Admin filters out rejected ideas
+    : ideas.filter((idea) => idea.stageId !== rejectedStage?.id && 
+      idea.approval?.isApproved); // Non-admin filters out rejected and not approved
 
     return filteredIdeas.sort((a, b) => {
       switch (sortOrder) {
@@ -107,16 +110,16 @@ export function IdeaList({
     <div className={outerClassName}>
       <div className="flex flex-row justify-between">
         <div className="flex flex-row items-center justify-center gap-4">
-          <input
-            id="show-rejected"
-            type="checkbox"
-            className="w-6 h-6"
-            checked={showRejected}
-            onChange={() => setShowRejected(!showRejected)}
-          />
-          <label htmlFor="show-rejected">
-            <Text>Show Rejected</Text>
-          </label>
+          {isAdmin && (<input
+              id="show-rejected"
+              type="checkbox"
+              className="w-6 h-6"
+              checked={showRejected}
+              onChange={() => setShowRejected(!showRejected)}
+            />)}
+          {isAdmin && (<label htmlFor="show-rejected">
+              <Text>Show Rejected</Text>
+            </label>)}
         </div>
         <select
           className="text-black p-2 w-[320px] border border-black"

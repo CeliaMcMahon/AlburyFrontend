@@ -164,7 +164,7 @@ const SubmitAnIdeaForm: React.FC = () => {
     if (validateForm()) {
       createIdea({
         name: formState.subject,
-        description: formState.problemDescription,
+        description: `${formState.innovationIdea}\n\n${formState.problemDescription}`,
         benefit: formState.benefitDescription,
         ideatorClusterId: formState.selectedCluster?.value as string,
         towards2050Ids: formState.selectedThemes.map(

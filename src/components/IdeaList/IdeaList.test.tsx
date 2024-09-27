@@ -7,7 +7,7 @@ import {
   vi,
   afterAll,
 } from "vitest";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, cleanup } from "@testing-library/react";
 import { IdeaList } from "./IdeaList";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { setupServer } from "msw/node";
@@ -17,7 +17,6 @@ import { act } from "react";
 import { MockedFunction } from "vitest";
 
 vi.mock("../../hooks/Auth/useUser", () => ({
-  useUser: vi.fn(),
   default: vi.fn(),
 }));
 
@@ -137,9 +136,26 @@ const testStages = [
   },
 ];
 
-vi.mock("../../hooks/useUser", () => ({
-  useUser: vi.fn(),
-}));
+const testUser = {
+  isAdmin: false,
+  user: {
+    homeAccountId: "",
+    environment: "",
+    tenantId: "",
+    username: "",
+    localAccountId: "",
+    name: undefined,
+    idToken: undefined,
+    idTokenClaims: undefined,
+    nativeAccountId: undefined,
+    authorityType: undefined,
+    tenantProfiles: undefined
+  },
+  userId: "",
+  name: undefined,
+  bearerToken: "token"
+};
+
 
 const mockedUseUser = useUser as MockedFunction<typeof useUser>;
 
@@ -155,10 +171,10 @@ const createTestQueryClient = () =>
 
 // Setup a mock server with MSW
 const server = setupServer(
-  http.get(`api/ideas`, () => {
+  http.get(`/api/ideas`, () => {
     return HttpResponse.json(testIdeas);
   }),
-  http.get(`api/stages`, () => {
+  http.get(`/api/stages`, () => {
     return HttpResponse.json(testStages);
   })
 );
@@ -175,17 +191,17 @@ const createWrapper = () => {
 
 describe("IdeaList", () => {
   beforeEach(() => {
-    vi.useRealTimers();
     server.listen();
     vi.resetAllMocks();
 
-    mockedUseUser.mockReturnValue({
-      isAdmin: false,
-    });
+    mockedUseUser.mockReturnValue(testUser);
   });
 
   afterEach(() => {
     server.resetHandlers();
+    vi.clearAllTimers();
+    vi.useRealTimers();
+    cleanup();
   });
 
   afterAll(() => {
@@ -211,7 +227,6 @@ describe("IdeaList", () => {
   });
 
   it("renders loading state initially", async () => {
-    vi.useFakeTimers();
     render(
       <BrowserRouter>
         <IdeaList />
@@ -335,9 +350,7 @@ describe("IdeaList", () => {
   });
 
   it("sorts by highest score", async () => {
-    mockedUseUser.mockReturnValue({
-      isAdmin: true,
-    });
+    mockedUseUser.mockReturnValue({...testUser, isAdmin: true});
     render(
       <BrowserRouter>
         <IdeaList />
@@ -355,9 +368,7 @@ describe("IdeaList", () => {
   });
 
   it("renders admin controls when user is admin", async () => {
-    mockedUseUser.mockReturnValue({
-      isAdmin: true,
-    });
+    mockedUseUser.mockReturnValue({...testUser, isAdmin: true});
     render(
       <BrowserRouter>
         <IdeaList />

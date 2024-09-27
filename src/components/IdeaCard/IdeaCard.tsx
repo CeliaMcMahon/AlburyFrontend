@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 import Title from "../Typography/Title";
 import Text from "../Typography/Text";
-import { idToString } from "../../utils/StringUtils";
+import { CapitaliseFirstLetter, idToString } from "../../utils/StringUtils";
 import { Stage } from "../../types";
 
 /**
@@ -78,7 +78,7 @@ export function IdeaCard({
       <div className="flex flex-col gap-1 p-1 md:p-2 md:gap-3">
         <Title>
           <div className="md:overflow-auto overflow-clip text-ellipsis">
-            {title}
+            {CapitaliseFirstLetter(title)}
           </div>
         </Title>
         <Text>{body}</Text>

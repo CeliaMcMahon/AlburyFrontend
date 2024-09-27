@@ -150,6 +150,7 @@ public class Idea : IResponseRepresentable<IdeaResponse>
     /// <param name="name">The name of the idea.</param>
     /// <param name="description">A detailed description of the idea.</param>
     /// <param name="benefit">The potential benefits of implementing the idea.</param>
+    /// <param name="userId">The id of the user creating the idea.</param>
     /// <param name="ideatorClusterId">The cluster ID of the idea creator.</param>
     /// <param name="towards2050Ids">List of 2050 goal IDs this idea contributes to.</param>
     /// <param name="successPillarIds">List of success pillar IDs this idea supports.</param>

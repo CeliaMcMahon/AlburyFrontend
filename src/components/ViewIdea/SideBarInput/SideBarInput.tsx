@@ -119,8 +119,13 @@ export function SideBarInput({
         inputElement = (
           <input
             type="date"
-            value={(content as Date)?.toISOString().slice(0, 10)}
-            onChange={(event) => onChange(name, new Date(event.target.value))}
+            value={(content as Date)?.toISOString().split("T")[0]}
+            onChange={(event) =>
+              onChange(
+                name,
+                new Date(event.target.value).toISOString().split("T")[0]
+              )
+            }
             className="w-full p-2 border border-gray-300 rounded-sm focus:border-blue-500 focus:outline-none"
           />
         );

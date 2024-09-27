@@ -25,16 +25,16 @@ interface UseSubmitVoteResult {
 export function useSubmitVote(): UseSubmitVoteResult {
   const queryClient = useQueryClient(); // Initialize query client
   const { bearerToken: token } = useUser(); // Retrieve bearerToken
-  
+
   const { mutateAsync, isPending, isError, error, data } = useMutation<
     Vote,
     Error,
     { ideaId: string; userId: string; voteStatus: number; token: string }
   >({
     mutationFn: submitVote,
-    onSuccess: (variables) => {
+    onSuccess: (_, variables) => {
       // Invalidate the query for the specific idea to refresh it with the new data
-      queryClient.invalidateQueries({ queryKey: ["idea", variables.id] });
+      queryClient.invalidateQueries({ queryKey: ["idea", variables.ideaId] });
     },
   });
   // Wrap mutate to include the token and submit vote

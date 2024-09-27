@@ -111,26 +111,18 @@ export function EditIdeaContent({
   const sideBarContent = (
     <>
       <IdeaVoteButtons
-        upVotes={
-          idea?.votes?.filter((id) => {
-            return id.voteStatus > 1;
-          }).length ?? 0
-        }
-        downVotes={
-          idea?.votes?.filter((id) => {
-            return id.voteStatus < 1;
-          }).length ?? 0
-        }
-        ideaScore={idea.innovationScore}
+        upVotes={idea?.votes?.filter((id) => id?.voteStatus > 0).length ?? 0}
+        downVotes={idea?.votes?.filter((id) => id?.voteStatus < 0).length ?? 0}
+        ideaScore={0}
         hasUpvoted={
-          !!idea?.votes?.find((id) => {
-            return id.userId === userId && id.voteStatus > 1;
-          })
+          !!idea?.votes?.find(
+            (id) => id?.userId === userId && id?.voteStatus > 0
+          )
         }
         hasDownVoted={
-          !!idea?.votes?.find((id) => {
-            return id.userId === userId && id.voteStatus > 1;
-          })
+          !!idea?.votes?.find(
+            (id) => id?.userId === userId && id?.voteStatus < 0
+          )
         }
         onUpVote={() => {
           handleVote({

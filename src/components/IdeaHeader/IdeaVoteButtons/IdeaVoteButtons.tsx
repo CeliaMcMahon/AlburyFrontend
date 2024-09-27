@@ -37,7 +37,6 @@ const IdeaVoteButtons = ({
   showIdeaScore: boolean;
   readonlyButtons?: boolean;
 }): ReactElement => {
-  console.log(readonlyButtons);
   const ThumbFilled = (
     <>
       <svg

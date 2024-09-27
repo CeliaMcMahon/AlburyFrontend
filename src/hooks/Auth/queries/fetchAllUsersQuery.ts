@@ -21,13 +21,7 @@ export const fetchAllUsersQuery = async (token: string) => {
     }
   
     const data = await response.json(); // Parse the JSON response from the API
-    console.log("Options for select:", data.value.map((user: GraphUser) => ({
-      id: user.id, 
-      displayName: user.displayName,
-      mail: user.mail, 
-    })));
     return data.value.map((user: GraphUser) => {
-      console.log(user.displayName);
       return {
         id: user.id,
         displayName: user.displayName, // The user's display name

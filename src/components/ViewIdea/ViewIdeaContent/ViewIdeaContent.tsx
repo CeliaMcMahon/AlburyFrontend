@@ -96,6 +96,7 @@ export function ViewIdeaContent({
       <IdeaVoteButtons
         upVotes={idea?.votes?.filter((id) => id?.voteStatus > 0).length ?? 0}
         downVotes={idea?.votes?.filter((id) => id?.voteStatus < 0).length ?? 0}
+        readonlyButtons={false}
         ideaScore={0}
         hasUpvoted={
           !!idea?.votes?.find(

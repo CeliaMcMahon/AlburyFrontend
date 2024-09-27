@@ -25,7 +25,7 @@ const IdeaVoteButtons = ({
   onUpVote,
   onDownVote,
   showIdeaScore,
-  readonly = false,
+  readonlyButtons = false,
 }: {
   upVotes: number;
   downVotes: number;
@@ -35,8 +35,9 @@ const IdeaVoteButtons = ({
   onUpVote: () => void;
   onDownVote: () => void;
   showIdeaScore: boolean;
-  readonly?: boolean;
+  readonlyButtons?: boolean;
 }): ReactElement => {
+  console.log(readonlyButtons);
   const ThumbFilled = (
     <>
       <svg
@@ -74,10 +75,14 @@ const IdeaVoteButtons = ({
         <IconButton
           onClick={onUpVote}
           size="lg"
-          isDisabled={!readonly}
+          isDisabled={readonlyButtons}
           textSize="lg"
           icon={
-            <div className={readonly ? "cursor-not-allowed opacity-40 " : ""}>
+            <div
+              className={
+                readonlyButtons ? " cursor-not-allowed " : "cursor-pointer"
+              }
+            >
               {hasUpvoted ? ThumbFilled : thumbIconNormal}
             </div>
           }
@@ -91,11 +96,12 @@ const IdeaVoteButtons = ({
           onClick={onDownVote}
           size="lg"
           textSize="lg"
-          isDisabled={!readonly}
+          isDisabled={readonlyButtons}
           icon={
             <div
               className={
-                "rotate-180" + readonly ? "cursor-not-allowed opacity-40 " : ""
+                "rotate-180 " +
+                (readonlyButtons ? " cursor-not-allowed " : "cursor-pointer")
               }
             >
               {hasDownVoted ? ThumbFilled : thumbIconNormal}

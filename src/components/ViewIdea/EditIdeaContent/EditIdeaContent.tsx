@@ -112,7 +112,7 @@ export function EditIdeaContent({
   const sideBarContent = (
     <>
       <IdeaVoteButtons
-        readonly
+        readonlyButtons
         upVotes={
           idea?.votes?.filter((id) => {
             return id.voteStatus > 1;

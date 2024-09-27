@@ -1,4 +1,6 @@
-export function idToString<T extends { id: string; name: string; colour?: string | null }>(
+export function idToString<
+  T extends { id: string; name: string; colour?: string | null }
+>(
   id: string,
   values: T[]
 ): { name: string; colour?: string | null } | undefined {
@@ -6,4 +8,8 @@ export function idToString<T extends { id: string; name: string; colour?: string
 
   // If the item exists, return an object with name and optional colour for stages
   return item ? { name: item.name, colour: item.colour ?? null } : undefined;
+}
+
+export function CapitaliseFirstLetter(str: string): string {
+  return str.charAt(0).toUpperCase() + str.slice(1);
 }

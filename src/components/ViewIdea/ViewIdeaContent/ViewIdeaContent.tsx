@@ -15,7 +15,7 @@ import {
 import { useToward2050 } from "../../../hooks/Toward2050s/useToward2050s";
 import { useSuccessPillar } from "../../../hooks/SuccessPillars/useSuccessPillars";
 import { useImpact } from "../../../hooks/Impacts/useImpacts";
-import { idToString } from "../../../utils/StringUtils";
+import { CapitaliseFirstLetter, idToString } from "../../../utils/StringUtils";
 import { useCluster } from "../../../hooks/Clusters/useClusters";
 import { useStage } from "../../../hooks/Stages/useStages";
 import { useInnovationType } from "../../../hooks/InnovationType/useInnovationTypes";
@@ -55,7 +55,7 @@ export function ViewIdeaContent({
     <div className="flex flex-col gap-5">
       <div className="flex flex-col gap-2">
         {buttons}
-        <Title>{idea?.name}</Title>
+        <Title>{CapitaliseFirstLetter(idea?.name)}</Title>
         <div className="whitespace-pre-wrap resize-y max-h-1/4">
           {idea?.description ? idea?.description : "-"}
         </div>

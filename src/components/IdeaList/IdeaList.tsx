@@ -58,11 +58,13 @@ export function IdeaList({
     if (!ideas || !rejectedStage) return [];
 
     const filteredIdeas = isAdmin
-    ? showRejected
-      ? ideas //Admin can see all ideas if showRejected is true
-      : ideas.filter((idea) => idea.stageId !== rejectedStage?.id) // Admin filters out rejected ideas
-    : ideas.filter((idea) => idea.stageId !== rejectedStage?.id && 
-      idea.approval?.isApproved); // Non-admin filters out rejected and not approved
+      ? showRejected
+        ? ideas //Admin can see all ideas if showRejected is true
+        : ideas.filter((idea) => idea.stageId !== rejectedStage?.id) // Admin filters out rejected ideas
+      : ideas.filter(
+          (idea) =>
+            idea.stageId !== rejectedStage?.id && idea.approval?.isApproved
+        ); // Non-admin filters out rejected and not approved
 
     return filteredIdeas.sort((a, b) => {
       switch (sortOrder) {
@@ -110,16 +112,20 @@ export function IdeaList({
     <div className={outerClassName}>
       <div className="flex flex-row justify-between">
         <div className="flex flex-row items-center justify-center gap-4">
-          {isAdmin && (<input
+          {isAdmin && (
+            <input
               id="show-rejected"
               type="checkbox"
               className="w-6 h-6"
               checked={showRejected}
               onChange={() => setShowRejected(!showRejected)}
-            />)}
-          {isAdmin && (<label htmlFor="show-rejected">
+            />
+          )}
+          {isAdmin && (
+            <label htmlFor="show-rejected">
               <Text>Show Rejected</Text>
-            </label>)}
+            </label>
+          )}
         </div>
         <select
           className="text-black p-2 w-[320px] border border-black"

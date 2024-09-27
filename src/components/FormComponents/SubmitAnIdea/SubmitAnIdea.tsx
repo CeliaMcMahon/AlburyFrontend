@@ -38,12 +38,12 @@ interface FormState {
  * @returns {ReactElement} The SubmitAnIdeaForm component to be rendered.
  */
 const SubmitAnIdeaForm: React.FC = () => {
-  const { user, isAdmin } = useUser(); // Use useUser to get the current user's details
+  const { user, isAdmin, userId } = useUser(); // Use useUser to get the current user's details
   const { users, isLoading: isUsersLoading } = useAllUsers(); // Fetch all users using your hook
 
   // Initial state setup for the form, including default values for each field
   const [formState, setFormState] = useState<FormState>({
-    email: user.username,
+    email: user!.username,
     selectedCluster: null,
     selectedThemes: [],
     selectedPillars: [],
@@ -180,6 +180,7 @@ const SubmitAnIdeaForm: React.FC = () => {
           impactIds: formState.selectedImpacts.map(
             (impact) => impact.value
           ) as string[],
+          userId: userId!
         });
         navigate("/");
       } catch (error) {

@@ -158,6 +158,7 @@ public class Idea : IResponseRepresentable<IdeaResponse>
         string name,
         string description,
         string benefit,
+        Guid userId,
         Guid ideatorClusterId,
         List<Guid> towards2050Ids,
         List<Guid> successPillarIds,
@@ -174,6 +175,7 @@ public class Idea : IResponseRepresentable<IdeaResponse>
         Towards2050Ids = towards2050Ids;
         SuccessPillarIds = successPillarIds;
         ImpactIds = impactIds;
+        UserId = userId;
 
         // Defaults for a new Idea.
         InnovationScore = 0;

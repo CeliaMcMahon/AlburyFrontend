@@ -10,6 +10,8 @@ export function idToString<
   return item ? { name: item.name, colour: item.colour ?? null } : undefined;
 }
 
-export function CapitaliseFirstLetter(str: string): string {
+export function CapitaliseFirstLetter(str: string | undefined | null): string {
+  if (!str) return str ?? "";
+
   return str.charAt(0).toUpperCase() + str.slice(1);
 }

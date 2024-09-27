@@ -84,7 +84,7 @@ export function SideBarInput({
           <input
             type="number"
             value={content as number}
-            onChange={(event) => onChange(name, event.target.value)}
+            onChange={(event) => onChange(name, +event.target.value)}
             className="w-full p-2 border border-gray-300 rounded-sm focus:border-blue-500 focus:outline-none"
           />
         );

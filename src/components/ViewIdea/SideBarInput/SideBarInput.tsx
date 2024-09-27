@@ -83,8 +83,14 @@ export function SideBarInput({
         inputElement = (
           <input
             type="number"
-            value={content as number}
-            onChange={(event) => onChange(name, +event.target.value)}
+            value={content === 0  ? "" : content as number}
+            onChange={(event) => {
+              if (!isNaN(parseInt(event.target.value))) {
+                onChange(name, parseInt(event.target.value));
+              } else if (event.target.value === "") {
+                onChange(name, 0);
+              }
+            }}
             className="w-full p-2 border border-gray-300 rounded-sm focus:border-blue-500 focus:outline-none"
           />
         );

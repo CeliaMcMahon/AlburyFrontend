@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { createIdeaMutation } from "./mutations/createIdeaMutation";
 import { Idea } from "../../types";
 import useUser from "../Auth/useUser";
+import { showSuccessToast } from "../../utils/Toast";
 
 interface UseCreateIdeaResult {
   // Function to trigger the idea mutation, accepts ideaId, userId, content and createdAt as arguments.
@@ -41,6 +42,9 @@ export function useCreateIdea(): UseCreateIdeaResult {
   >({
     mutationFn: ({ idea, token }) => createIdeaMutation(idea, token), // Pass both idea and token to mutation function
     onSuccess: (variables) => {
+      showSuccessToast(
+        "Thank you! Your idea has been submitted. It will appear in the list once it has been approved."
+      );
       // Invalidate the query for the specific idea to refresh it with the new data
       queryClient.invalidateQueries({ queryKey: ["idea", variables.id] });
       queryClient.invalidateQueries({ queryKey: ["ideas"] });

@@ -15,8 +15,8 @@ exports[`CommentComponent > matches snapshot 1`] = `
       </a>
       <time
         class=""
-        datetime="1727353607356"
-        timeago-id="606"
+        datetime="1706709600000"
+        timeago-id="1000000000004"
       >
         just now
       </time>

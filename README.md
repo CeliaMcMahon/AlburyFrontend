@@ -20,6 +20,8 @@ This project is an **Innovation Portal** developed for **AlburyCity Council** by
 - **MSAL (Microsoft Authentication Library)**: Used for user authentication, integrated with Azure Active Directory.
 - **Tailwind CSS**: A utility-first CSS framework for designing responsive and modern UI components.
 - **React Router**: Handles the client-side routing to navigate between pages.
+- **.NET (Azure Static Web Apps)**: The backend is powered by .NET and hosted on Azure Static Web Apps, offering scalable and secure infrastructure for static content and serverless APIs.
+- **Azure Cosmos DB**: A globally distributed, multi-model database service used for handling data storage, providing high availability and low-latency access to data.
 
 ## How to Run the Project
 
@@ -49,13 +51,16 @@ This project is an **Innovation Portal** developed for **AlburyCity Council** by
    npm run dev
    ```
 
-4. **Start Static Web Apps**:
+4. **Azure Backend**:
+   The backend is a .NET API hosted on Azure Static Web Apps, connected to a Cosmos DB for data storage. Ensure the correct Azure environment and credentials are set up to interface with these services.
+
+5. **Start Static Web Apps**:
 
    ```bash
    swa start http://localhost:5173/ --api-location ./api --run
    ```
 
-5. **Access the Application**:
+6. **Access the Application**:
 
    Once the server is running, click the link to **http://localhost:4280** to open your browser and view the application.
 

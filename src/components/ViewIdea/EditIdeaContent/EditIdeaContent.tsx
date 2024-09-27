@@ -10,6 +10,7 @@ import { useImpact } from "../../../hooks/Impacts/useImpacts";
 import { useCluster } from "../../../hooks/Clusters/useClusters";
 import { useStage } from "../../../hooks/Stages/useStages";
 import { useInnovationType } from "../../../hooks/InnovationType/useInnovationTypes";
+import { CapitaliseFirstLetter } from "../../../utils/StringUtils";
 
 export function EditIdeaContent({
   idea,
@@ -44,7 +45,7 @@ export function EditIdeaContent({
         <Title>
           <input
             type="text"
-            value={idea.name}
+            value={CapitaliseFirstLetter(idea.name)}
             onChange={(e) => onInputChange("name", e.target.value)}
             placeholder="Write your answer..."
             className="w-full p-2 border border-gray-300 rounded-sm focus:border-blue-500 focus:outline-none"
@@ -111,6 +112,7 @@ export function EditIdeaContent({
   const sideBarContent = (
     <>
       <IdeaVoteButtons
+        readonlyButtons
         upVotes={idea?.votes?.filter((id) => id?.voteStatus > 0).length ?? 0}
         downVotes={idea?.votes?.filter((id) => id?.voteStatus < 0).length ?? 0}
         ideaScore={0}

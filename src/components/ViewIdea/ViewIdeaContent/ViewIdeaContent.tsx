@@ -15,7 +15,7 @@ import {
 import { useToward2050 } from "../../../hooks/Toward2050s/useToward2050s";
 import { useSuccessPillar } from "../../../hooks/SuccessPillars/useSuccessPillars";
 import { useImpact } from "../../../hooks/Impacts/useImpacts";
-import { idToString } from "../../../utils/StringUtils";
+import { CapitaliseFirstLetter, idToString } from "../../../utils/StringUtils";
 import { useCluster } from "../../../hooks/Clusters/useClusters";
 import { useStage } from "../../../hooks/Stages/useStages";
 import { useInnovationType } from "../../../hooks/InnovationType/useInnovationTypes";
@@ -55,7 +55,7 @@ export function ViewIdeaContent({
     <div className="flex flex-col gap-5">
       <div className="flex flex-col gap-2">
         {buttons}
-        <Title>{idea?.name}</Title>
+        <Title>{CapitaliseFirstLetter(idea?.name)}</Title>
         <div className="whitespace-pre-wrap resize-y max-h-1/4">
           {idea?.description ? idea?.description : "-"}
         </div>
@@ -96,6 +96,7 @@ export function ViewIdeaContent({
       <IdeaVoteButtons
         upVotes={idea?.votes?.filter((id) => id?.voteStatus > 0).length ?? 0}
         downVotes={idea?.votes?.filter((id) => id?.voteStatus < 0).length ?? 0}
+        readonlyButtons={false}
         ideaScore={idea?.innovationScore}
         hasUpvoted={
           !!idea?.votes?.find(
@@ -238,8 +239,8 @@ export function ViewIdeaContent({
       />
       <SideBarElement
         content={
-          idea?.approval?.createdDate
-            ? new Date(idea?.approval?.createdDate).toLocaleDateString()
+          idea?.approval?.approvalDate
+            ? new Date(idea?.approval?.approvalDate).toLocaleDateString()
             : "-"
         }
         subtitle="Approval Date"

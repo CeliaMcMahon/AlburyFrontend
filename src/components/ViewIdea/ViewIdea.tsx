@@ -117,7 +117,7 @@ export default function ViewIdea({
           <div className="flex gap-4 ">
             {isEditing ? (
               <>
-                {(idea?.approval?.isApproved ?? true) && (
+                {!idea?.approval?.isApproved && (
                   <Button
                     size="sm"
                     fontSize="sm"

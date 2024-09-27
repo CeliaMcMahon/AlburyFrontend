@@ -12,12 +12,12 @@ const dummyOptions: SelectOption[] = [
 
 describe("CheckBoxSelect", () => {
   it("renders", () => {
-    render(<CheckBoxSelect items={dummyOptions} onSelectChange={() => {}} />);
+    render(<CheckBoxSelect items={dummyOptions} onSelectChange={() => { } } value={[]} />);
   });
 
   it("renders options", () => {
     const { getByText, getByRole } = render(
-      <CheckBoxSelect items={dummyOptions} onSelectChange={() => {}} />
+      <CheckBoxSelect items={dummyOptions} onSelectChange={() => { } } value={[]} />
     );
     fireEvent.mouseDown(getByRole("combobox")); // Opens the dropdown
     expect(getByText("Option 1")).toBeInTheDocument();
@@ -27,7 +27,7 @@ describe("CheckBoxSelect", () => {
 
   it("allows selecting an option", async () => {
     const { getByText, getByRole, queryByText } = render(
-      <CheckBoxSelect items={dummyOptions} onSelectChange={() => {}} />
+      <CheckBoxSelect items={dummyOptions} onSelectChange={() => { } } value={[]} />
     );
     fireEvent.mouseDown(getByRole("combobox")); // Open the dropdown
 
@@ -43,7 +43,7 @@ describe("CheckBoxSelect", () => {
   it("calls onSelectChange when an option is selected", () => {
     const onSelectChange = vi.fn();
     const { getByText, getByRole } = render(
-      <CheckBoxSelect items={dummyOptions} onSelectChange={onSelectChange} />
+      <CheckBoxSelect items={dummyOptions} onSelectChange={onSelectChange} value={[]} />
     );
     fireEvent.mouseDown(getByRole("combobox")); // Opens the dropdown
     const option1 = getByText("Option 1");
@@ -55,7 +55,7 @@ describe("CheckBoxSelect", () => {
 
   it("updates state when an option is selected", async () => {
     const { getByText, getByRole, queryByText } = render(
-      <CheckBoxSelect items={dummyOptions} onSelectChange={() => {}} />
+      <CheckBoxSelect items={dummyOptions} onSelectChange={() => { } } value={[]} />
     );
     fireEvent.mouseDown(getByRole("combobox")); // Open the dropdown
 
@@ -71,7 +71,7 @@ describe("CheckBoxSelect", () => {
   it("does not call onSelectChange if validation fails", async () => {
     const onSelectChange = vi.fn().mockResolvedValue(false);
     const { getByText, getByRole } = render(
-      <CheckBoxSelect items={dummyOptions} onSelectChange={onSelectChange} />
+      <CheckBoxSelect items={dummyOptions} onSelectChange={onSelectChange} value={[]} />
     );
     fireEvent.mouseDown(getByRole("combobox")); // Opens the dropdown
     const option1 = getByText("Option 1");
@@ -85,7 +85,7 @@ describe("CheckBoxSelect", () => {
   // Snapshot test
   it("matches snapshot", () => {
     const { container } = render(
-      <CheckBoxSelect items={dummyOptions} onSelectChange={() => {}} />
+      <CheckBoxSelect items={dummyOptions} onSelectChange={() => { } } value={[]} />
     );
     expect(container).toMatchSnapshot();
   });

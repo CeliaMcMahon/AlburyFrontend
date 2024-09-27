@@ -16,6 +16,15 @@ const dummyComment: {
 };
 
 describe("CommentComponent", () => {
+
+  beforeEach(() => {
+    vi.useFakeTimers()
+  })
+
+  afterEach(() => {
+    vi.useRealTimers()
+  })
+
   it("renders", () => {
     render(<Comment {...dummyComment} />);
   });

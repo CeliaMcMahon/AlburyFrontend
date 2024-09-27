@@ -96,7 +96,7 @@ export function ViewIdeaContent({
       <IdeaVoteButtons
         upVotes={idea?.votes?.filter((id) => id?.voteStatus > 0).length ?? 0}
         downVotes={idea?.votes?.filter((id) => id?.voteStatus < 0).length ?? 0}
-        ideaScore={0}
+        ideaScore={idea?.innovationScore}
         hasUpvoted={
           !!idea?.votes?.find(
             (id) => id?.userId === userId && id?.voteStatus > 0
@@ -216,7 +216,13 @@ export function ViewIdeaContent({
         hidden={!isAdmin}
       />
       <SideBarElement
-        content={0}
+        content={
+          +idea.innovationScore + //
+          // sum of all votes
+          (idea?.votes?.reduce((acc, curr) => {
+            return acc + curr.voteStatus;
+          }, 0) ?? 0)
+        }
         subtitle="Generated Score"
         hidden={!isAdmin}
       />

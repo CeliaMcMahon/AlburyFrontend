@@ -121,7 +121,7 @@ export function EditIdeaContent({
             return id.voteStatus < 1;
           }).length ?? 0
         }
-        ideaScore={idea.innovationScore}
+        ideaScore={idea?.innovationScore ?? 0}
         hasUpvoted={
           !!idea?.votes?.find((id) => {
             return id.userId === userId && id.voteStatus > 1;

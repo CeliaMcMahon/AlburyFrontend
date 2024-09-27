@@ -25,7 +25,7 @@ const IdeaVoteButtons = ({
   onUpVote,
   onDownVote,
   showIdeaScore,
-  readonly,
+  readonly = false,
 }: {
   upVotes: number;
   downVotes: number;

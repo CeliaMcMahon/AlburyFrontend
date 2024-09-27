@@ -22,6 +22,8 @@ import {
 } from "@azure/msal-react";
 import SilentSSO from "./auth/SilentSSO.tsx";
 import { Configuration, PublicClientApplication } from "@azure/msal-browser";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 // Create a client
 const queryClient = new QueryClient();
@@ -33,6 +35,9 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
       <QueryClientProvider client={queryClient}>
         <ReactQueryDevtools />
         <BrowserRouter>
+          {/* ToastContainer should be placed here to make it globally accessible */}
+          <ToastContainer style={{ width: "auto" }} />
+
           {/* set up the initial route to app on * and / */}
           <AuthenticatedTemplate>
             <Routes>
@@ -56,11 +61,7 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
                 <Route path="/404" element={<ViewError errorCode={404} />} />
                 <Route path="*" element={<Ideas />} />
               </Route>
-              <Route
-                path="submitIdea"
-                index
-                element={<SubmitAnIdeaForm />}
-              />
+              <Route path="submitIdea" index element={<SubmitAnIdeaForm />} />
             </Routes>
           </AuthenticatedTemplate>
           <UnauthenticatedTemplate>

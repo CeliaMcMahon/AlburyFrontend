@@ -4,7 +4,7 @@ import CheckBoxSelect, { SelectOption } from "../CheckBoxSelect/CheckBoxSelect";
 import Button from "../../Button/Button";
 import Modal from "../../Modal/Modal";
 import { useNavigate } from "react-router-dom";
-import { showSuccessToast, showErrorToast } from "../../../utils/Toast";
+import { showErrorToast } from "../../../utils/Toast";
 import { useCluster } from "../../../hooks/Clusters/useClusters";
 import { useSuccessPillar } from "../../../hooks/SuccessPillars/useSuccessPillars";
 import { useImpact } from "../../../hooks/Impacts/useImpacts";
@@ -12,6 +12,9 @@ import { useToward2050 } from "../../../hooks/Toward2050s/useToward2050s";
 import { useCreateIdea } from "../../../hooks/Ideas/usecreateIdea";
 import useUser from "../../../hooks/Auth/useUser";
 import useAllUsers from "../../../hooks/Auth/useAllUsers";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+
 
 // State interface defining the structure of the form's state
 interface FormState {
@@ -162,25 +165,27 @@ const SubmitAnIdeaForm: React.FC = () => {
    */
   const handleSubmit = () => {
     if (validateForm()) {
-      createIdea({
-        name: formState.subject,
-        description: `${formState.innovationIdea}\n\n${formState.problemDescription}`,
-        benefit: formState.benefitDescription,
-        ideatorClusterId: formState.selectedCluster?.value as string,
-        towards2050Ids: formState.selectedThemes.map(
-          (theme) => theme.value
-        ) as string[],
-        successPillarIds: formState.selectedPillars.map(
-          (pillar) => pillar.value
-        ) as string[],
-        impactIds: formState.selectedImpacts.map(
-          (impact) => impact.value
-        ) as string[],
-      });
-      showSuccessToast(
-        "Thank you! Your idea has been submitted. It will appear in the list once it has been approved."
-      );
-      navigate("/");
+      try {
+        createIdea({
+          name: formState.subject,
+          description: `${formState.innovationIdea}\n\n${formState.problemDescription}`,
+          benefit: formState.benefitDescription,
+          ideatorClusterId: formState.selectedCluster?.value as string,
+          towards2050Ids: formState.selectedThemes.map(
+            (theme) => theme.value
+          ) as string[],
+          successPillarIds: formState.selectedPillars.map(
+            (pillar) => pillar.value
+          ) as string[],
+          impactIds: formState.selectedImpacts.map(
+            (impact) => impact.value
+          ) as string[],
+        });
+        navigate("/");
+      } catch (error) {
+        // Show error toast on failure
+        showErrorToast("An error occurred while submitting the idea.");
+      }
     } else {
       showErrorToast("Please complete all required fields.");
     }
@@ -212,6 +217,7 @@ const SubmitAnIdeaForm: React.FC = () => {
 
   return (
     <>
+    <ToastContainer style={{ width: "auto" }} />
       <div className="w-full p-6 mx-auto bg-white sm:px-28">
         <h1 className="mb-6 text-2xl font-bold">Submit an idea</h1>
 
@@ -239,7 +245,6 @@ const SubmitAnIdeaForm: React.FC = () => {
               getOptionValue={(option) => option.id} // Use value (id) as the identifier
               value={users?.find((user) => user.id === formState.email) || null} // Match based on id
               onChange={(selectedOption) => {
-                console.log("Selected Option:", selectedOption);
                 setFormState((prevState) => ({
                   ...prevState,
                   email: selectedOption?.mail || "", // Set the email field to the selected user's ID

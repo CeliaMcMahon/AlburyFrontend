@@ -25,7 +25,7 @@ export function ViewIdeaLayout({
           )}
           {comments}
         </div>
-        <div className="grid flex-grow-0 grid-cols-2 gap-2 p-10 md:min-h-screen max-h-fit gap-y-2 md:pt-10 md:px-5 md:flex md:flex-col md:gap-5 md:col-span-1 bg-AlburyAqua md:p-3">
+        <div className="grid flex-grow-0 grid-cols-2 gap-2 p-10 md:min-h-[calc(100vh-62px)] max-h-fit gap-y-2 md:pt-10 md:px-5 md:flex md:flex-col md:gap-5 md:col-span-1 bg-AlburyAqua md:p-3">
           {/* note buttons */}
           {sideBarContent}
         </div>

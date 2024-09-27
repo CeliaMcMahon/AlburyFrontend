@@ -23,7 +23,7 @@ export function NavBar({
   icon: ReactElement;
 }) {
   return (
-    <nav className="min-w-[100vw] bg-AlburyNavy h-[60px] flex items-center gap-2">
+    <nav className=" bg-AlburyNavy h-[60px] flex items-center gap-2">
       <div className="mx-1 md:mx-4 md:my-10 w-[55px] text-2xl">{icon}</div>
       <ul className="flex items-center h-full gap-1 md:gap-2">
         {items.map((item) => (

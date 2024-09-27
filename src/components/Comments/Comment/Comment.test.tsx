@@ -1,5 +1,5 @@
 import "@testing-library/jest-dom/vitest";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { render } from "@testing-library/react";
 import Comment from "./Comment";
 
@@ -45,10 +45,7 @@ describe("CommentComponent", () => {
   });
 
   it("matches snapshot", () => {
-    const date = new Date(2024,1,1,1)
-    vi.setSystemTime(date)
-
-    const { container } = render(<Comment {...dummyComment} timePosted={date} />);
+    const { container } = render(<Comment {...dummyComment} />);
     expect(container).toMatchSnapshot();
   });  
 });

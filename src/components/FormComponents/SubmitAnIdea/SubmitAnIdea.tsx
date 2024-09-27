@@ -10,10 +10,8 @@ import { useSuccessPillar } from "../../../hooks/SuccessPillars/useSuccessPillar
 import { useImpact } from "../../../hooks/Impacts/useImpacts";
 import { useToward2050 } from "../../../hooks/Toward2050s/useToward2050s";
 import { useCreateIdea } from "../../../hooks/Ideas/usecreateIdea";
-// Props interface specifying whether the user is an admin
-interface SubmitAnIdeaFormProps {
-  isAdmin: boolean;
-}
+import useUser from "../../../hooks/Auth/useUser";
+import useAllUsers from "../../../hooks/Auth/useAllUsers";
 
 // State interface defining the structure of the form's state
 interface FormState {
@@ -34,14 +32,15 @@ interface FormState {
  * The form includes multiple select fields for choosing clusters, themes, success pillars, and impacts, as well as text areas for detailed descriptions.
  * Validation is applied to required fields, and a confirmation modal is displayed if the user attempts to cancel the submission.
  *
- * @param {boolean} isAdmin - Indicates if the user has admin rights. Admins can edit the email field, while non-admins cannot.
  * @returns {ReactElement} The SubmitAnIdeaForm component to be rendered.
  */
-const SubmitAnIdeaForm: React.FC<SubmitAnIdeaFormProps> = ({ isAdmin }) => {
+const SubmitAnIdeaForm: React.FC = () => {
+  const { user, isAdmin } = useUser(); // Use useUser to get the current user's details
+  const { users, isLoading: isUsersLoading } = useAllUsers(); // Fetch all users using your hook
+
   // Initial state setup for the form, including default values for each field
-  // const { mutateAsync } = useCreateIdea();
   const [formState, setFormState] = useState<FormState>({
-    email: "david.wong@alburycity.nsw.gov.au",
+    email: user.username,
     selectedCluster: null,
     selectedThemes: [],
     selectedPillars: [],
@@ -224,19 +223,47 @@ const SubmitAnIdeaForm: React.FC<SubmitAnIdeaFormProps> = ({ isAdmin }) => {
           >
             Requester <span className="text-red-500">*</span>
           </label>
-          <input
-            id="email"
-            type="email"
-            name="email"
-            value={formState.email}
-            onChange={handleInputChange}
-            className={`h-13 mt-1 block w-full p-2 border ${
-              errors.email ? "border-red-500" : "border-gray-300"
-            } rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm ${
-              !isAdmin ? "bg-gray-200" : "bg-white"
-            }`}
-            disabled={!isAdmin}
-          />
+
+          {isAdmin ? (
+            // If the user is an admin, show the Select dropdown
+            <Select
+              id="email"
+              isLoading={isUsersLoading}
+              placeholder={formState.email}
+              options={users?.map((user) => ({
+                id: user.id,
+                displayName: user.displayName,
+                mail: user.mail,
+              }))}
+              getOptionLabel={(option) => option.mail} // Display the email address in the dropdown
+              getOptionValue={(option) => option.id} // Use value (id) as the identifier
+              value={users?.find((user) => user.id === formState.email) || null} // Match based on id
+              onChange={(selectedOption) => {
+                console.log("Selected Option:", selectedOption);
+                setFormState((prevState) => ({
+                  ...prevState,
+                  email: selectedOption?.mail || "", // Set the email field to the selected user's ID
+                }));
+              }}
+              className="w-full mt-1"
+              isClearable
+            />
+          ) : (
+            // If the user is not an admin, show a read-only non-interactive div
+            <div
+              id="email"
+              className="h-13 mt-1 block w-full p-2 border border-gray-300 rounded-md bg-gray-200"
+              style={{
+                pointerEvents: "none", // No interaction
+                userSelect: "none", // No text selection
+                whiteSpace: "nowrap", // Ensure the text stays on one line
+                overflow: "hidden", // Hide the overflowed text
+                textOverflow: "ellipsis", // Show "..." when the text overflows
+              }}
+            >
+              {formState.email}
+            </div>
+          )}
         </div>
 
         {/* Cluster select field */}
@@ -284,6 +311,7 @@ const SubmitAnIdeaForm: React.FC<SubmitAnIdeaFormProps> = ({ isAdmin }) => {
                   })) ?? []
                 }
                 onSelectChange={handleMultiSelectChange("selectedThemes")}
+                value={[]}
               />
             </div>
             {errors.selectedThemes && (
@@ -313,6 +341,7 @@ const SubmitAnIdeaForm: React.FC<SubmitAnIdeaFormProps> = ({ isAdmin }) => {
                   })) ?? []
                 }
                 onSelectChange={handleMultiSelectChange("selectedPillars")}
+                value={[]}
               />
             </div>
             {errors.selectedPillars && (
@@ -341,6 +370,7 @@ const SubmitAnIdeaForm: React.FC<SubmitAnIdeaFormProps> = ({ isAdmin }) => {
                   })) ?? []
                 }
                 onSelectChange={handleMultiSelectChange("selectedImpacts")}
+                value={[]}
               />
             </div>
             {errors.selectedImpacts && (

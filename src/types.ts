@@ -84,3 +84,9 @@ export type Toward2050 = {
   name: string;
   isVisible: boolean;
 };
+
+export type GraphUser = {
+  id: string;
+  displayName: string;
+  mail: string;
+};

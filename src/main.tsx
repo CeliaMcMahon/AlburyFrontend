@@ -59,7 +59,7 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
               <Route
                 path="submitIdea"
                 index
-                element={<SubmitAnIdeaForm isAdmin={false} />}
+                element={<SubmitAnIdeaForm />}
               />
             </Routes>
           </AuthenticatedTemplate>

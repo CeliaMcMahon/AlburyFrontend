@@ -374,6 +374,3 @@ export function EditIdeaContent({
   );
 }
 
-function useCallBack(arg0: () => void) {
-  throw new Error("Function not implemented.");
-}

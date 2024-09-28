@@ -16,7 +16,6 @@ import { useDeleteIdea } from "../../hooks/Ideas/useDeleteIdea";
 import Loader from "../Loader/Loader";
 import { useUpdateIdea } from "../../hooks/Ideas/useUpdateIdea";
 import useUser from "../../hooks/Auth/useUser";
-import { showErrorToast } from "../../utils/Toast"; // Import the toast utility
 
 export default function ViewIdea({
   isAdmin,

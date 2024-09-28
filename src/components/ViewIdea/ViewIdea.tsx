@@ -128,13 +128,8 @@ export default function ViewIdea({
                   <Button
                     size="sm"
                     fontSize="sm"
+                    isDisabled={!isValid}
                     onClick={() => {
-                      if (!isValid) {
-                        showErrorToast(
-                          "Please fill in all required fields before approval."
-                        );
-                        return;
-                      }
                       showModal(
                         "Approve",
                         "Are you sure you want to approve this idea and save all progress? Once an idea has been approved, it will be visible to all users.",
@@ -169,13 +164,8 @@ export default function ViewIdea({
                 <IconButton
                   icon={<Save />}
                   tooltip="Save Changes"
+                  isDisabled={!isValid}
                   onClick={() => {
-                    if (!isValid) {
-                      showErrorToast(
-                        "Please fill in all required fields before saving."
-                      );
-                      return;
-                    }
                     if (tempIdea) {
                       updateIdea(idea?.id ?? "", tempIdea); // Save the updated idea to the database
                     }

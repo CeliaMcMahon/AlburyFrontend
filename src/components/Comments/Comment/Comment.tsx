@@ -2,35 +2,35 @@ import { ReactElement } from "react";
 import TimeAgo from "timeago-react";
 
 import Text from "../../Typography/Text";
+import useUsername from "../../../hooks/Auth/useUsername";
 
 /**
  * Commment Component
  * Renders a comment with a user, timestamp, and message.
  *
  * @param {string} id - The identifier of the comment itself. Used to stablize the list.
- * @param {string} name - The name of the account posting the comment.
+ * @param {string} userId - The user Id of the person posting the comment.
  * @param {Date} timePosted - The timestamp at which the message was posted.
  * @param {string} message - The main content of the comment.
  */
 
 const Comment = ({
   id,
-  name,
+  userId,
   timePosted,
   message,
 }: {
   id: string;
-  name: string;
+  userId: string;
   timePosted: Date;
   message: string;
 }): ReactElement => {
-
-
+  const username = useUsername(userId);
   return (
     <div key={id} className="box-border p-6">
       <div className="flex items-center justify-start space-x-10">
         <a className="underline">
-          {name}
+          {username.isLoading ? "-" : username.username}
         </a>
         <TimeAgo datetime={timePosted} />
       </div>

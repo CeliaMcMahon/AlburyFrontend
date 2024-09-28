@@ -19,7 +19,7 @@ export default function Comments({
           key={comment.id}
           id={comment.id}
           message={comment.content}
-          name={comment.userId}
+          userId={comment.userId}
           timePosted={comment.createdAt}
         />
       ))}

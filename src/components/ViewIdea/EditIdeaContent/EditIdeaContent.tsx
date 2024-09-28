@@ -113,16 +113,8 @@ export function EditIdeaContent({
     <>
       <IdeaVoteButtons
         readonlyButtons
-        upVotes={
-          idea?.votes?.filter((id) => {
-            return id.voteStatus > 1;
-          }).length ?? 0
-        }
-        downVotes={
-          idea?.votes?.filter((id) => {
-            return id.voteStatus < 1;
-          }).length ?? 0
-        }
+        upVotes={idea?.votes?.filter((id) => id?.voteStatus > 0).length ?? 0}
+        downVotes={idea?.votes?.filter((id) => id?.voteStatus < 0).length ?? 0}
         ideaScore={idea.innovationScore}
         hasUpvoted={
           !!idea?.votes?.find(

@@ -20,7 +20,9 @@ const mockIdea = {
   innovationScore: 0,
   approval: {
     id: "",
+    ideaId: "",
     createdDate: new Date(),
+    approvalDate: new Date(),
     isApproved: false,
     userId: "",
   },
@@ -34,6 +36,7 @@ const mockIdea = {
 
 // Dummy props
 const mockOnInputChange = vi.fn();
+const mockValidateFields = vi.fn();
 const mockButtons = <button>Edit</button>;
 
 describe("EditIdeaContent", () => {
@@ -49,6 +52,7 @@ describe("EditIdeaContent", () => {
           commentCount={3}
           userId={""}
           handleVote={() => {}}
+          validateFields={mockValidateFields}
         />
       </QueryClientProvider>
     );
@@ -71,6 +75,7 @@ describe("EditIdeaContent", () => {
           onInputChange={mockOnInputChange}
           handleVote={() => {}}
           userId={""}
+          validateFields={mockValidateFields}
         />
       </QueryClientProvider>
     );
@@ -93,6 +98,7 @@ describe("EditIdeaContent", () => {
           onInputChange={mockOnInputChange}
           handleVote={() => {}}
           userId={""}
+          validateFields={mockValidateFields}
         />
       </QueryClientProvider>
     );
@@ -107,5 +113,65 @@ describe("EditIdeaContent", () => {
     expect(screen.queryByText("Strategy Alignment")).not.toBeInTheDocument();
   });
 
-  // You can add more tests if necessary...
+  it("shows validation error messages when fields are missing", () => {
+    render(
+      <QueryClientProvider client={new QueryClient()}>
+        <EditIdeaContent
+          idea={{ ...mockIdea, name: "", benefit: "" }} // Ensure required fields are empty
+          isAdmin={true}
+          buttons={mockButtons}
+          onInputChange={mockOnInputChange}
+          comments={<div>Comment Section</div>}
+          commentCount={3}
+          userId={""}
+          handleVote={() => {}}
+          validateFields={mockValidateFields}
+        />
+      </QueryClientProvider>
+    );
+  
+    // Expect validation errors to appear
+    expect(screen.getAllByText("This field is required.").length).toBeGreaterThan(0); // Should appear for name, benefit, and other fields
+  });  
+
+  it("calls validateFields during rendering", () => {
+    render(
+      <QueryClientProvider client={new QueryClient()}>
+        <EditIdeaContent
+          idea={mockIdea}
+          isAdmin={true}
+          buttons={mockButtons}
+          onInputChange={mockOnInputChange}
+          handleVote={() => {}}
+          userId={""}
+          validateFields={mockValidateFields}
+        />
+      </QueryClientProvider>
+    );
+
+    // Ensure the validation function is called during render
+    expect(mockValidateFields).toHaveBeenCalled();
+  });
+
+  // Snapshot test
+  it("matches the snapshot", () => {
+    const { asFragment } = render(
+      <QueryClientProvider client={new QueryClient()}>
+        <EditIdeaContent
+          idea={mockIdea}
+          isAdmin={true}
+          buttons={mockButtons}
+          onInputChange={mockOnInputChange}
+          comments={<div>Comment Section</div>}
+          commentCount={3}
+          userId={""}
+          handleVote={() => {}}
+          validateFields={mockValidateFields}
+        />
+      </QueryClientProvider>
+    );
+
+    // Take a snapshot of the rendered output
+    expect(asFragment()).toMatchSnapshot();
+  });
 });

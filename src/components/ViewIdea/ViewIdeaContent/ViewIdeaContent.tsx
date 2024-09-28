@@ -51,7 +51,8 @@ export function ViewIdeaContent({
 
   const { stages } = useStage();
 
-  const {username, isLoading: usernameLoading} = useUsername(idea.approval?.userId ?? "");
+  const {username: approvalUsername, isLoading: approvalUsernameLoading} = useUsername(idea.approval?.userId ?? "");
+  const {username: postedUsername, isLoading: postedUsernameLoading} = useUsername(idea.userId ?? "");
 
   const { innovationTypes } = useInnovationType();
   const mainColumnContent = (
@@ -128,7 +129,7 @@ export function ViewIdeaContent({
         showIdeaScore={isAdmin}
       />
 
-      <SideBarElement content={idea?.userId ?? "-"} subtitle="Posted By " />
+      <SideBarElement content={postedUsernameLoading ? "-" : postedUsername} subtitle="Posted By " />
       <SideBarElement
         content={new Date(idea?.createdDate)?.toLocaleDateString() ?? "-"}
         subtitle="Posted on"
@@ -240,7 +241,7 @@ export function ViewIdeaContent({
         hidden={!isAdmin}
       />
       <SideBarElement
-        content={idea.approval?.userId ? (usernameLoading ? "-" : username) : "-"}
+        content={idea.approval?.userId ? (approvalUsernameLoading ? "-" : approvalUsername) : "-"}
         subtitle="Approved By"
         hidden={!isAdmin}
       />

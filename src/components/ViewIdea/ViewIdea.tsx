@@ -15,6 +15,7 @@ import { useSubmitApproval } from "../../hooks/Approvals/useSubmitApproval";
 import { useDeleteIdea } from "../../hooks/Ideas/useDeleteIdea";
 import Loader from "../Loader/Loader";
 import { useUpdateIdea } from "../../hooks/Ideas/useUpdateIdea";
+import useUser from "../../hooks/Auth/useUser";
 
 export default function ViewIdea({
   isAdmin,
@@ -51,11 +52,11 @@ export default function ViewIdea({
     }
   }, [idea, isError, isLoading, navigate]);
 
-  const userId = "84ac4d6d-de19-485a-9dc1-8a197ff1f890";
+  const { userId } = useUser();
 
   const handleVote = useCallback(
     (vote: Vote) => {
-      voteOnIdea(ideaId, userId, vote.voteStatus);
+      voteOnIdea(ideaId, userId!, vote.voteStatus);
     },
     [ideaId, userId, voteOnIdea]
   );
@@ -126,7 +127,7 @@ export default function ViewIdea({
                         "Approve",
                         "Are you sure you want to approve this idea and save all progress? Once an idea has been approved, it will be visible to all users.",
                         () => {
-                          approvalOfIdea(idea?.id ?? "", userId);
+                          approvalOfIdea(idea?.id ?? "", userId!);
                           if (tempIdea) {
                             updateIdea(idea?.id ?? "", tempIdea);
                           }
@@ -215,19 +216,19 @@ export default function ViewIdea({
           onInputChange={onFormChange} // Pass the change handler
           buttons={buttons}
           handleVote={handleVote}
-          userId={userId}
+          userId={idea?.userId ?? ""}
         />
       ) : (
         <ViewIdeaContent
           idea={idea ?? ({} as Idea)}
           isAdmin={isAdmin}
           comments={
-            <Comments comments={idea?.comments} id={ideaId} userId={userId} />
+            <Comments comments={idea?.comments} id={ideaId} userId={idea?.userId ?? ""} />
           }
           commentCount={idea?.comments?.length ?? 0}
           buttons={buttons}
           handleVote={handleVote}
-          userId={userId}
+          userId={idea?.userId ?? ""}
         />
       )}
     </>

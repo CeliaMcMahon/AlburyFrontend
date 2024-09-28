@@ -10,6 +10,7 @@ namespace Albury.Ideas.Commands;
 /// <param name="Name">The name or title of the new idea.</param>
 /// <param name="Description">A detailed description of the idea, explaining its concept and purpose.</param>
 /// <param name="Benefit">The potential benefits or positive outcomes of implementing this idea.</param>
+/// <param name="UserId">The idea of the user creating the idea.</param>
 /// <param name="IdeatorClusterId">The unique identifier of the cluster to which the idea creator (ideator) belongs.</param>
 /// <param name="Towards2050Ids">A list of unique identifiers representing the 2050 goals this idea contributes to.</param>
 /// <param name="SuccessPillarIds">A list of unique identifiers representing the success pillars this idea supports.</param>
@@ -18,6 +19,7 @@ public record CreateIdeaCommand(
     string Name,
     string Description,
     string Benefit,
+    Guid UserId,
     Guid? IdeatorClusterId,
     List<Guid> Towards2050Ids,
     List<Guid> SuccessPillarIds,

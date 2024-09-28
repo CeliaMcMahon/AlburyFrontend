@@ -45,7 +45,7 @@ export function useCreateIdea(): UseCreateIdeaResult {
     mutationFn: ({ idea, token }) => createIdeaMutation(idea, token), // Pass both idea and token to mutation function
     onSuccess: (variables) => {
       showSuccessToast(
-        "Thank you! Your idea has been submitted. It will appear in the list once it has been approved."
+        "Thank you! Your idea has been submitted. It will appear in the list if it is approved after review by the Innovations Team."
       );
       // Invalidate the query for the specific idea to refresh it with the new data
       queryClient.invalidateQueries({ queryKey: ["idea", variables.id] });

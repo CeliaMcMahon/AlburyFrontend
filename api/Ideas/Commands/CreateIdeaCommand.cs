@@ -20,7 +20,7 @@ public record CreateIdeaCommand(
     string Description,
     string Benefit,
     Guid UserId,
-    Guid IdeatorClusterId,
+    Guid? IdeatorClusterId,
     List<Guid> Towards2050Ids,
     List<Guid> SuccessPillarIds,
     List<Guid> ImpactIds

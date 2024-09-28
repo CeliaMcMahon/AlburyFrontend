@@ -2,9 +2,11 @@ import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import "github-markdown-css/github-markdown-light.css";
 import { useEffect, useState } from "react";
+import useUser from "../../hooks/Auth/useUser";
 
 function HelpMarkDown() {
   const [helpFiles, setHelpFiles] = useState<{ filename: string; content: string }[]>([]);
+  const { isAdmin } = useUser();
 
   useEffect(() => {
     // Dynamically import markdown files
@@ -17,7 +19,13 @@ function HelpMarkDown() {
           return { filename, content: await value() };
         })
       );
-      setHelpFiles(helpFiles as { filename: string; content: string }[]);
+      const visibleFiles = helpFiles.filter((file) => { 
+        if (file.filename.includes("Admin") && !isAdmin) {
+          return false;
+        }
+        return true;
+      })
+      setHelpFiles(visibleFiles as { filename: string; content: string }[]);
     };
 
     fetchHelpFiles();

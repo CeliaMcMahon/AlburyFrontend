@@ -16,7 +16,7 @@ const IdeaHeader = (): ReactElement => {
         navigate("/");
       }}
     >
-      <p className="text-AlburyNavy">Back to All Ideas</p>
+      <p className="text-AlburyNavy ml-2">Back to All Ideas</p>
     </IconButton>
   );
 };

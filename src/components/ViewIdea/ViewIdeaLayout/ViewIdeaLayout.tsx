@@ -19,9 +19,11 @@ export function ViewIdeaLayout({
         <div className="flex flex-col col-span-1 gap-2 p-10">
           {mainColumnContent}
           {comments && (
-            <Title>
-              Comments {commentCount ? "(" + commentCount + ")" : ""}
-            </Title>
+            <div className="mt-8">
+              <Title>
+                Comments {commentCount ? "(" + commentCount + ")" : ""}
+              </Title>
+            </div>
           )}
           {comments}
         </div>

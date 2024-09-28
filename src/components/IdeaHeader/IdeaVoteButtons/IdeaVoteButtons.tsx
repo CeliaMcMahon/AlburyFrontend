@@ -67,7 +67,7 @@ const IdeaVoteButtons = ({
   return (
     <div
       className={`flex gap-5 col-span-2 align-right ${
-        !showIdeaScore ? "justify-start gap-[33%]" : "justify-between"
+        !showIdeaScore ? "justify-between" : "justify-between"
       }`}
     >
       <div className="flex items-center gap-1 font-bold">
@@ -86,11 +86,11 @@ const IdeaVoteButtons = ({
             </div>
           }
         >
-          <p>{upVotes}</p>
+          <p className="w-[3ch]">{upVotes}</p>
         </IconButton>
       </div>
 
-      <div className="flex items-center gap-1 font-bold bg-">
+      <div className="flex items-center justify-start gap-1 font-bold bg-">
         <IconButton
           onClick={onDownVote}
           size="lg"
@@ -107,15 +107,17 @@ const IdeaVoteButtons = ({
             </div>
           }
         >
-          <p> {downVotes}</p>
+          <p className="w-[3ch]"> {downVotes}</p>
         </IconButton>
       </div>
 
-      {showIdeaScore && (
+      {showIdeaScore ? (
         <div className="flex items-center gap-1 font-bold ">
           <Lightbulb className="w-fit h-9" data-testid="lightbulb" />
-          <p>{ideaScore}</p>
+          <p className="w-[3ch] text-lg">{ideaScore}</p>
         </div>
+      ) : (
+        <div className="w-[55px]"></div>
       )}
     </div>
   );

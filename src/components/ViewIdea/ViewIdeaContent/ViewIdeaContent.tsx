@@ -240,7 +240,7 @@ export function ViewIdeaContent({
         hidden={!isAdmin}
       />
       <SideBarElement
-        content={usernameLoading ? "-" : username}
+        content={idea.approval?.userId ? (usernameLoading ? "-" : username) : "-"}
         subtitle="Approved By"
         hidden={!isAdmin}
       />

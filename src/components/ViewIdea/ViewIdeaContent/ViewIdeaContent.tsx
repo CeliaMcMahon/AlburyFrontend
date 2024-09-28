@@ -231,7 +231,11 @@ export function ViewIdeaContent({
         hidden={!isAdmin}
       />
       <SideBarElement
-        content={idea?.panelDate?.toLocaleDateString() ?? "TBA"}
+        content={
+          idea?.panelDate
+            ? new Date(idea?.panelDate).toLocaleDateString() ?? "TBA"
+            : "TBA"
+        }
         subtitle="Panel Date"
         hidden={!isAdmin}
       />

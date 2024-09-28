@@ -31,7 +31,7 @@ export type Idea = {
   innovationMetric: string;
   keyStakeholders: string;
   strategyAlignment: string;
-  panelDate?: Date;
+  panelDate?: string;
   createdDate: Date;
   innovationScore: number;
   assignedClusterId?: string;

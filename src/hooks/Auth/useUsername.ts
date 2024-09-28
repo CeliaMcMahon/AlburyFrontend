@@ -28,7 +28,7 @@ export default function useUsername(userId: string): UseUsernameResult {
   } = useQuery({
     queryKey: ["username", userId],
     queryFn: () => fetchUsernameQuery(token!, userId),
-    enabled: !!token && !graphTokenLoading,
+    enabled: !!token && !graphTokenLoading && !!userId,
     staleTime: 1000 * 60 * 60, // 1 hour
   });
 

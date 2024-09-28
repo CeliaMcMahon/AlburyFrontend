@@ -12,7 +12,7 @@ export function SideBarElement({
 }) {
   if (hidden) return null;
   return (
-    <div className="flex flex-col gap-1">
+    <div className="flex flex-col gap-1 whitespace-pre-wrap">
       <SubTitle>{subtitle}</SubTitle>
       <Text>{content}</Text>
     </div>

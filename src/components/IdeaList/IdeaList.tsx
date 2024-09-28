@@ -128,7 +128,7 @@ export function IdeaList({
           )}
         </div>
         <select
-          className="text-black p-2 w-[320px] border border-black"
+          className="text-black p-2 md:w-[260px] w-[150px] border border-black"
           onChange={(e) => setSortOrder(e.target.value as SortOrder)}
         >
           <option className="text-inherit" value={SortOrder.Newest}>

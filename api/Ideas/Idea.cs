@@ -158,7 +158,7 @@ public class Idea : IResponseRepresentable<IdeaResponse>
         string name,
         string description,
         string benefit,
-        Guid ideatorClusterId,
+        Guid? ideatorClusterId,
         List<Guid> towards2050Ids,
         List<Guid> successPillarIds,
         List<Guid> impactIds

@@ -77,11 +77,11 @@ export function IdeaCard({
 
       <div className="flex flex-col gap-1 p-1 md:p-2 md:gap-3">
         <Title>
-          <div className="md:overflow-auto overflow-clip text-ellipsis">
+          <div className="text-ellipsis line-clamp-1">
             {CapitaliseFirstLetter(title)}
           </div>
         </Title>
-        <Text>{body}</Text>
+        <Text><div className="text-ellipsis line-clamp-2">{body}</div></Text>
         <span className="flex items-center gap-6">
           <div className="flex items-center justify-center gap-2 font-bold">
             <ThumbsUp />
@@ -116,7 +116,7 @@ export function IdeaCard({
           )}
         </span>
       </div>
-      <div className="flex items-center justify-center ">
+      <div className="hidden md:flex items-center justify-center ">
         <ChevronRight />
       </div>
     </div>

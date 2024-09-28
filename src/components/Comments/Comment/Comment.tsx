@@ -27,14 +27,14 @@ const Comment = ({
 }): ReactElement => {
   const username = useUsername(userId);
   return (
-    <div key={id} className="box-border p-6">
+    <div key={id} className="box-border py-2">
       <div className="flex items-center justify-start space-x-10">
         <a className="underline">
           {username.isLoading ? "-" : username.username}
         </a>
         <TimeAgo datetime={timePosted} />
       </div>
-      <div className="py-1 text-sm text-left break-words">
+      <div className="text-sm text-left break-words">
         <Text>{message}</Text>
       </div>
     </div>

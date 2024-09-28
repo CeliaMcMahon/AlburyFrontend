@@ -3,7 +3,7 @@
 exports[`CommentComponent > matches snapshot 1`] = `
 <div>
   <div
-    class="box-border p-6"
+    class="box-border py-2"
   >
     <div
       class="flex items-center justify-start space-x-10"
@@ -18,7 +18,7 @@ exports[`CommentComponent > matches snapshot 1`] = `
       </time>
     </div>
     <div
-      class="py-1 text-sm text-left break-words"
+      class="text-sm text-left break-words"
     >
       <div
         class="text-base font-normal text-black"

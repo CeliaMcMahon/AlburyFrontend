@@ -1,4 +1,5 @@
 using MediatR;
+using Microsoft.Extensions.Configuration.UserSecrets;
 
 namespace Albury.Ideas.Commands;
 
@@ -43,6 +44,7 @@ public class CreateIdeaCommandHandler : IRequestHandler<CreateIdeaCommand, IdeaR
             name: command.Name,
             description: command.Description,
             benefit: command.Benefit,
+            userId: command.UserId,
             ideatorClusterId: command.IdeatorClusterId,
             towards2050Ids: command.Towards2050Ids,
             successPillarIds: command.SuccessPillarIds,

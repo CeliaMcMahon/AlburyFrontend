@@ -252,7 +252,9 @@ describe("IdeaList", () => {
     expect(e2).toBeTruthy();
   });
 
-  it("renders unapproved ideas when showRejected is checked", async () => {
+  it("renders rejected ideas when showRejected is checked", async () => {
+    // Mock the user to be an admin for this test case
+    mockedUseUser.mockReturnValue({ ...testUser, isAdmin: true });
     render(
       <BrowserRouter>
         <IdeaList />

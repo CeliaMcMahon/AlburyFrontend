@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { InnovationType } from "../../types";
 import { fetchInnovationTypeQuery } from "./queries/fetchInnovationTypesQuery";
+import useUser from "../Auth/useUser";
 
 interface UseInnovationTypeResult {
   // Array of fetched InnovationType documents, or undefined if not yet loaded.
@@ -14,10 +15,13 @@ interface UseInnovationTypeResult {
 }
 
 /**
- * Custom hook for fetching InnovationType data.
- * @returns {UseInnovationTypeResult} An object containing the fetched documents and query state.
+ * Custom hook for fetching InnovationType data from the API.
+ * @returns {UseInnovationTypeResult} An object containing the fetched innovationTypes and the query state.
  */
 export function useInnovationType(): UseInnovationTypeResult {
+  // Retrieve token using useUser custom hook
+  const { bearerToken: token } = useUser(); // Retrieve bearerToken
+
   const {
     data: innovationTypes,
     isLoading,
@@ -26,11 +30,14 @@ export function useInnovationType(): UseInnovationTypeResult {
   } = useQuery({
     // Unique query key to identify the query and cache the result.
     queryKey: ["innovationType"],
-    // The function that fetches the data.
-    queryFn: fetchInnovationTypeQuery,
+    // Fetch innovationTypes using fetchInnovationTypeQuery function with the token.
+    queryFn: () => fetchInnovationTypeQuery(token!),
+    // Enable the query only when token is available and not loading.
+    enabled: !!token,
+    // Cache the data for 1 hour.
+    staleTime: 1000 * 60 * 60,
   });
 
-  // Return the state of the query
   return {
     innovationTypes,
     isLoading,

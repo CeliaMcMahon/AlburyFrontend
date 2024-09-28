@@ -4,6 +4,7 @@ export type Approval = {
   userId: string;
   isApproved: boolean;
   approvalDate: Date;
+  createdDate: Date;
 };
 
 export type Vote = {
@@ -30,7 +31,7 @@ export type Idea = {
   innovationMetric: string;
   keyStakeholders: string;
   strategyAlignment: string;
-  panelDate?: Date;
+  panelDate?: string;
   createdDate: Date;
   innovationScore: number;
   assignedClusterId?: string;
@@ -41,8 +42,8 @@ export type Idea = {
   successPillarIds: string[];
   impactIds: string[];
   approval?: Approval;
-  votes: Vote[];
-  comments: Comment[];
+  votes?: Vote[];
+  comments?: Comment[];
   userId?: string;
 };
 
@@ -82,4 +83,10 @@ export type Toward2050 = {
   id: string;
   name: string;
   isVisible: boolean;
+};
+
+export type GraphUser = {
+  id: string;
+  displayName: string;
+  mail: string;
 };

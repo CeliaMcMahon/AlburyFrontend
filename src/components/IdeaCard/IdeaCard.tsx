@@ -8,20 +8,23 @@ import {
 } from "lucide-react";
 import Title from "../Typography/Title";
 import Text from "../Typography/Text";
+import { CapitaliseFirstLetter, idToString } from "../../utils/StringUtils";
+import { Stage } from "../../types";
 
 /**
  * Idea List Item, Displays an idea for use in a List.
  * @param Object Object
  * @param title Title of the Idea
  * @param body Body text of the Idea
- *  @param upvotes Number of upvotes
- *  @param commentCount number of comments
- *  @param downVotes number of downVotes
- *  @param onClick OnClick handler for the row
- *  @param ideaScore (optional) Idea Score when present shows the icon and value for Idea score
- *  @param asignee (optional) when present shows the asignee
+ * @param upvotes Number of upvotes
+ * @param commentCount number of comments
+ * @param downVotes number of downVotes
+ * @param onClick OnClick handler for the row
+ * @param ideaScore (optional) Idea Score when present shows the icon and value for Idea score
+ * @param stageId (optional) when present shows the stage ID of the idea
+ * @param stages List of all possible stages (id, name, colour)
+ * @param isAdmin Boolean indicating if the current user is an admin
  * @returns ReactNode List Item for an Idea
- *
  */
 export function IdeaCard({
   title,
@@ -31,7 +34,9 @@ export function IdeaCard({
   downVotes,
   onClick,
   ideaScore,
-  asignee,
+  stageId,
+  stages,
+  isAdmin,
 }: {
   title: string;
   body: string;
@@ -40,14 +45,19 @@ export function IdeaCard({
   onClick: () => void;
   commentCount: number;
   ideaScore?: number;
-  asignee?: string;
+  stageId: string;
+  stages: Stage[]; // Array of all stages with ID, name, and colour
+  isAdmin: boolean; // Flag to indicate if the user is an admin
 }) {
+  // Use idToString to get both name and colour for the stage
+  const stage = stageId ? idToString(stageId, stages) : undefined;
+
   return (
     <div
       role="button"
-      className="w-full grid grid-cols-[80px_1fr_70px] min-h-[100px] 
+      className="w-full grid grid-cols-[20px_1fr_10px] md:grid-cols-[80px_1fr_70px] min-h-[100px]         
         border border-slate-300 cursor-pointer rounded
-         hover:bg-AlburyAqua/5 dropshadow"
+         hover:bg-AlburyAqua/5 dropshadow overflow-hidden"
       onClick={onClick}
       onKeyDown={(e) => {
         e.code === "Enter" && onClick();
@@ -55,9 +65,22 @@ export function IdeaCard({
       aria-roledescription="Visit Idea"
       tabIndex={-1}
     >
-      <div className="bg-AlburyAqua w-[60px] h-full col-span-1"></div>
-      <div className="flex flex-col gap-3 p-2">
-        <Title>{title}</Title>
+      {/* Colour bar: Admin sees stage colour, non-admin sees Albury Aqua */}
+      <div
+        className={`w-[20px] md:w-[60px] h-full col-span-1 ${
+          !isAdmin ? "bg-AlburyAqua" : ""
+        }`}
+        style={{
+          backgroundColor: isAdmin && stage?.colour ? stage.colour : undefined,
+        }}
+      ></div>
+
+      <div className="flex flex-col gap-1 p-1 md:p-2 md:gap-3">
+        <Title>
+          <div className="md:overflow-auto overflow-clip text-ellipsis">
+            {CapitaliseFirstLetter(title)}
+          </div>
+        </Title>
         <Text>{body}</Text>
         <span className="flex items-center gap-6">
           <div className="flex items-center justify-center gap-2 font-bold">
@@ -72,17 +95,24 @@ export function IdeaCard({
             <LucideMessageCircle />
             {commentCount}
           </div>
-          {ideaScore && (
-            <div className="flex items-center justify-center gap-2 font-bold ">
-              <Lightbulb />
-              {ideaScore}
-            </div>
-          )}
-          {asignee && (
-            <div className="flex items-center justify-center gap-2 font-bold ">
-              <BarChart />
-              {asignee}
-            </div>
+
+          {/* Combined check: Only show ideaScore and stage for admins */}
+          {isAdmin && (
+            <>
+              {ideaScore !== undefined && (
+                <div className="flex items-center justify-center gap-2 font-bold ">
+                  <Lightbulb />
+                  {ideaScore}
+                </div>
+              )}
+
+              {stage && (
+                <div className="flex items-center justify-center gap-2 font-bold ">
+                  <BarChart />
+                  {stage.name} {/* Display the stage name */}
+                </div>
+              )}
+            </>
           )}
         </span>
       </div>

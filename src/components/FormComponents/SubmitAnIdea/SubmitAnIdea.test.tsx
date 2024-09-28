@@ -3,7 +3,8 @@ import { MemoryRouter } from "react-router-dom";
 import SubmitAnIdeaForm from "./SubmitAnIdea";
 import { showErrorToast } from "../../../utils/Toast";
 import { describe, expect, it, vi } from "vitest";
-import '@testing-library/jest-dom';
+import "@testing-library/jest-dom";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 // Mock the toast functions
 vi.mock("../../../utils/Toast", () => ({
@@ -11,39 +12,55 @@ vi.mock("../../../utils/Toast", () => ({
   showErrorToast: vi.fn(),
 }));
 
+// Mocking hooks
+vi.mock("../../../hooks/Auth/useUser", () => ({
+  default: () => ({ user: { username: "testuser", id: "user-123" }, isAdmin: false }),
+}));
+
+vi.mock("../../../hooks/Auth/useAllUsers", () => ({
+  default: () => ({ users: [], isLoading: false }),
+}));
+
+vi.mock("../../../hooks/Ideas/usecreateIdea", () => ({
+  useCreateIdea: () => ({
+    createIdea: vi.fn(),
+    isPending: false,
+    isError: false,
+    error: null,
+  }),
+}));
+
 describe("SubmitAnIdeaForm", () => {
-  it("renders the form without crashing", () => {
-    const { getByText } = render(
-      <MemoryRouter>
-        <SubmitAnIdeaForm isAdmin={true} />
-      </MemoryRouter>
+  const renderComponent = () => {
+    return render(
+      <QueryClientProvider client={new QueryClient()}>
+        <MemoryRouter>
+          <SubmitAnIdeaForm />
+        </MemoryRouter>
+      </QueryClientProvider>
     );
+  };
+
+  it("renders the form without crashing", () => {
+    const { getByText } = renderComponent();
     expect(getByText("Submit an idea")).toBeInTheDocument();
   });
 
   it("shows an error toast if required fields are missing on submit", async () => {
-    const { getByText } = render(
-      <MemoryRouter>
-        <SubmitAnIdeaForm isAdmin={true} />
-      </MemoryRouter>
-    );
+    const { getByText } = renderComponent();
 
     const submitButton = getByText("Submit");
     fireEvent.click(submitButton);
 
     await waitFor(() => {
-      expect(showErrorToast).toHaveBeenCalledWith("Please complete all required fields.");
+      expect(showErrorToast).toHaveBeenCalledWith(
+        "Please complete all required fields."
+      );
     });
   });
 
   it("matches the snapshot", () => {
-    const { asFragment } = render(
-      <MemoryRouter>
-        <SubmitAnIdeaForm isAdmin={true} />
-      </MemoryRouter>
-    );
+    const { asFragment } = renderComponent();
     expect(asFragment()).toMatchSnapshot();
   });
-
-  // TO DO: it navigates to the home page and then shows toast message and api call work
 });

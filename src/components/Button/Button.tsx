@@ -41,14 +41,14 @@ const Button = ({
     sm: "text-base",
     lg: "text-2xl",
   };
- 
-  if(!isVisible){
+
+  if (!isVisible) {
     return null;
   }
 
   return (
     <button
-      className={`${buttonColour} ${sizeClasses[size]} ${fontSizeClasses[fontSize]} text-AlburyNavy rounded shadow-buttonShadow font-bold ${className??""}`}
+      className={`${buttonColour} ${sizeClasses[size]} ${fontSizeClasses[fontSize]} text-AlburyNavy rounded shadow-buttonShadow font-bold ${className}`}
       onClick={onClick}
     >
       {children}

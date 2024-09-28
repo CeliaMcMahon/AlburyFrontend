@@ -9,6 +9,6 @@ The Delete Idea button will remove the idea from the database completely.
 
 **NOTE:** **This cannot be undone.** To **reject** an idea, see the instructions **Admin - Rejecting an Idea**.
 
-![alt text](../../../public/2024-09-23_18h29_39.png)
+![alt text](/2024-09-23_18h29_39.png)
 
-![alt text](../../../public/2024-09-23_18h14_57.png)
+![alt text](/2024-09-23_18h14_57.png)

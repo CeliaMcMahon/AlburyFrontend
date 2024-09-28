@@ -7,7 +7,7 @@ import {
   vi,
   afterAll,
 } from "vitest";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, cleanup } from "@testing-library/react";
 import { IdeaList } from "./IdeaList";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { setupServer } from "msw/node";
@@ -16,12 +16,12 @@ import "@testing-library/jest-dom/vitest";
 import { act } from "react";
 import { MockedFunction } from "vitest";
 
-vi.mock("../../hooks/user/useUser", () => ({
-  useUser: vi.fn(),
+vi.mock("../../hooks/Auth/useUser", () => ({
   default: vi.fn(),
 }));
 
-import useUser from "../../hooks/user/useUser";
+import useUser from "../../hooks/Auth/useUser";
+import { BrowserRouter } from "react-router-dom";
 
 // Test ideas
 const testIdeas = [
@@ -136,9 +136,26 @@ const testStages = [
   },
 ];
 
-vi.mock("../../hooks/useUser", () => ({
-  useUser: vi.fn(),
-}));
+const testUser = {
+  isAdmin: false,
+  user: {
+    homeAccountId: "",
+    environment: "",
+    tenantId: "",
+    username: "",
+    localAccountId: "",
+    name: undefined,
+    idToken: undefined,
+    idTokenClaims: undefined,
+    nativeAccountId: undefined,
+    authorityType: undefined,
+    tenantProfiles: undefined
+  },
+  userId: "",
+  name: undefined,
+  bearerToken: "token"
+};
+
 
 const mockedUseUser = useUser as MockedFunction<typeof useUser>;
 
@@ -154,10 +171,10 @@ const createTestQueryClient = () =>
 
 // Setup a mock server with MSW
 const server = setupServer(
-  http.get(`api/ideas`, () => {
+  http.get(`/api/ideas`, () => {
     return HttpResponse.json(testIdeas);
   }),
-  http.get(`api/stages`, () => {
+  http.get(`/api/stages`, () => {
     return HttpResponse.json(testStages);
   })
 );
@@ -174,17 +191,17 @@ const createWrapper = () => {
 
 describe("IdeaList", () => {
   beforeEach(() => {
-    vi.useRealTimers();
     server.listen();
     vi.resetAllMocks();
 
-    mockedUseUser.mockReturnValue({
-      isAdmin: false,
-    });
+    mockedUseUser.mockReturnValue(testUser);
   });
 
   afterEach(() => {
     server.resetHandlers();
+    vi.clearAllTimers();
+    vi.useRealTimers();
+    cleanup();
   });
 
   afterAll(() => {
@@ -198,21 +215,35 @@ describe("IdeaList", () => {
         return new HttpResponse(null, { status: 500 });
       })
     );
-    render(<IdeaList />, { wrapper: createWrapper() });
+    render(
+      <BrowserRouter>
+        <IdeaList />
+      </BrowserRouter>,
+      { wrapper: createWrapper() }
+    );
 
     // TODO: Should be updated depending on the error handling implementation
     expect(await screen.findByText("Error loading ideas")).toBeTruthy();
   });
 
   it("renders loading state initially", async () => {
-    vi.useFakeTimers();
-    render(<IdeaList />, { wrapper: createWrapper() });
+    render(
+      <BrowserRouter>
+        <IdeaList />
+      </BrowserRouter>,
+      { wrapper: createWrapper() }
+    );
 
     expect(screen.getByTestId("loading-skeleton")).toBeTruthy();
   });
 
   it("renders list of ideas", async () => {
-    render(<IdeaList />, { wrapper: createWrapper() });
+    render(
+      <BrowserRouter>
+        <IdeaList />
+      </BrowserRouter>,
+      { wrapper: createWrapper() }
+    );
 
     const e1 = await screen.findAllByText("Test Idea 1");
     const e2 = await screen.findAllByText("Test Idea 2");
@@ -221,8 +252,15 @@ describe("IdeaList", () => {
     expect(e2).toBeTruthy();
   });
 
-  it("renders unapproved ideas when showRejected is checked", async () => {
-    render(<IdeaList />, { wrapper: createWrapper() });
+  it("renders rejected ideas when showRejected is checked", async () => {
+    // Mock the user to be an admin for this test case
+    mockedUseUser.mockReturnValue({ ...testUser, isAdmin: true });
+    render(
+      <BrowserRouter>
+        <IdeaList />
+      </BrowserRouter>,
+      { wrapper: createWrapper() }
+    );
     const showRejectedCheckbox = await screen.findByLabelText("Show Rejected");
     showRejectedCheckbox.click();
 
@@ -238,7 +276,12 @@ describe("IdeaList", () => {
   it("onclick fires when idea clicked", async () => {
     // TODO: This should be updated when the handleOnClick function is implemented
     const handleOnClick = vi.spyOn(console, "log");
-    render(<IdeaList />, { wrapper: createWrapper() });
+    render(
+      <BrowserRouter>
+        <IdeaList />
+      </BrowserRouter>,
+      { wrapper: createWrapper() }
+    );
     const ideaCard = (await screen.findAllByText("Test Idea 1"))[0];
     fireEvent.click(ideaCard);
     expect(handleOnClick).toHaveBeenCalledOnce;
@@ -246,14 +289,24 @@ describe("IdeaList", () => {
 
   it("shows correct number of skeletons when loading", async () => {
     vi.useFakeTimers();
-    render(<IdeaList loadingSkeletonCount={3} />, { wrapper: createWrapper() });
+    render(
+      <BrowserRouter>
+        <IdeaList loadingSkeletonCount={3} />
+      </BrowserRouter>,
+      { wrapper: createWrapper() }
+    );
 
     const skeletonContainer = screen.getByTestId("loading-skeleton");
     expect(skeletonContainer.children.length).toBe(3);
   });
 
   it("sorts by newest", async () => {
-    render(<IdeaList />, { wrapper: createWrapper() });
+    render(
+      <BrowserRouter>
+        <IdeaList />
+      </BrowserRouter>,
+      { wrapper: createWrapper() }
+    );
     const select = await screen.findByRole("combobox");
     act(() => {
       fireEvent.change(select, { target: { value: "Newest" } });
@@ -265,7 +318,12 @@ describe("IdeaList", () => {
   });
 
   it("sorts by oldest", async () => {
-    render(<IdeaList />, { wrapper: createWrapper() });
+    render(
+      <BrowserRouter>
+        <IdeaList />
+      </BrowserRouter>,
+      { wrapper: createWrapper() }
+    );
     const select = await screen.findByRole("combobox");
     act(() => {
       fireEvent.change(select, { target: { value: "Oldest" } });
@@ -277,7 +335,12 @@ describe("IdeaList", () => {
   });
 
   it("sorts by most votes", async () => {
-    render(<IdeaList />, { wrapper: createWrapper() });
+    render(
+      <BrowserRouter>
+        <IdeaList />
+      </BrowserRouter>,
+      { wrapper: createWrapper() }
+    );
     const select = await screen.findByRole("combobox");
     act(() => {
       fireEvent.change(select, { target: { value: "MostVotes" } });
@@ -289,10 +352,13 @@ describe("IdeaList", () => {
   });
 
   it("sorts by highest score", async () => {
-    mockedUseUser.mockReturnValue({
-      isAdmin: true,
-    });
-    render(<IdeaList />, { wrapper: createWrapper() });
+    mockedUseUser.mockReturnValue({...testUser, isAdmin: true});
+    render(
+      <BrowserRouter>
+        <IdeaList />
+      </BrowserRouter>,
+      { wrapper: createWrapper() }
+    );
     const select = await screen.findByRole("combobox");
     act(() => {
       fireEvent.change(select, { target: { value: "HighestScore" } });
@@ -304,10 +370,13 @@ describe("IdeaList", () => {
   });
 
   it("renders admin controls when user is admin", async () => {
-    mockedUseUser.mockReturnValue({
-      isAdmin: true,
-    });
-    render(<IdeaList />, { wrapper: createWrapper() });
+    mockedUseUser.mockReturnValue({...testUser, isAdmin: true});
+    render(
+      <BrowserRouter>
+        <IdeaList />
+      </BrowserRouter>,
+      { wrapper: createWrapper() }
+    );
     const select = await screen.findByRole("combobox");
     const options = select.querySelectorAll("option");
 
@@ -315,7 +384,12 @@ describe("IdeaList", () => {
   });
 
   it("does not render admin controls when user is not admin", async () => {
-    render(<IdeaList />, { wrapper: createWrapper() });
+    render(
+      <BrowserRouter>
+        <IdeaList />
+      </BrowserRouter>,
+      { wrapper: createWrapper() }
+    );
     const select = await screen.findByRole("combobox");
     const options = select.querySelectorAll("option");
 
@@ -323,7 +397,12 @@ describe("IdeaList", () => {
   });
 
   it("matches snapshot", () => {
-    const { container } = render(<IdeaList />, { wrapper: createWrapper() });
+    const { container } = render(
+      <BrowserRouter>
+        <IdeaList />
+      </BrowserRouter>,
+      { wrapper: createWrapper() }
+    );
     expect(container).toMatchSnapshot();
   });
 });

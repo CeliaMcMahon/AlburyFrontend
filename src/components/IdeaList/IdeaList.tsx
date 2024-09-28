@@ -4,7 +4,8 @@ import IdeaCardSkeleton from "../IdeaCardSkeleton/IdeaCardSkeleton";
 import IdeaCard from "../IdeaCard/IdeaCard";
 import Text from "../Typography/Text";
 import { useStage } from "../../hooks/Stages/useStages";
-import useUser from "../../hooks/user/useUser";
+import useUser from "../../hooks/Auth/useUser";
+import { useNavigate } from "react-router-dom";
 
 /**
  * Props for the IdeaList component.
@@ -45,6 +46,7 @@ export function IdeaList({
   const { stages } = useStage();
   const [sortOrder, setSortOrder] = useState<SortOrder>(SortOrder.Newest);
   const [showRejected, setShowRejected] = useState(false);
+  const navigate = useNavigate();
   const { isAdmin } = useUser();
 
   const rejectedStage = useMemo(() => {
@@ -55,9 +57,14 @@ export function IdeaList({
   const sortedIdeas = useMemo(() => {
     if (!ideas || !rejectedStage) return [];
 
-    const filteredIdeas = showRejected
-      ? ideas
-      : ideas.filter((idea) => idea.stageId !== rejectedStage?.id);
+    const filteredIdeas = isAdmin
+      ? showRejected
+        ? ideas //Admin can see all ideas if showRejected is true
+        : ideas.filter((idea) => idea.stageId !== rejectedStage?.id) // Admin filters out rejected ideas
+      : ideas.filter(
+          (idea) =>
+            idea.stageId !== rejectedStage?.id && idea.approval?.isApproved
+        ); // Non-admin filters out rejected and not approved
 
     return filteredIdeas.sort((a, b) => {
       switch (sortOrder) {
@@ -72,11 +79,11 @@ export function IdeaList({
             new Date(b.createdDate).getTime()
           );
         case SortOrder.MostVotes:
-          return b.votes.length - a.votes.length;
+          return (b?.votes?.length ?? 0) - (a?.votes?.length ?? 0);
         case SortOrder.HighestScore:
           return b.innovationScore - a.innovationScore;
         case SortOrder.Stage:
-          return a.stageId.localeCompare(b.stageId);
+          return a?.stageId?.localeCompare(b?.stageId ?? "");
         default:
           return 0;
       }
@@ -98,24 +105,27 @@ export function IdeaList({
   }
 
   const handleOnClick = (id: string) => {
-    console.log(`Idea ${id} clicked`);
+    navigate(`/idea/${id}`);
   };
 
   return (
     <div className={outerClassName}>
       <div className="flex flex-row justify-between">
-        <div className="flex flex-row gap-4 justify-center items-center">
-          <input
-            id="show-rejected"
-            type="checkbox"
-            role="checkbox"
-            className="w-6 h-6"
-            checked={showRejected}
-            onChange={() => setShowRejected(!showRejected)}
-          />
-          <label htmlFor="show-rejected">
-            <Text>Show Rejected</Text>
-          </label>
+        <div className="flex flex-row items-center justify-center gap-4">
+          {isAdmin && (
+            <input
+              id="show-rejected"
+              type="checkbox"
+              className="w-6 h-6"
+              checked={showRejected}
+              onChange={() => setShowRejected(!showRejected)}
+            />
+          )}
+          {isAdmin && (
+            <label htmlFor="show-rejected">
+              <Text>Show Rejected</Text>
+            </label>
+          )}
         </div>
         <select
           className="text-black p-2 w-[320px] border border-black"
@@ -141,11 +151,17 @@ export function IdeaList({
             key={idea.id}
             title={idea.name}
             body={idea.description}
-            upvotes={idea.votes.filter((vote) => vote.voteStatus === 1).length}
-            downVotes={
-              idea.votes.filter((vote) => vote.voteStatus === -1).length
+            isAdmin={isAdmin ?? false}
+            stageId={idea.stageId}
+            stages={stages ?? []}
+            ideaScore={idea.innovationScore}
+            upvotes={
+              idea?.votes?.filter((vote) => vote.voteStatus === 1).length ?? 0
             }
-            commentCount={idea.comments.length}
+            downVotes={
+              idea?.votes?.filter((vote) => vote.voteStatus === -1).length ?? 0
+            }
+            commentCount={idea?.comments?.length ?? 0}
             onClick={() => handleOnClick(idea.id)}
           />
         ))}

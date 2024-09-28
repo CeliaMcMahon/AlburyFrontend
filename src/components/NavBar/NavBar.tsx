@@ -23,9 +23,9 @@ export function NavBar({
   icon: ReactElement;
 }) {
   return (
-    <nav className="w-screen bg-AlburyNavy h-[60px] flex items-center gap-2">
-      <div className="mx-4 my-10 w-[55px] text-2xl">{icon}</div>
-      <ul className="flex items-center h-full gap-2">
+    <nav className=" bg-AlburyNavy h-[60px] flex items-center gap-2">
+      <div className="mx-1 md:mx-4 md:my-10 w-[55px] text-2xl">{icon}</div>
+      <ul className="flex items-center h-full gap-1 md:gap-2">
         {items.map((item) => (
           <li key={item.key} className={"flex items-center h-full"}>
             <NavLink
@@ -33,8 +33,8 @@ export function NavBar({
               onClick={item?.onClick}
               className={({ isActive }) =>
                 isActive
-                  ? " flex justify-center items-center w-[160px] text-white h-full border-b-4 pt-1 border-AlburyAqua"
-                  : " flex justify-center items-center w-[160px] text-white h-full"
+                  ? " flex justify-center items-center min-w-[160px] text-white h-full border-b-4 pt-1 border-AlburyAqua"
+                  : " flex justify-center items-center min-w-[160px] text-white h-full"
               }
             >
               {item.title}

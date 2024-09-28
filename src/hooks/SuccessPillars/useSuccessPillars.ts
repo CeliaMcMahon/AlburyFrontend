@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { SuccessPillar } from "../../types";
 import { fetchSuccessPillarQuery } from "./queries/fetchSuccessPillarsQuery";
+import useUser from "../Auth/useUser";
 
 interface UseSuccessPillarResult {
   // Array of fetched SuccessPillar documents, or undefined if not yet loaded.
@@ -14,10 +15,13 @@ interface UseSuccessPillarResult {
 }
 
 /**
- * Custom hook for fetching SuccessPillar data.
- * @returns {UseSuccessPillarResult} An object containing the fetched documents and query state.
+ * Custom hook for fetching SuccessPillar data from the API.
+ * @returns {UseSuccessPillarResult} An object containing the fetched successPillars and the query state.
  */
 export function useSuccessPillar(): UseSuccessPillarResult {
+  // Retrieve token using useUser custom hook
+  const { bearerToken: token } = useUser(); // Retrieve bearerToken
+
   const {
     data: successPillars,
     isLoading,
@@ -26,11 +30,14 @@ export function useSuccessPillar(): UseSuccessPillarResult {
   } = useQuery({
     // Unique query key to identify the query and cache the result.
     queryKey: ["successPillar"],
-    // The function that fetches the data.
-    queryFn: fetchSuccessPillarQuery,
+    // Fetch successPillars using fetchSuccessPillarQuery function with the token.
+    queryFn: () => fetchSuccessPillarQuery(token!),
+    // Enable the query only when token is available and not loading.
+    enabled: !!token,
+    // Cache the data for 1 hour.
+    staleTime: 1000 * 60 * 60,
   });
 
-  // Return the state of the query
   return {
     successPillars,
     isLoading,

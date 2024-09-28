@@ -1,5 +1,11 @@
 import { useState } from "react";
-import Select,{ components, GroupBase, OptionProps, MultiValue } from "react-select";
+import Select, {
+  components,
+  GroupBase,
+  OptionProps,
+  MultiValue,
+  ClearIndicatorProps,
+} from "react-select";
 
 export interface SelectOption {
   value: string | number | boolean | { [key: string]: unknown };
@@ -13,25 +19,39 @@ export interface SelectOption {
  * @param {OptionProps<SelectOption, true, GroupBase<SelectOption>>} props - The props for the Option component.
  * @returns {JSX.Element} - The JSX element representing the Option component.
  */
-const Option = (props: OptionProps<SelectOption, true, GroupBase<SelectOption>>) => {
-  // Destructure the isSelected and label properties from the props object.
+const Option = (
+  props: OptionProps<SelectOption, true, GroupBase<SelectOption>>
+): JSX.Element => {
   const { isSelected, label } = props;
 
-  // Return the JSX element representing the Option component.
   return (
     <components.Option {...props}>
-      {/* Render a div element with flexbox properties to align the checkbox and label. */}
       <div className="flex items-center gap-2">
-        {/* Render an input element of type checkbox with the checked state based on isSelected. */}
         <input
           type="checkbox"
           checked={isSelected}
-         
+          onChange={() => null} // Prevent React warning, checkbox state is controlled by Select
         />
-        {/* Render a label element with the label text. */}
-        <label htmlFor="checkbox-select">{label}</label>
+        <label>{label}</label>
       </div>
     </components.Option>
+  );
+};
+
+/**
+ * Custom ClearIndicator component to clear the selection.
+ */
+const ClearIndicator = (
+  props: ClearIndicatorProps<SelectOption, true>
+): JSX.Element => {
+  const { clearValue } = props;
+
+  return (
+    <div onClick={clearValue} style={{ cursor: "pointer" }}>
+      <components.ClearIndicator {...props}>
+        <span>✕</span>
+      </components.ClearIndicator>
+    </div>
   );
 };
 
@@ -42,68 +62,65 @@ const Option = (props: OptionProps<SelectOption, true, GroupBase<SelectOption>>)
  * @param {Object} props - The props for the CheckBoxSelect component.
  * @param {Array<SelectOption>} props.items - The options for the select dropdown.
  * @param {Function} props.onSelectChange - The function to call when the selected options change.
+ * @param {MultiValue<SelectOption>?} props.value - The current selected options.
  * @returns {JSX.Element} - The JSX element representing the CheckBoxSelect component.
  */
 export function CheckBoxSelect({
   items,
   onSelectChange,
+  value,
 }: {
   items: SelectOption[];
-  onSelectChange: (selected: MultiValue<SelectOption>) => Promise<boolean> | void;
+  onSelectChange: (
+    selected: MultiValue<SelectOption>
+  ) => Promise<boolean> | void;
+  value: MultiValue<SelectOption>;
 }) {
-  // Initialize the state for the selected options.
-  const [selectedOptions, setSelectedOptions] = useState<MultiValue<SelectOption>>([]);
+  const [selectedOptions, setSelectedOptions] =
+    useState<MultiValue<SelectOption>>(value);
 
-  /**
-   * Handles the change event of the select dropdown.
-   * @param {MultiValue<SelectOption>} selected - The selected options.
-   * @returns {Promise<void>} - A promise that resolves when the selected options are updated.
-   */
-  const handleChange = async (selected: MultiValue<SelectOption>): Promise<void> => {
-    if (onSelectChange) {
-      const isSelectionValid = await onSelectChange(selected);
+  const handleChange = async (
+    selected: MultiValue<SelectOption>
+  ): Promise<void> => {
+    const isSelectionValid = await onSelectChange(selected);
 
-      if (isSelectionValid !== false) {
-        setSelectedOptions(selected);
-      }
-
-    } else {
-      // If no validation function is provided, update the selected options.
-      setSelectedOptions(selected);
+    if (isSelectionValid !== false) {
+      setSelectedOptions(selected || []); // Handle clear selections properly
     }
   };
 
   return (
-      <Select
-        options={items}
-        id="checkbox-select"
-        isMulti
-        closeMenuOnSelect={false}
-        hideSelectedOptions={false}
-        components={{ Option }}
-        value={selectedOptions}
-        onChange={handleChange}
-        placeholder="Choose all applicable options..."
-        styles={{
-          option: (provided) => ({
-            ...provided,
-            backgroundColor: 'transparent',
-            color: 'inherit',
-          }),
-          control: (provided) => ({
-            ...provided,
-            minHeight: 'auto',
-          }),
-          multiValue: (provided) => ({
-            ...provided,
-            backgroundColor: 'transparent',
-          }),
-          multiValueLabel: (provided) => ({
-            ...provided,
-            color: 'inherit',
-          }),
-        }}
-      />
+    <Select
+      options={items}
+      id="checkbox-select"
+      isMulti
+      closeMenuOnSelect={false}
+      hideSelectedOptions={false}
+      components={{ Option, ClearIndicator }}
+      value={selectedOptions}
+      onChange={handleChange}
+      placeholder="Choose all applicable options..."
+      isClearable
+      styles={{
+        option: (provided) => ({
+          ...provided,
+          backgroundColor: "transparent",
+          color: "inherit",
+        }),
+        control: (provided) => ({
+          ...provided,
+          minHeight: "auto",
+        }),
+        multiValue: (provided) => ({
+          ...provided,
+          backgroundColor: "transparent",
+        }),
+        multiValueLabel: (provided) => ({
+          ...provided,
+          color: "inherit",
+        }),
+      }}
+    />
   );
 }
 

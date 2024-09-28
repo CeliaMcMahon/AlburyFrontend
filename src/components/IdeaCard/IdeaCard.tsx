@@ -75,48 +75,51 @@ export function IdeaCard({
         }}
       ></div>
 
-      <div className="flex flex-col gap-1 p-1 md:p-2 md:gap-3">
+      <div className="flex flex-col gap-1 p-1 md:p-2 md:gap-1">
         <Title>
           <div title={title} className="text-ellipsis line-clamp-1">
             {CapitaliseFirstLetter(title)}
           </div>
         </Title>
-        <Text><div className="text-ellipsis line-clamp-2">{body}</div></Text>
-        <span className="flex items-center gap-6">
-          <div className="flex items-center justify-center gap-2 font-bold">
-            <ThumbsUp />
-            {upvotes}
-          </div>
-          <div className="flex items-center justify-center gap-2 font-bold ">
-            <ThumbsDown />
-            {downVotes}
-          </div>
-          <div className="flex items-center justify-center gap-2 font-bold ">
-            <LucideMessageCircle />
-            {commentCount}
+        <Text><div className="text-ellipsis line-clamp-2 min-h-[48px]">{body}</div></Text>
+        <div className="flex flex-col md:flex-row mt-0 md:mt-1">
+          <div className="flex items-center gap-6">
+            <div className="flex items-center justify-center gap-2 font-bold">
+              <ThumbsUp />
+              {upvotes}
+            </div>
+            <div className="flex items-center justify-center gap-2 font-bold ">
+              <ThumbsDown />
+              {downVotes}
+            </div>
+            <div className="flex items-center justify-center gap-2 font-bold ">
+              <LucideMessageCircle />
+              {commentCount}
+            </div>
           </div>
 
-          {/* Combined check: Only show ideaScore and stage for admins */}
-          {isAdmin && (
-            <>
-              {ideaScore !== undefined && (
-                <div className="flex items-center justify-center gap-2 font-bold ">
-                  <Lightbulb />
-                  {ideaScore}
-                </div>
-              )}
+            {/* Combined check: Only show ideaScore and stage for admins */}
+            {isAdmin && (
+              <div className="flex flex-row md:pl-6 gap-6 mt-2 md:mt-0">
+                {ideaScore !== undefined && (
+                  <div className="flex items-center justify-center gap-2 font-bold">
+                    <Lightbulb />
+                    {ideaScore}
+                  </div>
+                )}
 
-              {stage && (
-                <div className="flex items-center justify-center gap-2 font-bold ">
-                  <BarChart />
-                  {stage.name} {/* Display the stage name */}
-                </div>
-              )}
-            </>
-          )}
-        </span>
+                {stage && (
+                  <div className="flex items-center justify-center gap-2 font-bold">
+                    <BarChart />
+                    {stage.name} {/* Display the stage name */}
+                  </div>
+                )}
+              </div>
+            )}
+
+        </div>
       </div>
-      <div className="hidden md:flex items-center justify-center ">
+      <div className="hidden md:flex items-center justify-center">
         <ChevronRight />
       </div>
     </div>

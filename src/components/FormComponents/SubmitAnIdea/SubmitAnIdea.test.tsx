@@ -12,26 +12,42 @@ vi.mock("../../../utils/Toast", () => ({
   showErrorToast: vi.fn(),
 }));
 
+// Mocking hooks
+vi.mock("../../../hooks/Auth/useUser", () => ({
+  default: () => ({ user: { username: "testuser", id: "user-123" }, isAdmin: false }),
+}));
+
+vi.mock("../../../hooks/Auth/useAllUsers", () => ({
+  default: () => ({ users: [], isLoading: false }),
+}));
+
+vi.mock("../../../hooks/Ideas/usecreateIdea", () => ({
+  useCreateIdea: () => ({
+    createIdea: vi.fn(),
+    isPending: false,
+    isError: false,
+    error: null,
+  }),
+}));
+
 describe("SubmitAnIdeaForm", () => {
-  it("renders the form without crashing", () => {
-    const { getByText } = render(
+  const renderComponent = () => {
+    return render(
       <QueryClientProvider client={new QueryClient()}>
         <MemoryRouter>
-          <SubmitAnIdeaForm isAdmin={true} />
+          <SubmitAnIdeaForm />
         </MemoryRouter>
       </QueryClientProvider>
     );
+  };
+
+  it("renders the form without crashing", () => {
+    const { getByText } = renderComponent();
     expect(getByText("Submit an idea")).toBeInTheDocument();
   });
 
   it("shows an error toast if required fields are missing on submit", async () => {
-    const { getByText } = render(
-      <QueryClientProvider client={new QueryClient()}>
-        <MemoryRouter>
-          <SubmitAnIdeaForm isAdmin={true} />
-        </MemoryRouter>
-      </QueryClientProvider>
-    );
+    const { getByText } = renderComponent();
 
     const submitButton = getByText("Submit");
     fireEvent.click(submitButton);
@@ -44,15 +60,7 @@ describe("SubmitAnIdeaForm", () => {
   });
 
   it("matches the snapshot", () => {
-    const { asFragment } = render(
-      <QueryClientProvider client={new QueryClient()}>
-        <MemoryRouter>
-          <SubmitAnIdeaForm isAdmin={true} />
-        </MemoryRouter>
-      </QueryClientProvider>
-    );
+    const { asFragment } = renderComponent();
     expect(asFragment()).toMatchSnapshot();
   });
-
-  // TO DO: it navigates to the home page and then shows toast message and api call work
 });

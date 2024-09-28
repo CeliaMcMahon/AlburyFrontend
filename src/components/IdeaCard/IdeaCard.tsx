@@ -99,7 +99,7 @@ export function IdeaCard({
           {/* Combined check: Only show ideaScore and stage for admins */}
           {isAdmin && (
             <>
-              {ideaScore && (
+              {ideaScore !== undefined && (
                 <div className="flex items-center justify-center gap-2 font-bold ">
                   <Lightbulb />
                   {ideaScore}

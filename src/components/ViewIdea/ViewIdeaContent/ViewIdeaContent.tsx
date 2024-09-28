@@ -19,6 +19,7 @@ import { CapitaliseFirstLetter, idToString } from "../../../utils/StringUtils";
 import { useCluster } from "../../../hooks/Clusters/useClusters";
 import { useStage } from "../../../hooks/Stages/useStages";
 import { useInnovationType } from "../../../hooks/InnovationType/useInnovationTypes";
+import useUsername from "../../../hooks/Auth/useUsername";
 
 export function ViewIdeaContent({
   idea,
@@ -49,6 +50,8 @@ export function ViewIdeaContent({
   const { clusters } = useCluster();
 
   const { stages } = useStage();
+
+  const {username, isLoading: usernameLoading} = useUsername(idea.approval?.userId ?? "");
 
   const { innovationTypes } = useInnovationType();
   const mainColumnContent = (
@@ -228,12 +231,16 @@ export function ViewIdeaContent({
         hidden={!isAdmin}
       />
       <SideBarElement
-        content={idea?.panelDate?.toLocaleDateString() ?? "TBA"}
+        content={
+          idea?.panelDate
+            ? new Date(idea?.panelDate).toLocaleDateString() ?? "TBA"
+            : "TBA"
+        }
         subtitle="Panel Date"
         hidden={!isAdmin}
       />
       <SideBarElement
-        content={idea?.approval?.userId === "" ? " -" : idea?.approval?.userId}
+        content={idea.approval?.userId ? (usernameLoading ? "-" : username) : "-"}
         subtitle="Approved By"
         hidden={!isAdmin}
       />

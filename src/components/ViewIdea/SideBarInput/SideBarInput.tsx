@@ -82,9 +82,15 @@ export function SideBarInput({
       case "number":
         inputElement = (
           <input
-            type="number"
-            value={content as number}
-            onChange={(event) => onChange(name, +event.target.value)}
+            type="text"
+            value={content as string}
+            onChange={(event) => {
+              const value = event.target.value;
+
+              if (/^\d*$/.test(value)) {
+                onChange(name, value === "" ? 0 : Number(value));
+              }
+            }}
             className="w-full p-2 border border-gray-300 rounded-sm focus:border-blue-500 focus:outline-none"
           />
         );
@@ -119,8 +125,13 @@ export function SideBarInput({
         inputElement = (
           <input
             type="date"
-            value={(content as Date)?.toISOString().slice(0, 10)}
-            onChange={(event) => onChange(name, new Date(event.target.value))}
+            value={(content as Date)?.toISOString().split("T")[0]}
+            onChange={(event) =>
+              onChange(
+                name,
+                new Date(event.target.value).toISOString().split("T")[0]
+              )
+            }
             className="w-full p-2 border border-gray-300 rounded-sm focus:border-blue-500 focus:outline-none"
           />
         );

@@ -1,4 +1,4 @@
-import { ReactNode } from "react";
+import { ReactNode, useCallback, useEffect, useState } from "react";
 import { Title, SubTitle } from "../../Typography";
 import { SideBarInput } from "../SideBarInput/SideBarInput";
 import { ViewIdeaLayout } from "../ViewIdeaLayout/ViewIdeaLayout";
@@ -21,6 +21,7 @@ export function EditIdeaContent({
   commentCount,
   userId,
   handleVote,
+  validateFields,
 }: {
   idea: Idea;
   isAdmin: boolean;
@@ -30,6 +31,7 @@ export function EditIdeaContent({
   handleVote: (vote: Vote) => void;
   comments?: ReactNode;
   commentCount?: number;
+  validateFields: (isValid: boolean) => void;
 }) {
   const { toward2050s } = useToward2050();
   const { successPillars } = useSuccessPillar();
@@ -37,6 +39,34 @@ export function EditIdeaContent({
   const { clusters } = useCluster();
   const { stages } = useStage();
   const { innovationTypes } = useInnovationType();
+
+  // State to track validation errors for required fields
+  const [errors, setErrors] = useState({
+    toward2050: false,
+    successPillars: false,
+    impact: false,
+    name: false,
+    benefit: false,
+  });
+
+  // Function to validate required fields
+  const validateForm = useCallback(() => {
+    const newErrors = {
+      toward2050: idea.towards2050Ids?.length === 0,
+      successPillars: idea.successPillarIds?.length === 0,
+      impact: idea.impactIds?.length === 0,
+      name: !idea.name || idea.name.trim() === "",
+      benefit: !idea.benefit || idea.benefit.trim() === "",
+    };
+
+    setErrors(newErrors);
+    validateFields(Object.values(newErrors).every((error) => !error));
+  }, [idea, validateFields]);
+
+  // Validate on form save or approve actions
+  useEffect(() => {
+    validateForm();
+  }, [idea, validateForm]);
 
   const mainColumnContent = (
     <div className="flex flex-col gap-5">
@@ -51,6 +81,11 @@ export function EditIdeaContent({
             className="w-full p-2 border border-gray-300 rounded-sm focus:border-blue-500 focus:outline-none"
           />
         </Title>
+        {errors.name && (
+          <p className="text-sm text-red-500 mt-[-6px]">
+            This field is required.
+          </p>
+        )}
         <textarea
           value={idea.description}
           onChange={(e) => onInputChange("description", e.target.value)}
@@ -66,6 +101,11 @@ export function EditIdeaContent({
           onChange={(e) => onInputChange("benefit", e.target.value)}
           className="w-full p-4 border border-gray-300 rounded-sm focus:border-blue-500 focus:outline-none resize-y min-h-[250px]"
         />
+        {errors.benefit && (
+          <p className="text-sm text-red-500 mt-[-6px]">
+            This field is required.
+          </p>
+        )}
       </div>
       {isAdmin && (
         <>
@@ -113,16 +153,8 @@ export function EditIdeaContent({
     <>
       <IdeaVoteButtons
         readonlyButtons
-        upVotes={
-          idea?.votes?.filter((id) => {
-            return id.voteStatus > 1;
-          }).length ?? 0
-        }
-        downVotes={
-          idea?.votes?.filter((id) => {
-            return id.voteStatus < 1;
-          }).length ?? 0
-        }
+        upVotes={idea?.votes?.filter((id) => id?.voteStatus > 0).length ?? 0}
+        downVotes={idea?.votes?.filter((id) => id?.voteStatus < 0).length ?? 0}
         ideaScore={idea.innovationScore}
         hasUpvoted={
           !!idea?.votes?.find(
@@ -181,6 +213,11 @@ export function EditIdeaContent({
           label: towards2050.name,
         }))}
       />
+      {errors.toward2050 && (
+        <p className="text-sm text-red-500 mt-[-20px]">
+          This field is required.
+        </p>
+      )}
       <SideBarInput
         name="successPillarIds"
         subtitle="Success Pillars"
@@ -192,6 +229,11 @@ export function EditIdeaContent({
           label: successPillar.name,
         }))}
       />
+      {errors.successPillars && (
+        <p className="text-sm text-red-500 mt-[-20px]">
+          This field is required.
+        </p>
+      )}
       <SideBarInput
         name="impactIds"
         subtitle="Impact"
@@ -203,6 +245,11 @@ export function EditIdeaContent({
           label: impact.name,
         }))}
       />
+      {errors.impact && (
+        <p className="text-sm text-red-500 mt-[-20px]">
+          This field is required.
+        </p>
+      )}
       <SideBarInput
         name="ideatorClusterId"
         subtitle="Cluster (Ideator)"
@@ -318,3 +365,4 @@ export function EditIdeaContent({
     />
   );
 }
+

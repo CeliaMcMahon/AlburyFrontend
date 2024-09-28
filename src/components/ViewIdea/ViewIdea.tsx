@@ -25,6 +25,7 @@ export default function ViewIdea({
   ideaId: string;
 }) {
   const [isEditing, setIsEditing] = useState(false);
+  const [isValid, setIsValid] = useState(true);
   const { idea, isError, isLoading } = useIdea(ideaId);
   const { approvalOfIdea } = useSubmitApproval();
 
@@ -70,6 +71,10 @@ export default function ViewIdea({
       ...(prevIdea ?? ({} as Idea)),
       [field]: value,
     }));
+  };
+
+  const handleValidationResult = (isValid: boolean) => {
+    setIsValid(isValid); // Track validation status from ViewIdeaContent
   };
 
   const generateModalButtons: (confirmCallback: () => void) => ButtonProps[] = (
@@ -122,7 +127,8 @@ export default function ViewIdea({
                   <Button
                     size="sm"
                     fontSize="sm"
-                    onClick={() =>
+                    isDisabled={!isValid}
+                    onClick={() => {
                       showModal(
                         "Approve",
                         "Are you sure you want to approve this idea and save all progress? Once an idea has been approved, it will be visible to all users.",
@@ -133,8 +139,8 @@ export default function ViewIdea({
                           }
                           setIsEditing(false);
                         }
-                      )
-                    }
+                      );
+                    }}
                   >
                     Approve Idea
                   </Button>
@@ -157,6 +163,7 @@ export default function ViewIdea({
                 <IconButton
                   icon={<Save />}
                   tooltip="Save Changes"
+                  isDisabled={!isValid}
                   onClick={() => {
                     if (tempIdea) {
                       updateIdea(idea?.id ?? "", tempIdea); // Save the updated idea to the database
@@ -216,7 +223,8 @@ export default function ViewIdea({
           onInputChange={onFormChange} // Pass the change handler
           buttons={buttons}
           handleVote={handleVote}
-          userId={idea?.userId ?? ""}
+          userId={idea?.userId ?? ""}          
+          validateFields={handleValidationResult}
         />
       ) : (
         <ViewIdeaContent

@@ -3,6 +3,9 @@
 exports[`SubmitAnIdeaForm > matches the snapshot 1`] = `
 <DocumentFragment>
   <div
+    class="Toastify"
+  />
+  <div
     class="w-full p-6 mx-auto bg-white sm:px-28"
   >
     <h1
@@ -24,13 +27,13 @@ exports[`SubmitAnIdeaForm > matches the snapshot 1`] = `
           *
         </span>
       </label>
-      <input
-        class="h-13 mt-1 block w-full p-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm bg-white"
+      <div
+        class="h-13 mt-1 block w-full p-2 border border-gray-300 rounded-md bg-gray-200"
         id="email"
-        name="email"
-        type="email"
-        value="david.wong@alburycity.nsw.gov.au"
-      />
+        style="pointer-events: none; user-select: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"
+      >
+        testuser
+      </div>
     </div>
     <div
       class="grid grid-cols-1 gap-6 mb-4 sm:grid-cols-2"
@@ -60,19 +63,19 @@ exports[`SubmitAnIdeaForm > matches the snapshot 1`] = `
             role="log"
           />
           <div
-            class=" css-13cymwt-control"
+            class="css-13cymwt-control"
           >
             <div
-              class=" css-hlgwow"
+              class="css-hlgwow"
             >
               <div
-                class=" css-1jqq78o-placeholder"
+                class="css-1jqq78o-placeholder"
                 id="react-select-10-placeholder"
               >
                 Not specified
               </div>
               <div
-                class=" css-19bb58m"
+                class="css-19bb58m"
                 data-value=""
               >
                 <input
@@ -96,14 +99,14 @@ exports[`SubmitAnIdeaForm > matches the snapshot 1`] = `
               </div>
             </div>
             <div
-              class=" css-1wy0on6"
+              class="css-1wy0on6"
             >
               <span
-                class=" css-1u9des2-indicatorSeparator"
+                class="css-1u9des2-indicatorSeparator"
               />
               <div
                 aria-hidden="true"
-                class=" css-1xc3v61-indicatorContainer"
+                class="css-1xc3v61-indicatorContainer"
               >
                 <svg
                   aria-hidden="true"
@@ -142,7 +145,7 @@ exports[`SubmitAnIdeaForm > matches the snapshot 1`] = `
           id="selectedThemes"
         >
           <div
-            class=" css-b62m3t-container"
+            class="css-b62m3t-container"
             id="checkbox-select"
           >
             <span
@@ -157,19 +160,19 @@ exports[`SubmitAnIdeaForm > matches the snapshot 1`] = `
               role="log"
             />
             <div
-              class=" css-wml7gm-control"
+              class="css-wml7gm-control"
             >
               <div
-                class=" css-hlgwow"
+                class="css-hlgwow"
               >
                 <div
-                  class=" css-1jqq78o-placeholder"
+                  class="css-1jqq78o-placeholder"
                   id="react-select-11-placeholder"
                 >
                   Choose all applicable options...
                 </div>
                 <div
-                  class=" css-19bb58m"
+                  class="css-19bb58m"
                   data-value=""
                 >
                   <input
@@ -193,14 +196,14 @@ exports[`SubmitAnIdeaForm > matches the snapshot 1`] = `
                 </div>
               </div>
               <div
-                class=" css-1wy0on6"
+                class="css-1wy0on6"
               >
                 <span
-                  class=" css-1u9des2-indicatorSeparator"
+                  class="css-1u9des2-indicatorSeparator"
                 />
                 <div
                   aria-hidden="true"
-                  class=" css-1xc3v61-indicatorContainer"
+                  class="css-1xc3v61-indicatorContainer"
                 >
                   <svg
                     aria-hidden="true"
@@ -240,7 +243,7 @@ exports[`SubmitAnIdeaForm > matches the snapshot 1`] = `
           id="selectedPillars"
         >
           <div
-            class=" css-b62m3t-container"
+            class="css-b62m3t-container"
             id="checkbox-select"
           >
             <span
@@ -255,19 +258,19 @@ exports[`SubmitAnIdeaForm > matches the snapshot 1`] = `
               role="log"
             />
             <div
-              class=" css-wml7gm-control"
+              class="css-wml7gm-control"
             >
               <div
-                class=" css-hlgwow"
+                class="css-hlgwow"
               >
                 <div
-                  class=" css-1jqq78o-placeholder"
+                  class="css-1jqq78o-placeholder"
                   id="react-select-12-placeholder"
                 >
                   Choose all applicable options...
                 </div>
                 <div
-                  class=" css-19bb58m"
+                  class="css-19bb58m"
                   data-value=""
                 >
                   <input
@@ -291,14 +294,14 @@ exports[`SubmitAnIdeaForm > matches the snapshot 1`] = `
                 </div>
               </div>
               <div
-                class=" css-1wy0on6"
+                class="css-1wy0on6"
               >
                 <span
-                  class=" css-1u9des2-indicatorSeparator"
+                  class="css-1u9des2-indicatorSeparator"
                 />
                 <div
                   aria-hidden="true"
-                  class=" css-1xc3v61-indicatorContainer"
+                  class="css-1xc3v61-indicatorContainer"
                 >
                   <svg
                     aria-hidden="true"
@@ -338,7 +341,7 @@ exports[`SubmitAnIdeaForm > matches the snapshot 1`] = `
           id="selectedImpacts"
         >
           <div
-            class=" css-b62m3t-container"
+            class="css-b62m3t-container"
             id="checkbox-select"
           >
             <span
@@ -353,19 +356,19 @@ exports[`SubmitAnIdeaForm > matches the snapshot 1`] = `
               role="log"
             />
             <div
-              class=" css-wml7gm-control"
+              class="css-wml7gm-control"
             >
               <div
-                class=" css-hlgwow"
+                class="css-hlgwow"
               >
                 <div
-                  class=" css-1jqq78o-placeholder"
+                  class="css-1jqq78o-placeholder"
                   id="react-select-13-placeholder"
                 >
                   Choose all applicable options...
                 </div>
                 <div
-                  class=" css-19bb58m"
+                  class="css-19bb58m"
                   data-value=""
                 >
                   <input
@@ -389,14 +392,14 @@ exports[`SubmitAnIdeaForm > matches the snapshot 1`] = `
                 </div>
               </div>
               <div
-                class=" css-1wy0on6"
+                class="css-1wy0on6"
               >
                 <span
-                  class=" css-1u9des2-indicatorSeparator"
+                  class="css-1u9des2-indicatorSeparator"
                 />
                 <div
                   aria-hidden="true"
-                  class=" css-1xc3v61-indicatorContainer"
+                  class="css-1xc3v61-indicatorContainer"
                 >
                   <svg
                     aria-hidden="true"

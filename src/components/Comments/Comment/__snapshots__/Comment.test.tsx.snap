@@ -11,14 +11,10 @@ exports[`CommentComponent > matches snapshot 1`] = `
       <a
         class="underline"
       >
-        Test Name
+        Test User
       </a>
-      <time
-        class=""
-        datetime="1727353607356"
-        timeago-id="606"
-      >
-        just now
+      <time>
+        1 year ago
       </time>
     </div>
     <div

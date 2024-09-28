@@ -33,7 +33,7 @@ const IntroSection = ({
 
   return (
     <div className="flex flex-col items-center justify-center w-full gap-2 md:items-start md:flex-row md:gap-10">
-      <div className={`${textSizeClasses[textSize]} md:pr-48 `}>
+      <div className={`${textSizeClasses[textSize]} md:pr-24`}>
         <Text>{children}</Text>
       </div>
       <Button onClick={handleClick} className="min-w-56 ">

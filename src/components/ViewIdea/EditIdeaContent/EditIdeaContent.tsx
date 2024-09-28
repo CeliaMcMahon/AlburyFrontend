@@ -1,4 +1,4 @@
-import { ReactNode, useEffect, useState } from "react";
+import { ReactNode, useCallback, useEffect, useState } from "react";
 import { Title, SubTitle } from "../../Typography";
 import { SideBarInput } from "../SideBarInput/SideBarInput";
 import { ViewIdeaLayout } from "../ViewIdeaLayout/ViewIdeaLayout";
@@ -21,7 +21,7 @@ export function EditIdeaContent({
   commentCount,
   userId,
   handleVote,
-  validateFields
+  validateFields,
 }: {
   idea: Idea;
   isAdmin: boolean;
@@ -50,7 +50,7 @@ export function EditIdeaContent({
   });
 
   // Function to validate required fields
-  const validateForm = () => {
+  const validateForm = useCallback(() => {
     const newErrors = {
       toward2050: idea.towards2050Ids?.length === 0,
       successPillars: idea.successPillarIds?.length === 0,
@@ -60,15 +60,13 @@ export function EditIdeaContent({
     };
 
     setErrors(newErrors);
-
-    // Notify the parent (ViewIdea) component if the form is valid
     validateFields(Object.values(newErrors).every((error) => !error));
-  };
+  }, [idea, validateFields]);
 
   // Validate on form save or approve actions
   useEffect(() => {
-    validateForm(); // Run validation when required
-  }, [idea]); // Run when idea changes
+    validateForm();
+  }, [idea, validateForm]);
 
   const mainColumnContent = (
     <div className="flex flex-col gap-5">
@@ -84,7 +82,9 @@ export function EditIdeaContent({
           />
         </Title>
         {errors.name && (
-          <p className="text-sm text-red-500 mt-[-6px]">This field is required.</p>
+          <p className="text-sm text-red-500 mt-[-6px]">
+            This field is required.
+          </p>
         )}
         <textarea
           value={idea.description}
@@ -102,7 +102,9 @@ export function EditIdeaContent({
           className="w-full p-4 border border-gray-300 rounded-sm focus:border-blue-500 focus:outline-none resize-y min-h-[250px]"
         />
         {errors.benefit && (
-          <p className="text-sm text-red-500 mt-[-6px]">This field is required.</p>
+          <p className="text-sm text-red-500 mt-[-6px]">
+            This field is required.
+          </p>
         )}
       </div>
       {isAdmin && (
@@ -372,3 +374,6 @@ export function EditIdeaContent({
   );
 }
 
+function useCallBack(arg0: () => void) {
+  throw new Error("Function not implemented.");
+}

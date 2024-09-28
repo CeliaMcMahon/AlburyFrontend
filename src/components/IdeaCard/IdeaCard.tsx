@@ -77,7 +77,7 @@ export function IdeaCard({
 
       <div className="flex flex-col gap-1 p-1 md:p-2 md:gap-3">
         <Title>
-          <div className="text-ellipsis line-clamp-1">
+          <div title={title} className="text-ellipsis line-clamp-1">
             {CapitaliseFirstLetter(title)}
           </div>
         </Title>

@@ -55,7 +55,7 @@ export function IdeaCard({
   return (
     <div
       role="button"
-      className="w-full grid grid-cols-[20px_1fr_10px] md:grid-cols-[80px_1fr_70px] min-h-[100px]         
+      className="w-full grid grid-cols-[20px_1fr_10px] md:grid-cols-[80px_1fr_70px] max-h-[154px] lg:max-h-[134px]         
         border border-slate-300 cursor-pointer rounded
          hover:bg-AlburyAqua/20 dropshadow overflow-hidden"
       onClick={onClick}
@@ -75,14 +75,14 @@ export function IdeaCard({
         }}
       ></div>
 
-      <div className="flex flex-col gap-1 p-1 md:p-2 md:gap-1">
+      <div className="flex flex-col gap-1 p-1 lg:p-2 md:gap-1">
         <Title>
           <div title={title} className="text-ellipsis line-clamp-1">
             {CapitaliseFirstLetter(title)}
           </div>
         </Title>
         <Text><div className="text-ellipsis line-clamp-2 min-h-[48px]">{body}</div></Text>
-        <div className="flex flex-col md:flex-row mt-0 md:mt-1">
+        <div className="flex flex-col lg:flex-row mt-0 lg:mt-1">
           <div className="flex items-center gap-6">
             <div className="flex items-center justify-center gap-2 font-bold">
               <ThumbsUp />
@@ -96,27 +96,23 @@ export function IdeaCard({
               <LucideMessageCircle />
               {commentCount}
             </div>
-          </div>
 
-            {/* Combined check: Only show ideaScore and stage for admins */}
-            {isAdmin && (
-              <div className="flex flex-row md:pl-6 gap-6 mt-2 md:mt-0">
-                {ideaScore !== undefined && (
-                  <div className="flex items-center justify-center gap-2 font-bold">
-                    <Lightbulb />
-                    {ideaScore}
-                  </div>
-                )}
-
-                {stage && (
-                  <div className="flex items-center justify-center gap-2 font-bold">
-                    <BarChart />
-                    {stage.name} {/* Display the stage name */}
-                  </div>
-                )}
+            {/* Check: Only show ideaScore for admins */}
+            {isAdmin && ideaScore !== undefined && (
+              <div className="flex items-center justify-center gap-2 font-bold">
+                <Lightbulb />
+                {ideaScore}
               </div>
             )}
+          </div>
 
+          {/* Check: Only show stage for admins and show it below for smaller screens */}
+          {isAdmin && stage && (
+            <div className="flex items-center justify-start gap-2 font-bold mt-2 lg:mt-0 lg:ml-4">
+              <BarChart />
+              {stage.name} {/* Display the stage name */}
+            </div>
+          )}
         </div>
       </div>
       <div className="hidden md:flex items-center justify-center">

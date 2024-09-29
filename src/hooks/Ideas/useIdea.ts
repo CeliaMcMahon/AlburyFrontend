@@ -27,7 +27,6 @@ export function useIdea(ideaId: string): UseIdeaResult {
       fetchIdeaQuery({ queryKey: ["idea", ideaId], token: token! }),
     // Enable query only when the token is available and not loading.
     enabled: !!token,
-    staleTime: 1000 * 60 * 60, // Cache the data for 1 hour
   });
 
   return {

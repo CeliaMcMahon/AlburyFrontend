@@ -2,7 +2,7 @@ import { Comment } from "../../../types";
 
 /**
  * Submits a comment to the API with authorization.
- * 
+ *
  * @param {Object} params - The parameters required to submit a comment.
  * @param {string} params.ideaId - The ID of the idea being commented on.
  * @param {string} params.userId - The ID of the user making the comment.
@@ -25,7 +25,7 @@ export const submitComment = async ({
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      Authorization: `Bearer ${token}`,
+      "x-Authorization": `Bearer ${token}`,
     },
     body: JSON.stringify({
       ideaId,

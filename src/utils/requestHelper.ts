@@ -36,7 +36,7 @@ export async function requestHelper<TRequest, TResponse>(
   const headers: Record<string, string> = {};
 
   if (token) {
-    headers["Authorization"] = `Bearer ${token}`;
+    headers["x-Authorization"] = `Bearer ${token}`;
   }
   if (body) {
     headers["Content-Type"] = "application/json";

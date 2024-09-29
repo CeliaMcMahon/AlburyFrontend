@@ -9,7 +9,7 @@ interface FetchIdeaQueryResult {
 
 /**
  * Fetches an idea from the API using the provided ideaId and token.
- * 
+ *
  * @param queryKey The queryKey array, with the second element being the ideaId.
  * @param token The Bearer token for authorization.
  * @returns {Promise<FetchIdeaQueryResult>} A promise that resolves to an object containing the fetched idea.
@@ -26,7 +26,7 @@ export const fetchIdeaQuery = async ({
   // Fetch the idea with authorization using the provided token
   const response = await fetch(`/api/ideas/${ideaId}`, {
     headers: {
-      Authorization: `Bearer ${token}`,
+      "x-Authorization": `Bearer ${token}`,
     },
   });
   const json = await response.json();

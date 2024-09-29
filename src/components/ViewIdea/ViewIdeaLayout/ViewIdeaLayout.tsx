@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ReactNode } from "react";
 import { Title } from "../../Typography";
 
@@ -14,14 +14,14 @@ export function ViewIdeaLayout({
   commentCount?: number;
 }) {
   const [remainingHeight, setRemainingHeight] = useState(0);
+  const ideaLayoutRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const calculateHeight = () => {
-      const sidebar = document.getElementById("sidebar");
-      if (sidebar) {
-        const sidebarHeight = sidebar.offsetHeight;
+      if (ideaLayoutRef.current) {
+        const ideaLayoutHeight = ideaLayoutRef.current.offsetHeight;
         const viewportHeight = window.innerHeight;
-        const heightToFill = viewportHeight - sidebarHeight - 62; // 62px is the height of the navbar
+        const heightToFill = viewportHeight - ideaLayoutHeight - 62; // 62px is the height of the navbar
 
         setRemainingHeight(heightToFill > 0 ? heightToFill : 0);
       }
@@ -38,7 +38,7 @@ export function ViewIdeaLayout({
   return (
     <>
       <div
-        id="sidebar"
+        ref={ideaLayoutRef} // Attach the ref to the ideaLayout
         className="flex flex-col md:gap-x-14 md:grid md:grid-cols-[1fr_350px]"
       >
         <div className="flex flex-col col-span-1 gap-2 p-10">
@@ -57,7 +57,8 @@ export function ViewIdeaLayout({
           {sideBarContent}
         </div>
       </div>
-      {/* Filler div with blue background will only appear on mobile/small screens*/}
+
+      {/* Filler div with blue background */}
       {remainingHeight > 0 && (
         <div
           style={{ height: `${remainingHeight}px` }}

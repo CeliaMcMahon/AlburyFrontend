@@ -53,13 +53,16 @@ export default function ViewIdea({
     }
   }, [idea, isError, isLoading, navigate]);
 
-  const { userId } = useUser();
+  const { userId, isLoading: userLoading } = useUser();
 
   const handleVote = useCallback(
     (vote: Vote) => {
-      voteOnIdea(ideaId, userId!, vote.voteStatus);
+      if (!userId || userLoading) {
+        return;
+      }
+      voteOnIdea(ideaId, userId, vote.voteStatus);
     },
-    [ideaId, userId, voteOnIdea]
+    [ideaId, userId, userLoading, voteOnIdea]
   );
 
   // Update the form data in local state
@@ -133,7 +136,10 @@ export default function ViewIdea({
                         "Approve",
                         "Are you sure you want to approve this idea and save all progress? Once an idea has been approved, it will be visible to all users.",
                         () => {
-                          approvalOfIdea(idea?.id ?? "", userId!);
+                          if (userLoading || !userId) {
+                            return;
+                          }
+                          approvalOfIdea(idea?.id ?? "", userId);
                           if (tempIdea) {
                             updateIdea(idea?.id ?? "", tempIdea);
                           }
@@ -223,7 +229,7 @@ export default function ViewIdea({
           onInputChange={onFormChange} // Pass the change handler
           buttons={buttons}
           handleVote={handleVote}
-          userId={idea?.userId ?? ""}          
+          userId={idea?.userId ?? ""}
           validateFields={handleValidationResult}
         />
       ) : (
@@ -231,7 +237,11 @@ export default function ViewIdea({
           idea={idea ?? ({} as Idea)}
           isAdmin={isAdmin}
           comments={
-            <Comments comments={idea?.comments?.slice().reverse()} id={ideaId} userId={userId ?? ""} />
+            <Comments
+              comments={idea?.comments?.slice().reverse()}
+              id={ideaId}
+              userId={userId ?? ""}
+            />
           }
           commentCount={idea?.comments?.length ?? 0}
           buttons={buttons}

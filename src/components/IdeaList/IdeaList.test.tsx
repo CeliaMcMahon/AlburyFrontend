@@ -149,13 +149,13 @@ const testUser = {
     idTokenClaims: undefined,
     nativeAccountId: undefined,
     authorityType: undefined,
-    tenantProfiles: undefined
+    tenantProfiles: undefined,
   },
   userId: "",
   name: undefined,
-  bearerToken: "token"
+  bearerToken: "token",
+  isLoading: false,
 };
-
 
 const mockedUseUser = useUser as MockedFunction<typeof useUser>;
 
@@ -352,7 +352,7 @@ describe("IdeaList", () => {
   });
 
   it("sorts by highest score", async () => {
-    mockedUseUser.mockReturnValue({...testUser, isAdmin: true});
+    mockedUseUser.mockReturnValue({ ...testUser, isAdmin: true });
     render(
       <BrowserRouter>
         <IdeaList />
@@ -370,7 +370,7 @@ describe("IdeaList", () => {
   });
 
   it("renders admin controls when user is admin", async () => {
-    mockedUseUser.mockReturnValue({...testUser, isAdmin: true});
+    mockedUseUser.mockReturnValue({ ...testUser, isAdmin: true });
     render(
       <BrowserRouter>
         <IdeaList />

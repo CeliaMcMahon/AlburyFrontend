@@ -292,6 +292,12 @@ const SubmitAnIdeaForm: React.FC = () => {
                 setFormState({ ...formState, selectedCluster: option })
               }
               className="w-full mt-1 h-13"
+              styles={{
+                placeholder: (provided) => ({
+                  ...provided,
+                  color: "#9CA3AF", // Tailwind gray-400 equivalent
+                }),
+              }}
             />
           </div>
 

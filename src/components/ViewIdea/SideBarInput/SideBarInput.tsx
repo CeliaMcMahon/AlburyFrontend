@@ -64,14 +64,23 @@ export function SideBarInput({
           <select
             value={options?.find((opt) => opt.value === content)?.value ?? ""}
             onChange={(event) => onChange(name, event.target.value)}
-            className="w-full p-2 border border-gray-300 rounded-sm focus:border-blue-500 focus:outline-none"
+            className={`w-full p-2 border border-gray-300 rounded-sm focus:border-blue-500 focus:outline-none ${
+              content === "" ? "text-gray-400" : "text-black" // Placeholder is gray, selected options are black
+            }`}
           >
-            <option disabled selected value="">
+            {/* The placeholder option will always be gray */}
+            <option disabled value="" className="text-gray-400">
               {" "}
-              -- select an option --{" "}
+              Choose an option{" "}
             </option>
+
+            {/* All other options will remain black in the dropdown */}
             {options?.map((option) => (
-              <option key={option.value} value={option.value}>
+              <option
+                key={option.value}
+                value={option.value}
+                className="text-black"
+              >
                 {option.label}
               </option>
             ))}

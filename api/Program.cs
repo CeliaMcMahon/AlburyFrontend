@@ -5,6 +5,7 @@ using Albury.Ideas;
 using Albury.Middleware;
 using Microsoft.Azure.Cosmos;
 using Albury.Auth;
+using Microsoft.IdentityModel.Logging;
 
 var host = new HostBuilder()
     .ConfigureFunctionsWebApplication(builder =>
@@ -15,6 +16,9 @@ var host = new HostBuilder()
     {
         var config = context.Configuration;
         var cosmosClient = new CosmosClient(config["COSMOS_ENDPOINT"], config["COSMOS_PRIMARY_KEY"]);
+
+        IdentityModelEventSource.ShowPII = true;
+        IdentityModelEventSource.LogCompleteSecurityArtifact = true;
 
         // Dependency Injection.
         services.AddApplicationInsightsTelemetryWorkerService();

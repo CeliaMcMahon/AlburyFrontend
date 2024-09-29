@@ -102,6 +102,10 @@ export function CheckBoxSelect({
       placeholder="Choose all applicable options..."
       isClearable
       styles={{
+        placeholder: (provided) => ({
+          ...provided,
+          color: "#9CA3AF", // Equivalent to Tailwind's gray-400
+        }),
         option: (provided) => ({
           ...provided,
           backgroundColor: "transparent",

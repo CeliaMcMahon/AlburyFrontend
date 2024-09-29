@@ -292,16 +292,15 @@ export function EditIdeaContent({
       <SideBarInput
         name="assignedClusterId"
         subtitle="Cluster (Assigned)"
-        type="checkboxSelect"
-        content={idea.assignedClusterId ?? []}
+        type="select"
+        content={idea.assignedClusterId ?? ""}
         onChange={onInputChange}
-        options={[
-          { value: "", label: "No selection" },
-          ...(clusters?.map((cluster) => ({
+        options={clusters
+          ?.filter((cluster) => cluster.name !== "Ideathon") // Filter out "Ideathon" for Assigned (not relevant option)
+          .map((cluster) => ({
             value: cluster.id,
             label: cluster.name,
-          })) ?? []),
-        ]}
+          }))}
       />
       <SideBarInput
         name="innovationScore"

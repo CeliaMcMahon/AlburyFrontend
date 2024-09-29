@@ -116,7 +116,7 @@ export default function ViewIdea({
   };
 
   const buttons = (
-    <div className="flex justify-between py-2">
+      <div className={`py-2 ${isEditing && !idea?.approval?.isApproved ? 'space-y-4 lg:space-y-0 lg:flex lg:justify-between' : 'flex justify-between'}`}>
       <div>
         <IdeaHeader />
       </div>

@@ -11,6 +11,7 @@ import { useCluster } from "../../../hooks/Clusters/useClusters";
 import { useStage } from "../../../hooks/Stages/useStages";
 import { useInnovationType } from "../../../hooks/InnovationType/useInnovationTypes";
 import { CapitaliseFirstLetter } from "../../../utils/StringUtils";
+import useUsername from "../../../hooks/Auth/useUsername";
 
 export function EditIdeaContent({
   idea,
@@ -39,6 +40,8 @@ export function EditIdeaContent({
   const { clusters } = useCluster();
   const { stages } = useStage();
   const { innovationTypes } = useInnovationType();
+  const {username: approvalUsername, isLoading: approvalUsernameLoading} = useUsername(idea.approval?.userId ?? "");
+  const {username: postedUsername, isLoading: postedUsernameLoading} = useUsername(idea.userId ?? "");
 
   // State to track validation errors for required fields
   const [errors, setErrors] = useState({
@@ -186,7 +189,7 @@ export function EditIdeaContent({
         name="userId"
         subtitle="Posted By"
         type="text"
-        content={idea.userId ?? ""}
+        content={postedUsernameLoading ? "-" : postedUsername}
         onChange={onInputChange}
         isEditable={false}
       />
@@ -334,9 +337,7 @@ export function EditIdeaContent({
         name="approvalUserId"
         subtitle="Approved By"
         type="text"
-        content={
-          idea?.approval?.userId === "" ? "-" : idea?.approval?.userId ?? "-"
-        }
+        content={approvalUsernameLoading ? "-" : approvalUsername}
         onChange={onInputChange}
         isEditable={false}
       />

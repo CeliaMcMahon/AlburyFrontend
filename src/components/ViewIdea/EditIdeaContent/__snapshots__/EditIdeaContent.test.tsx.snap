@@ -222,7 +222,7 @@ exports[`EditIdeaContent > matches the snapshot 1`] = `
           >
             Posted By
           </div>
-          user123
+          <div />
         </div>
         <div
           class="flex flex-col gap-1"
@@ -763,7 +763,7 @@ exports[`EditIdeaContent > matches the snapshot 1`] = `
           >
             Approved By
           </div>
-          -
+          <div />
         </div>
         <div
           class="flex flex-col gap-1"

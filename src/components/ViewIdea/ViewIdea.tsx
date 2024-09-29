@@ -115,10 +115,26 @@ export default function ViewIdea({
     });
   };
 
+  const handleBackClick = () => {
+    if (isEditing) {
+      showModal(
+        "Leaving?",
+        "Are you sure you want to return to the Ideas page? All unsaved progress will be lost.",
+        () => {
+          setIsEditing(false);
+          setTempIdea(idea);
+          navigate("/");
+        }
+      )
+    } else {
+      navigate("/");
+    }
+  }
+
   const buttons = (
       <div className={`py-2 ${isEditing && !idea?.approval?.isApproved ? 'space-y-4 lg:space-y-0 lg:flex lg:justify-between' : 'flex justify-between'}`}>
       <div>
-        <IdeaHeader />
+        <IdeaHeader onClick={handleBackClick} />
       </div>
 
       {isAdmin && (

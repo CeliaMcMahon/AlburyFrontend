@@ -30,6 +30,7 @@ public class GetIdeasQueryHandlerTests
     public async Task Handle_ShouldReturnListOfIdeaResponses_WhenIdeasExist()
     {
         // Arrange
+        var userId = Guid.NewGuid();
         var clusterId = Guid.NewGuid();
         var towards2050Ids = new List<Guid> { Guid.NewGuid() };
         var successPillarIds = new List<Guid> { Guid.NewGuid() };
@@ -39,6 +40,7 @@ public class GetIdeasQueryHandlerTests
                 name: "Test Idea",
                 description: "Test Description",
                 benefit: "Test Benefit",
+                userId: userId,
                 ideatorClusterId: clusterId,
                 towards2050Ids: towards2050Ids,
                 successPillarIds: successPillarIds,
@@ -50,6 +52,7 @@ public class GetIdeasQueryHandlerTests
                 name: "Test Idea",
                 description: "Test Description",
                 benefit: "Test Benefit",
+                userId: userId,
                 ideatorClusterId: clusterId,
                 towards2050Ids: towards2050Ids,
                 successPillarIds: successPillarIds,
@@ -59,6 +62,7 @@ public class GetIdeasQueryHandlerTests
                 name: "Test Idea",
                 description: "Test Description",
                 benefit: "Test Benefit",
+                userId: userId,
                 ideatorClusterId: clusterId,
                 towards2050Ids: towards2050Ids,
                 successPillarIds: successPillarIds,

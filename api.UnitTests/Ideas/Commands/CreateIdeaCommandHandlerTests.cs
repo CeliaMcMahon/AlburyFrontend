@@ -20,6 +20,7 @@ public class CreateIdeaCommandHandlerTests
         var towards2050Ids = new List<Guid> { Guid.NewGuid() };
         var successPillarIds = new List<Guid> { Guid.NewGuid() };
         var impactIds = new List<Guid> { Guid.NewGuid() };
+        var userId = Guid.NewGuid();
 
         // Arrange
         var command = new CreateIdeaCommand
@@ -27,6 +28,7 @@ public class CreateIdeaCommandHandlerTests
             Name: "Test Idea",
             Description: "Test Description",
             Benefit: "Test Benefit",
+            UserId: userId,
             IdeatorClusterId: clusterId,
             Towards2050Ids: towards2050Ids,
             SuccessPillarIds: successPillarIds,
@@ -37,6 +39,7 @@ public class CreateIdeaCommandHandlerTests
             name: "Test Idea",
             description: "Test Description",
             benefit: "Test Benefit",
+            userId: userId,
             ideatorClusterId: clusterId,
             towards2050Ids: towards2050Ids,
             successPillarIds: successPillarIds,
@@ -63,12 +66,14 @@ public class CreateIdeaCommandHandlerTests
         var towards2050Ids = new List<Guid> { Guid.NewGuid() };
         var successPillarIds = new List<Guid> { Guid.NewGuid() };
         var impactIds = new List<Guid> { Guid.NewGuid() };
+        var userId = Guid.NewGuid();
 
         var command = new CreateIdeaCommand
         (
             Name: "Test Idea",
             Description: "Test Description",
             Benefit: "Test Benefit",
+            UserId: userId,
             IdeatorClusterId: clusterId,
             Towards2050Ids: towards2050Ids,
             SuccessPillarIds: successPillarIds,

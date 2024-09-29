@@ -15,7 +15,7 @@ exports[`IntroSection Component > matches snapshot 1`] = `
       </div>
     </div>
     <button
-      class="bg-AlburyAqua w-48 h-16 text-2xl text-AlburyNavy rounded shadow-buttonShadow font-bold min-w-56 "
+      class="bg-AlburyAqua w-48 h-16 text-2xl text-AlburyNavy rounded shadow-buttonShadow font-bold min-w-56  "
     >
       Submit Your Idea
     </button>

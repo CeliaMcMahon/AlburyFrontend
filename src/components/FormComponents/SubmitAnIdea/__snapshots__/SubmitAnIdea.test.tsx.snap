@@ -497,12 +497,12 @@ exports[`SubmitAnIdeaForm > matches the snapshot 1`] = `
       class="flex justify-end gap-4"
     >
       <button
-        class="bg-AlburyCoral w-36 h-12 text-base text-AlburyNavy rounded shadow-buttonShadow font-bold undefined"
+        class="bg-AlburyCoral w-36 h-12 text-base text-AlburyNavy rounded shadow-buttonShadow font-bold undefined "
       >
         Cancel
       </button>
       <button
-        class="bg-AlburyAqua w-36 h-12 text-base text-AlburyNavy rounded shadow-buttonShadow font-bold undefined"
+        class="bg-AlburyAqua w-36 h-12 text-base text-AlburyNavy rounded shadow-buttonShadow font-bold undefined "
       >
         Submit
       </button>

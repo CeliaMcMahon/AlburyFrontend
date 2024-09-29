@@ -97,9 +97,13 @@ exports[`EditIdeaContent > matches the snapshot 1`] = `
           </div>
         </div>
         <div
-          class="text-2xl font-bold text-black"
+          class="mt-8"
         >
-          Comments (3)
+          <div
+            class="text-2xl font-bold text-black"
+          >
+            Comments (3)
+          </div>
         </div>
         <div>
           Comment Section
@@ -134,16 +138,18 @@ exports[`EditIdeaContent > matches the snapshot 1`] = `
                 </svg>
               </div>
               <span
-                class="text-lg ml-2 text-gray-500"
+                class="text-lg  text-gray-500"
               >
-                <p>
+                <p
+                  class="w-[3ch]"
+                >
                   0
                 </p>
               </span>
             </button>
           </div>
           <div
-            class="flex items-center gap-1 font-bold bg-"
+            class="flex items-center justify-start gap-1 font-bold bg-"
           >
             <button
               class="flex items-center justify-center opacity-50 undefined"
@@ -165,9 +171,11 @@ exports[`EditIdeaContent > matches the snapshot 1`] = `
                 </svg>
               </div>
               <span
-                class="text-lg ml-2 text-gray-500"
+                class="text-lg  text-gray-500"
               >
-                <p>
+                <p
+                  class="w-[3ch]"
+                >
                    0
                 </p>
               </span>
@@ -199,7 +207,9 @@ exports[`EditIdeaContent > matches the snapshot 1`] = `
                 d="M10 22h4"
               />
             </svg>
-            <p>
+            <p
+              class="w-[3ch] text-lg"
+            >
               0
             </p>
           </div>
@@ -222,7 +232,7 @@ exports[`EditIdeaContent > matches the snapshot 1`] = `
           >
             Posted on
           </div>
-          28/09/2024
+          29/09/2024
         </div>
         <div
           class="flex flex-col gap-1"
@@ -763,7 +773,7 @@ exports[`EditIdeaContent > matches the snapshot 1`] = `
           >
             Approval Date
           </div>
-          28/09/2024
+          29/09/2024
         </div>
       </div>
     </div>

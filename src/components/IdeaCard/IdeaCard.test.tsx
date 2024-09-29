@@ -99,13 +99,7 @@ describe("IdeaCard", () => {
 
   it("doesnt render asignee when not present", () => {
     const { queryByText } = render(
-      <IdeaCard
-        {...dummyIdea}
-        asignee={undefined}
-        stageId={""}
-        isAdmin={false}
-        stages={[]}
-      />
+      <IdeaCard {...dummyIdea} stageId={""} isAdmin={false} stages={[]} />
     );
     expect(queryByText("Test Assignee")).not.toBeInTheDocument();
   });

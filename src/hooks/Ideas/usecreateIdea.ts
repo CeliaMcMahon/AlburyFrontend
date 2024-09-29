@@ -3,7 +3,6 @@ import { createIdeaMutation } from "./mutations/createIdeaMutation";
 import { Idea } from "../../types";
 import useUser from "../Auth/useUser";
 import { showSuccessToast } from "../../utils/Toast";
-import { StringUtils } from "@azure/msal-browser";
 
 interface UseCreateIdeaResult {
   // Function to trigger the idea mutation, accepts ideaId, userId, content and createdAt as arguments.

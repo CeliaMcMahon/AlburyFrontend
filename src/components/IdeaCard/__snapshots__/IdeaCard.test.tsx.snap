@@ -6,7 +6,7 @@ exports[`IdeaCard > matches snapshot 1`] = `
     aria-roledescription="Visit Idea"
     class="w-full grid grid-cols-[20px_1fr_10px] md:grid-cols-[80px_1fr_70px] min-h-[100px]         
         border border-slate-300 cursor-pointer rounded
-         hover:bg-AlburyAqua/5 dropshadow overflow-hidden"
+         hover:bg-AlburyAqua/20 dropshadow overflow-hidden"
     role="button"
     tabindex="-1"
   >
@@ -31,12 +31,6 @@ exports[`IdeaCard > matches snapshot 1`] = `
       >
         <div
           class="text-ellipsis line-clamp-2 min-h-[48px]"
-        >
-          Test Body
-        </div>
-      >
-        <div
-          class="text-ellipsis line-clamp-2"
         >
           Test Body
         </div>
@@ -120,7 +114,7 @@ exports[`IdeaCard > matches snapshot 1`] = `
       </div>
     </div>
     <div
-      class="hidden md:flex items-center justify-center "
+      class="hidden md:flex items-center justify-center"
     >
       <svg
         class="lucide lucide-chevron-right"

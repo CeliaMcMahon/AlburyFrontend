@@ -7,24 +7,23 @@ import { Idea } from "../../../types";
  * @returns {Promise<Idea>} A promise that resolves to the updated idea data.
  */
 export const updateIdeaMutation = async (
-    ideaId: string,
-    updatedIdea: Partial<Idea>,
-    token: string,
-  ): Promise<Idea> => {
-    const response = await fetch(`/api/ideas/${ideaId}`, {
-      method: "PUT",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
-      },
-      body: JSON.stringify(updatedIdea),
-    });
-  
-    if (!response.ok) {
-      throw new Error(`Failed to update idea with ID: ${ideaId}`);
-    }
-  
-    const updatedIdeaData = await response.json();
-    return updatedIdeaData;
-  };
-  
+  ideaId: string,
+  updatedIdea: Partial<Idea>,
+  token: string
+): Promise<Idea> => {
+  const response = await fetch(`/api/ideas/${ideaId}`, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+      "x-Authorization": `Bearer ${token}`,
+    },
+    body: JSON.stringify(updatedIdea),
+  });
+
+  if (!response.ok) {
+    throw new Error(`Failed to update idea with ID: ${ideaId}`);
+  }
+
+  const updatedIdeaData = await response.json();
+  return updatedIdeaData;
+};

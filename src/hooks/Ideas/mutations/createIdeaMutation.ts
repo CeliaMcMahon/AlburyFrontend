@@ -3,7 +3,7 @@ import { CreateIdeaInput } from "../usecreateIdea";
 
 /**
  * Submits an idea to the API with authorization.
- * 
+ *
  * @param {CreateIdeaInput} ideaInput - The idea object containing details such as userId and content.
  * @param {string} token - The Bearer token for authorization.
  * @returns {Promise<Idea>} A promise that resolves to the created idea result.
@@ -16,7 +16,7 @@ export const createIdeaMutation = async (
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      Authorization: `Bearer ${token}`,
+      "x-Authorization": `Bearer ${token}`,
     },
     body: JSON.stringify(ideaInput), // Directly use ideaInput
   });

@@ -3,11 +3,14 @@
  * @param {string} token - The Bearer token for authorization.
  * @returns {Promise<boolean>} A promise that resolves to true if the idea was successfully deleted, or throws an error otherwise.
  */
-export const deleteIdeaMutation = async (ideaId: string, token: string): Promise<boolean> => {
+export const deleteIdeaMutation = async (
+  ideaId: string,
+  token: string
+): Promise<boolean> => {
   const response = await fetch(`/api/ideas/${ideaId}`, {
     method: "DELETE",
     headers: {
-      Authorization: `Bearer ${token}`,
+      "x-Authorization": `Bearer ${token}`,
     },
   });
 

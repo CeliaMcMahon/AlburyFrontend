@@ -18,7 +18,7 @@ interface FetchIdeasQueryResult {
 
 /**
  * Fetches ideas from the API with pagination and authorization.
- * 
+ *
  * @param {FetchIdeasQueryProps} props - The function props.
  * @returns {Promise<FetchIdeasQueryResult>} A promise that resolves to an object containing the fetched ideas and the next page number.
  */
@@ -28,7 +28,7 @@ export const fetchIdeasQuery = async ({
 }: FetchIdeasQueryProps): Promise<FetchIdeasQueryResult> => {
   const response = await fetch(`/api/ideas?page=${pageParam}`, {
     headers: {
-      Authorization: `Bearer ${token}`,
+      "x-Authorization": `Bearer ${token}`,
     },
   });
   const json = await response.json();

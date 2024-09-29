@@ -76,7 +76,7 @@ namespace Albury.Auth
         /// <returns>The extracted Bearer token as a string.</returns>
         public string GetToken(HttpRequest req)
         {
-            string authHeader = req.Headers.Authorization.ToString() ?? string.Empty;
+            string authHeader = req.Headers["x-Authorization"].ToString() ?? string.Empty;
             if (string.IsNullOrEmpty(authHeader) || !authHeader.StartsWith("Bearer "))
             {
                 throw new AuthException("Authorization header is missing or invalid.");

@@ -120,7 +120,6 @@ exports[`IdeaCard > matches snapshot 1`] = `
       </div>
     </div>
     <div
-      class="hidden md:flex items-center justify-center"
       class="hidden md:flex items-center justify-center "
     >
       <svg

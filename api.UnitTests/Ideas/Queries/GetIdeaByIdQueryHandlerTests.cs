@@ -16,6 +16,7 @@ public class GetIdeaByIdQueryHandlerTests
     public async Task Handle_ValidId_ReturnsIdeaResponse()
     {
         // Arrange
+        var userId = Guid.NewGuid();
         var clusterId = Guid.NewGuid();
         var towards2050Ids = new List<Guid> { Guid.NewGuid() };
         var successPillarIds = new List<Guid> { Guid.NewGuid() };
@@ -25,6 +26,7 @@ public class GetIdeaByIdQueryHandlerTests
                 name: "Test Idea",
                 description: "Test Description",
                 benefit: "Test Benefit",
+                userId: userId,
                 ideatorClusterId: clusterId,
                 towards2050Ids: towards2050Ids,
                 successPillarIds: successPillarIds,

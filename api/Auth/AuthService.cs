@@ -103,7 +103,7 @@ namespace Albury.Auth
                     ValidIssuer = _issuer,
                     IssuerSigningKeys = await GetSigningKeysAsync(),
                     ClockSkew = TimeSpan.FromMinutes(60),
-                    ValidAlgorithms = [SecurityAlgorithms.RsaSha256]
+                    ValidAlgorithms = new[] { SecurityAlgorithms.RsaSha256 }
                 };
 
                 var handler = new JwtSecurityTokenHandler();

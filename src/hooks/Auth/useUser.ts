@@ -8,6 +8,7 @@ interface UseUserResult {
   isAdmin: boolean | undefined;
   name: string | undefined;
   bearerToken: string | undefined;
+  isLoading: boolean;
 }
 
 /**
@@ -20,7 +21,9 @@ export default function useUser(): UseUserResult {
   const user = accounts[0];
   const name = user?.name;
   const userId = user?.localAccountId;
-  const isAdmin = user?.idTokenClaims?.roles?.includes("Innovation.Admin");
+  const isAdmin =
+    user?.idTokenClaims?.roles?.includes("Innovation.Admin") ?? false;
+  const isLoading = !user;
 
   useEffect(() => {
     async function acquireToken() {
@@ -44,5 +47,5 @@ export default function useUser(): UseUserResult {
     acquireToken();
   }, [instance, user]);
 
-  return { user, userId, isAdmin, name, bearerToken };
+  return { user, userId, isAdmin, name, bearerToken, isLoading };
 }

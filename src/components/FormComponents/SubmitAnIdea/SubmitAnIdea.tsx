@@ -15,7 +15,6 @@ import useAllUsers from "../../../hooks/Auth/useAllUsers";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
-
 // State interface defining the structure of the form's state
 interface FormState {
   email: string;
@@ -38,12 +37,12 @@ interface FormState {
  * @returns {ReactElement} The SubmitAnIdeaForm component to be rendered.
  */
 const SubmitAnIdeaForm: React.FC = () => {
-  const { user, isAdmin, userId } = useUser(); // Use useUser to get the current user's details
+  const { user, isAdmin, userId, isLoading: userLoading } = useUser(); // Use useUser to get the current user's details
   const { users, isLoading: isUsersLoading } = useAllUsers(); // Fetch all users using your hook
 
   // Initial state setup for the form, including default values for each field
   const [formState, setFormState] = useState<FormState>({
-    email: user!.username,
+    email: !userLoading && user ? user.username : "",
     selectedCluster: null,
     selectedThemes: [],
     selectedPillars: [],
@@ -180,7 +179,7 @@ const SubmitAnIdeaForm: React.FC = () => {
           impactIds: formState.selectedImpacts.map(
             (impact) => impact.value
           ) as string[],
-          userId: userId!
+          userId: !userLoading && userId ? userId : "",
         });
         navigate("/");
       } catch (error) {
@@ -218,7 +217,7 @@ const SubmitAnIdeaForm: React.FC = () => {
 
   return (
     <>
-    <ToastContainer style={{ width: "auto" }} />
+      <ToastContainer style={{ width: "auto" }} />
       <div className="w-full p-6 mx-auto bg-white sm:px-28">
         <h1 className="mb-6 text-2xl font-bold">Submit an idea</h1>
 

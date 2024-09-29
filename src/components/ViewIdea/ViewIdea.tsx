@@ -231,7 +231,7 @@ export default function ViewIdea({
           idea={idea ?? ({} as Idea)}
           isAdmin={isAdmin}
           comments={
-            <Comments comments={idea?.comments} id={ideaId} userId={userId ?? ""} />
+            <Comments comments={idea?.comments?.slice().reverse()} id={ideaId} userId={userId ?? ""} />
           }
           commentCount={idea?.comments?.length ?? 0}
           buttons={buttons}

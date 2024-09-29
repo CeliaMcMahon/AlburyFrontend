@@ -6,7 +6,7 @@ exports[`IntroSection Component > matches snapshot 1`] = `
     class="flex flex-col items-center justify-center w-full gap-2 md:items-start md:flex-row md:gap-10"
   >
     <div
-      class="text-base md:pr-48 "
+      class="text-base md:pr-24"
     >
       <div
         class="text-base font-normal text-black"

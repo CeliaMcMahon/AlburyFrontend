@@ -31,6 +31,23 @@ enum SortOrder {
 }
 
 /**
+ * The order of stages in the system.
+ */
+const stageOrderMap: { [key: string]: number } = {
+  Unassigned: 0,
+  "Pending Panel": 1,
+  "Scheduled for Panel": 2,
+  "Ideas Nursery – Grow and Nurture": 3,
+  "Scoping Stage": 4,
+  Development: 5,
+  "Testing and Validation": 6,
+  Launch: 7,
+  "PIR – Benefits Realisation": 8,
+  Completed: 9,
+  "Not Progressing": 10,
+};
+
+/**
  * Display a list of IdeaCards for each idea in the system with controls for sorting and showing / hiding rejected ideas.
  * @param className Additional classes to apply to the component. Can be used by the caller to
  * apply custom styles.
@@ -82,8 +99,17 @@ export function IdeaList({
           return (b?.votes?.length ?? 0) - (a?.votes?.length ?? 0);
         case SortOrder.HighestScore:
           return b.innovationScore - a.innovationScore;
-        case SortOrder.Stage:
-          return a?.stageId?.localeCompare(b?.stageId ?? "");
+        case SortOrder.Stage: {
+          const stageA =
+            stages?.find((stage) => stage.id === a.stageId)?.name ?? "";
+          const stageB =
+            stages?.find((stage) => stage.id === b.stageId)?.name ?? "";
+
+          const stageAIndex = stageOrderMap[stageA] ?? Infinity; // Fallback to Infinity if the stage is not found
+          const stageBIndex = stageOrderMap[stageB] ?? Infinity;
+
+          return stageAIndex - stageBIndex;
+        }
         default:
           return 0;
       }

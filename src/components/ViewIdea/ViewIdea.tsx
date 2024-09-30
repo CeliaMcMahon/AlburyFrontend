@@ -157,6 +157,7 @@ export default function ViewIdea({
                           }
                           approvalOfIdea(idea?.id ?? "", userId);
                           if (tempIdea) {
+                            console.log("approved idea", tempIdea);                      
                             updateIdea(idea?.id ?? "", tempIdea);
                           }
                           setIsEditing(false);
@@ -188,6 +189,7 @@ export default function ViewIdea({
                   isDisabled={!isValid}
                   onClick={() => {
                     if (tempIdea) {
+                      console.log("updated idea", tempIdea);
                       updateIdea(idea?.id ?? "", tempIdea); // Save the updated idea to the database
                     }
                     setIsEditing(false);

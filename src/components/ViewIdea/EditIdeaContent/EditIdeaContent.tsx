@@ -40,8 +40,10 @@ export function EditIdeaContent({
   const { clusters } = useCluster();
   const { stages } = useStage();
   const { innovationTypes } = useInnovationType();
-  const {username: approvalUsername, isLoading: approvalUsernameLoading} = useUsername(idea.approval?.userId ?? "");
-  const {username: postedUsername, isLoading: postedUsernameLoading} = useUsername(idea.userId ?? "");
+  const { username: approvalUsername, isLoading: approvalUsernameLoading } =
+    useUsername(idea.approval?.userId ?? "");
+  const { username: postedUsername, isLoading: postedUsernameLoading } =
+    useUsername(idea.userId ?? "");
 
   // State to track validation errors for required fields
   const [errors, setErrors] = useState({
@@ -276,21 +278,15 @@ export function EditIdeaContent({
         }))}
       />
       <SideBarInput
-        name="innovationMetric"
+        name="innovationTypeId"
         subtitle="Type Of Innovation"
-        type="checkboxSelect"
+        type="select"
         content={idea.innovationTypeId ?? ""}
-        onChange={onInputChange}
-        options={[
-          ...(innovationTypes?.map((innovationTypeId) => ({
-            value: innovationTypeId.id,
-            label: innovationTypeId.name,
-          })) ?? []),
-          {
-            value: "",
-            label: "No selection",
-          },
-        ]}
+        onChange={onInputChange}        
+        options={innovationTypes?.map((innovationTypeId) => ({
+          value: innovationTypeId.id,
+          label: innovationTypeId.name,
+        }))}
       />
       <SideBarInput
         name="assignedClusterId"
@@ -337,7 +333,11 @@ export function EditIdeaContent({
         name="approvalUserId"
         subtitle="Approved By"
         type="text"
-        content={approvalUsernameLoading ? "-" : approvalUsername}
+        content={
+          approvalUsernameLoading || !idea?.approval?.isApproved
+            ? "-"
+            : approvalUsername
+        }
         onChange={onInputChange}
         isEditable={false}
       />
@@ -365,4 +365,3 @@ export function EditIdeaContent({
     />
   );
 }
-

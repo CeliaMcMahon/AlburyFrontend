@@ -362,6 +362,7 @@ export function EditIdeaContent({
       mainColumnContent={mainColumnContent}
       comments={comments}
       commentCount={commentCount}
+      editMode={true}
     />
   );
 }

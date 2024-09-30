@@ -49,6 +49,8 @@ export async function requestHelper<TRequest, TResponse>(
   });
 
   if (!response.ok) {
+    //navigate to error page
+    window.location.href = `/error/${response.status}`;
     throw new Error(`HTTP error occured. Status: ${response.status}`);
   }
 

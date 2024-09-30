@@ -9,8 +9,13 @@ import { useParams } from "react-router-dom";
  * @param {Object} props - The component propeties.
  * @returns {ReactElement} - The rendered error page.
  */
-const ViewError = (): ReactElement => {
-  const { errorCode } = useParams();
+const ViewError = ({ errorCode }: { errorCode?: string }): ReactElement => {
+  // get error code from urk
+  const params = useParams();
+  if (!errorCode) {
+    errorCode = params.errorCode;
+  }
+
   return (
     //Two column layout that wraps to one when small
     <div className="flex flex-col lg:flex-row gap-10 justify-center lg:justify-start mt-10 mx-10 lg:mr-[10%]">

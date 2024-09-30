@@ -40,7 +40,7 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
             FallbackComponent={({ error }) => {
               return (
                 <div>
-                  <Navigate to={`/error/${error}`} replace />
+                  <ViewError errorCode={error} />
                 </div>
               );
             }}

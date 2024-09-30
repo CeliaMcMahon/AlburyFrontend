@@ -68,7 +68,9 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
                     }
                   />
                   <Route path="idea/:id" index element={<Idea />} />
-                  <Route path="/404" element={<ViewError errorCode={404} />} />
+                  <Route path="/404" element={<ViewError />} />
+                  <Route path="/error/:errorCode" element={<ViewError />} />
+
                   <Route path="*" element={<Ideas />} />
                 </Route>
                 <Route path="submitIdea" index element={<SubmitAnIdeaForm />} />

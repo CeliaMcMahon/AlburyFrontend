@@ -278,21 +278,15 @@ export function EditIdeaContent({
         }))}
       />
       <SideBarInput
-        name="innovationMetric"
+        name="innovationTypeId"
         subtitle="Type Of Innovation"
-        type="checkboxSelect"
+        type="select"
         content={idea.innovationTypeId ?? ""}
-        onChange={onInputChange}
-        options={[
-          ...(innovationTypes?.map((innovationTypeId) => ({
-            value: innovationTypeId.id,
-            label: innovationTypeId.name,
-          })) ?? []),
-          {
-            value: "",
-            label: "No selection",
-          },
-        ]}
+        onChange={onInputChange}        
+        options={innovationTypes?.map((innovationTypeId) => ({
+          value: innovationTypeId.id,
+          label: innovationTypeId.name,
+        }))}
       />
       <SideBarInput
         name="assignedClusterId"
@@ -339,7 +333,11 @@ export function EditIdeaContent({
         name="approvalUserId"
         subtitle="Approved By"
         type="text"
-        content={approvalUsernameLoading ? "-" : approvalUsername}
+        content={
+          approvalUsernameLoading || !idea?.approval?.isApproved
+            ? "-"
+            : approvalUsername
+        }
         onChange={onInputChange}
         isEditable={false}
       />

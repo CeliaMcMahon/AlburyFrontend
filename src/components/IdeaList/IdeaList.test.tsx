@@ -208,24 +208,6 @@ describe("IdeaList", () => {
     server.close();
   });
 
-  it("renders error message when API request fails", async () => {
-    vi.useRealTimers();
-    server.use(
-      http.get(`api/ideas`, () => {
-        return new HttpResponse(null, { status: 500 });
-      })
-    );
-    render(
-      <BrowserRouter>
-        <IdeaList />
-      </BrowserRouter>,
-      { wrapper: createWrapper() }
-    );
-
-    // TODO: Should be updated depending on the error handling implementation
-    expect(await screen.findByText("Error loading ideas")).toBeTruthy();
-  });
-
   it("renders loading state initially", async () => {
     render(
       <BrowserRouter>

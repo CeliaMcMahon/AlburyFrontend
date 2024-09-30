@@ -32,19 +32,19 @@ const msalInstance = new PublicClientApplication(msalConfig as Configuration);
 await msalInstance.initialize();
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
-    <ErrorBoundary
-      FallbackComponent={({ error }) => {
-        return (
-          <div>
-            <Navigate to={`/error/${error}`} replace />
-          </div>
-        );
-      }}
-    >
-      <MsalProvider instance={msalInstance}>
-        <QueryClientProvider client={queryClient}>
-          <ReactQueryDevtools />
-          <BrowserRouter>
+    <MsalProvider instance={msalInstance}>
+      <QueryClientProvider client={queryClient}>
+        <ReactQueryDevtools />
+        <BrowserRouter>
+          <ErrorBoundary
+            FallbackComponent={({ error }) => {
+              return (
+                <div>
+                  <Navigate to={`/error/${error}`} replace />
+                </div>
+              );
+            }}
+          >
             {/* ToastContainer should be placed here to make it globally accessible */}
             <ToastContainer style={{ width: "auto" }} />
 
@@ -77,9 +77,9 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
             <UnauthenticatedTemplate>
               <SilentSSO />
             </UnauthenticatedTemplate>
-          </BrowserRouter>
-        </QueryClientProvider>
-      </MsalProvider>
-    </ErrorBoundary>
+          </ErrorBoundary>
+        </BrowserRouter>
+      </QueryClientProvider>
+    </MsalProvider>
   </React.StrictMode>
 );

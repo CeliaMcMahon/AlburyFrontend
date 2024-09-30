@@ -40,8 +40,10 @@ export function EditIdeaContent({
   const { clusters } = useCluster();
   const { stages } = useStage();
   const { innovationTypes } = useInnovationType();
-  const {username: approvalUsername, isLoading: approvalUsernameLoading} = useUsername(idea.approval?.userId ?? "");
-  const {username: postedUsername, isLoading: postedUsernameLoading} = useUsername(idea.userId ?? "");
+  const { username: approvalUsername, isLoading: approvalUsernameLoading } =
+    useUsername(idea.approval?.userId ?? "");
+  const { username: postedUsername, isLoading: postedUsernameLoading } =
+    useUsername(idea.userId ?? "");
 
   // State to track validation errors for required fields
   const [errors, setErrors] = useState({
@@ -362,7 +364,7 @@ export function EditIdeaContent({
       mainColumnContent={mainColumnContent}
       comments={comments}
       commentCount={commentCount}
+      editMode={true}
     />
   );
 }
-

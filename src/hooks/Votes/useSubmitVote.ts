@@ -5,7 +5,11 @@ import useUser from "../Auth/useUser";
 
 interface UseSubmitVoteResult {
   // Function to trigger the vote mutation, accepts ideaId, userId, and voteStatus as arguments.
-  voteOnIdea: (ideaId: string, userId: string, voteStatus: number) => void;
+  voteOnIdea: (
+    ideaId: string,
+    userId: string,
+    voteStatus: number
+  ) => Promise<void>;
   // Indicates whether the vote is currently being submitted.
   isPending: boolean;
   // Indicates whether an error occurred during the vote submission.
@@ -38,7 +42,11 @@ export function useSubmitVote(): UseSubmitVoteResult {
     },
   });
   // Wrap mutate to include the token and submit vote
-  const voteOnIdea = (ideaId: string, userId: string, voteStatus: number) => {
+  const voteOnIdea = async (
+    ideaId: string,
+    userId: string,
+    voteStatus: number
+  ) => {
     if (token) {
       mutateAsync({ ideaId, userId, voteStatus, token }); // Package the arguments as a single object
     }

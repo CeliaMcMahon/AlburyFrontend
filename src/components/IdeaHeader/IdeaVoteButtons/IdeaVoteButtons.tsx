@@ -1,6 +1,7 @@
 import { ReactElement } from "react";
 import { Lightbulb } from "lucide-react";
 import IconButton from "../../IconButton/IconButton";
+import { useSubmitVote } from "../../../hooks/Votes/useSubmitVote";
 
 /**
  * Idea Header - contains the non-destructive actions a user can take while viewing an idea
@@ -10,9 +11,6 @@ import IconButton from "../../IconButton/IconButton";
  * @param {number} ideaScore - The idea score attached to the selected idea.
  * @param {boolean} hasUpvoted - Whether the user has previously upvoted the selected idea.
  * @param {boolean} hasDownVoted - Whether the user has previously downvoted the selected idea.
- * @param {boolean} hasIdeaVoted - Whether the user has previously idea voted the selected idea.
- * @param {function} onUpVote - Callback function to handle the upvote action.
- * @param {function} onDownvote - Callback function to handle the downvote action.
  * @param {function} onIdeaVote - Callback function to handle the idea vote action.
  */
 
@@ -22,21 +20,23 @@ const IdeaVoteButtons = ({
   ideaScore,
   hasUpvoted,
   hasDownVoted,
-  onUpVote,
-  onDownVote,
   showIdeaScore,
   readonlyButtons = false,
+  ideaId,
+  userId,
 }: {
   upVotes: number;
   downVotes: number;
   ideaScore: number;
   hasUpvoted: boolean;
   hasDownVoted: boolean;
-  onUpVote: () => void;
-  onDownVote: () => void;
   showIdeaScore: boolean;
   readonlyButtons?: boolean;
+  ideaId: string;
+  userId: string;
 }): ReactElement => {
+  const { voteOnIdea, isPending: isLoading } = useSubmitVote();
+
   const ThumbFilled = (
     <>
       <svg
@@ -72,15 +72,17 @@ const IdeaVoteButtons = ({
     >
       <div className="flex items-center gap-1 font-bold">
         <IconButton
-          onClick={onUpVote}
+          onClick={async () => {
+            await voteOnIdea(ideaId, userId, 1);
+          }}
           size="lg"
-          isDisabled={readonlyButtons}
+          isDisabled={readonlyButtons || isLoading}
           textSize="lg"
           icon={
             <div
-              className={
-                readonlyButtons ? " cursor-not-allowed " : "cursor-pointer"
-              }
+              className={`${
+                readonlyButtons ? "cursor-not-allowed" : "cursor-pointer"
+              } ${isLoading ? "animate-pulse !cursor-wait" : ""}`}
             >
               {hasUpvoted ? ThumbFilled : thumbIconNormal}
             </div>
@@ -92,22 +94,26 @@ const IdeaVoteButtons = ({
 
       <div className="flex items-center justify-start gap-1 font-bold bg-">
         <IconButton
-          onClick={onDownVote}
+          onClick={async () => {
+            await voteOnIdea(ideaId, userId, -1);
+          }}
           size="lg"
           textSize="lg"
-          isDisabled={readonlyButtons}
+          isDisabled={readonlyButtons || isLoading}
           icon={
             <div
               className={
                 "rotate-180 " +
-                (readonlyButtons ? " cursor-not-allowed " : "cursor-pointer")
+                `${readonlyButtons ? "cursor-not-allowed" : "cursor-pointer"} ${
+                  isLoading ? "animate-pulse !cursor-wait" : ""
+                }`
               }
             >
               {hasDownVoted ? ThumbFilled : thumbIconNormal}
             </div>
           }
         >
-          <p className="w-[3ch]"> {downVotes}</p>
+          <p className="w-[3ch]">{downVotes}</p>
         </IconButton>
       </div>
 

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { EditIdeaContent } from "./EditIdeaContent/EditIdeaContent";
 import { ViewIdeaContent } from "./ViewIdeaContent/ViewIdeaContent";
 import IconButton from "../IconButton/IconButton";
@@ -7,9 +7,8 @@ import Modal, { ButtonProps } from "../Modal/Modal";
 import Button from "../Button/Button";
 import IdeaHeader from "../IdeaHeader/IdeaHeader";
 import { useIdea } from "../../hooks/Ideas/useIdea";
-import { Idea, Vote } from "../../types";
+import { Idea } from "../../types";
 import { useNavigate } from "react-router-dom";
-import { useSubmitVote } from "../../hooks/Votes/useSubmitVote";
 import Comments from "../Comments/Comments/Comments";
 import { useSubmitApproval } from "../../hooks/Approvals/useSubmitApproval";
 import { useDeleteIdea } from "../../hooks/Ideas/useDeleteIdea";
@@ -28,10 +27,8 @@ export default function ViewIdea({
   const [isValid, setIsValid] = useState(true);
   const { idea, isError, isLoading } = useIdea(ideaId);
   const { approvalOfIdea } = useSubmitApproval();
-
   const navigate = useNavigate();
   const [tempIdea, setTempIdea] = useState<Idea | undefined>(idea);
-  const { voteOnIdea } = useSubmitVote();
   const { deleteIdea } = useDeleteIdea();
   const { updateIdea } = useUpdateIdea();
 
@@ -54,16 +51,6 @@ export default function ViewIdea({
   }, [idea, isError, isLoading, navigate]);
 
   const { userId, isLoading: userLoading } = useUser();
-
-  const handleVote = useCallback(
-    (vote: Vote) => {
-      if (!userId || userLoading) {
-        return;
-      }
-      voteOnIdea(ideaId, userId, vote.voteStatus);
-    },
-    [ideaId, userId, userLoading, voteOnIdea]
-  );
 
   // Update the form data in local state
   const onFormChange = (field: keyof Idea, value: Idea[keyof Idea]) => {
@@ -125,14 +112,20 @@ export default function ViewIdea({
           setTempIdea(idea);
           navigate("/");
         }
-      )
+      );
     } else {
       navigate("/");
     }
-  }
+  };
 
   const buttons = (
-      <div className={`py-2 ${isEditing && !idea?.approval?.isApproved ? 'space-y-4 lg:space-y-0 lg:flex lg:justify-between' : 'flex justify-between'}`}>
+    <div
+      className={`py-2 ${
+        isEditing && !idea?.approval?.isApproved
+          ? "space-y-4 lg:space-y-0 lg:flex lg:justify-between"
+          : "flex justify-between"
+      }`}
+    >
       <div>
         <IdeaHeader onClick={handleBackClick} />
       </div>
@@ -157,7 +150,7 @@ export default function ViewIdea({
                           }
                           approvalOfIdea(idea?.id ?? "", userId);
                           if (tempIdea) {
-                            console.log("approved idea", tempIdea);                      
+                            console.log("approved idea", tempIdea);
                             updateIdea(idea?.id ?? "", tempIdea);
                           }
                           setIsEditing(false);
@@ -246,7 +239,6 @@ export default function ViewIdea({
           isAdmin={isAdmin}
           onInputChange={onFormChange} // Pass the change handler
           buttons={buttons}
-          handleVote={handleVote}
           userId={idea?.userId ?? ""}
           validateFields={handleValidationResult}
         />
@@ -263,7 +255,6 @@ export default function ViewIdea({
           }
           commentCount={idea?.comments?.length ?? 0}
           buttons={buttons}
-          handleVote={handleVote}
           userId={userId ?? ""}
         />
       )}

@@ -3,7 +3,7 @@ import { Title, SubTitle } from "../../Typography";
 import { SideBarInput } from "../SideBarInput/SideBarInput";
 import { ViewIdeaLayout } from "../ViewIdeaLayout/ViewIdeaLayout";
 import IdeaVoteButtons from "../../IdeaHeader/IdeaVoteButtons/IdeaVoteButtons";
-import { Idea, Vote } from "../../../types";
+import { Idea } from "../../../types";
 import { useToward2050 } from "../../../hooks/Toward2050s/useToward2050s";
 import { useSuccessPillar } from "../../../hooks/SuccessPillars/useSuccessPillars";
 import { useImpact } from "../../../hooks/Impacts/useImpacts";
@@ -21,7 +21,6 @@ export function EditIdeaContent({
   comments,
   commentCount,
   userId,
-  handleVote,
   validateFields,
 }: {
   idea: Idea;
@@ -29,7 +28,6 @@ export function EditIdeaContent({
   buttons: ReactNode;
   onInputChange: (field: keyof Idea, value: Idea[keyof Idea]) => void;
   userId: string;
-  handleVote: (vote: Vote) => void;
   comments?: ReactNode;
   commentCount?: number;
   validateFields: (isValid: boolean) => void;
@@ -171,20 +169,8 @@ export function EditIdeaContent({
             (id) => id?.userId === userId && id?.voteStatus < 0
           )
         }
-        onUpVote={() => {
-          handleVote({
-            ideaId: idea.id,
-            userId: userId,
-            voteStatus: 1,
-          } as Vote);
-        }}
-        onDownVote={() => {
-          handleVote({
-            ideaId: idea.id,
-            userId: userId,
-            voteStatus: -1,
-          } as Vote);
-        }}
+        ideaId={idea.id}
+        userId={userId}
         showIdeaScore={isAdmin}
       />
       <SideBarInput
@@ -282,7 +268,7 @@ export function EditIdeaContent({
         subtitle="Type Of Innovation"
         type="select"
         content={idea.innovationTypeId ?? ""}
-        onChange={onInputChange}        
+        onChange={onInputChange}
         options={innovationTypes?.map((innovationTypeId) => ({
           value: innovationTypeId.id,
           label: innovationTypeId.name,

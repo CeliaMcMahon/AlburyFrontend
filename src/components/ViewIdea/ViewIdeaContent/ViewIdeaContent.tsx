@@ -10,7 +10,6 @@ import {
   Stage,
   SuccessPillar,
   Toward2050,
-  Vote,
 } from "../../../types";
 import { useToward2050 } from "../../../hooks/Toward2050s/useToward2050s";
 import { useSuccessPillar } from "../../../hooks/SuccessPillars/useSuccessPillars";
@@ -28,7 +27,6 @@ export function ViewIdeaContent({
   comments,
   commentCount,
   userId,
-  handleVote,
 }: {
   idea: Idea;
   buttons: ReactNode;
@@ -36,7 +34,6 @@ export function ViewIdeaContent({
   comments: ReactNode;
   commentCount?: number;
   userId: string;
-  handleVote: (vote: Vote) => void;
 }) {
   // Options for the Themes multi-select dropdown
   const { toward2050s } = useToward2050();
@@ -51,8 +48,10 @@ export function ViewIdeaContent({
 
   const { stages } = useStage();
 
-  const {username: approvalUsername, isLoading: approvalUsernameLoading} = useUsername(idea.approval?.userId ?? "");
-  const {username: postedUsername, isLoading: postedUsernameLoading} = useUsername(idea.userId ?? "");
+  const { username: approvalUsername, isLoading: approvalUsernameLoading } =
+    useUsername(idea.approval?.userId ?? "");
+  const { username: postedUsername, isLoading: postedUsernameLoading } =
+    useUsername(idea.userId ?? "");
 
   const { innovationTypes } = useInnovationType();
   const mainColumnContent = (
@@ -100,6 +99,8 @@ export function ViewIdeaContent({
       <IdeaVoteButtons
         upVotes={idea?.votes?.filter((id) => id?.voteStatus > 0).length ?? 0}
         downVotes={idea?.votes?.filter((id) => id?.voteStatus < 0).length ?? 0}
+        ideaId={idea.id}
+        userId={userId}
         readonlyButtons={false}
         ideaScore={idea?.innovationScore}
         hasUpvoted={
@@ -112,24 +113,13 @@ export function ViewIdeaContent({
             (id) => id?.userId === userId && id?.voteStatus < 0
           )
         }
-        onUpVote={() => {
-          handleVote({
-            ideaId: idea.id,
-            userId: userId,
-            voteStatus: 1,
-          } as Vote);
-        }}
-        onDownVote={() => {
-          handleVote({
-            ideaId: idea.id,
-            userId: userId,
-            voteStatus: -1,
-          } as Vote);
-        }}
         showIdeaScore={isAdmin}
       />
 
-      <SideBarElement content={postedUsernameLoading ? "-" : postedUsername} subtitle="Posted By " />
+      <SideBarElement
+        content={postedUsernameLoading ? "-" : postedUsername}
+        subtitle="Posted By "
+      />
       <SideBarElement
         content={new Date(idea?.createdDate)?.toLocaleDateString() ?? "-"}
         subtitle="Posted on"
@@ -241,7 +231,13 @@ export function ViewIdeaContent({
         hidden={!isAdmin}
       />
       <SideBarElement
-        content={idea.approval?.userId ? (approvalUsernameLoading ? "-" : approvalUsername) : "-"}
+        content={
+          idea.approval?.userId
+            ? approvalUsernameLoading
+              ? "-"
+              : approvalUsername
+            : "-"
+        }
         subtitle="Approved By"
         hidden={!isAdmin}
       />

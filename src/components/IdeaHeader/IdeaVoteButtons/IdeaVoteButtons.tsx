@@ -58,7 +58,7 @@ const IdeaVoteButtons = ({
             await voteOnIdea(ideaId, userId, 1);
           }}
           size="lg"
-          isDisabled={readonlyButtons}
+          isDisabled={readonlyButtons || isLoading}
           textSize="lg"
           icon={
             <div
@@ -81,7 +81,7 @@ const IdeaVoteButtons = ({
           }}
           size="lg"
           textSize="lg"
-          isDisabled={readonlyButtons}
+          isDisabled={readonlyButtons || isLoading}
           icon={
             <div
               className={

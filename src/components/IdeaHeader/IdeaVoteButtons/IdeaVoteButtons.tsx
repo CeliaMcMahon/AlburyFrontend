@@ -3,6 +3,17 @@ import { Lightbulb } from "lucide-react";
 import IconButton from "../../IconButton/IconButton";
 import { useSubmitVote } from "../../../hooks/Votes/useSubmitVote";
 
+/**
+ * Idea Header - contains the non-destructive actions a user can take while viewing an idea
+ *
+ * @param {number} upVotes - The amount of upVotes attached to the selected idea.
+ * @param {number} downVotes - The amount of downvotes attached to the selected idea.
+ * @param {number} ideaScore - The idea score attached to the selected idea.
+ * @param {boolean} hasUpvoted - Whether the user has previously upvoted the selected idea.
+ * @param {boolean} hasDownVoted - Whether the user has previously downvoted the selected idea.
+ * @param {function} onIdeaVote - Callback function to handle the idea vote action.
+ */
+
 const IdeaVoteButtons = ({
   upVotes,
   downVotes,

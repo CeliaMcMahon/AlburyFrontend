@@ -209,8 +209,8 @@ export default function ViewIdea({
                     showModal(
                       "Delete",
                       "Are you sure you wish to permanently delete this idea? Please note this action cannot be undone.",
-                      () => {
-                        deleteIdea(idea?.id ?? "");
+                      async () => {
+                        await deleteIdea(idea?.id ?? "");
                         navigate("/");
                       }
                     )

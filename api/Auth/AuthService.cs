@@ -2,7 +2,6 @@ using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Http;
 using Microsoft.IdentityModel.Tokens;
-using Newtonsoft.Json.Linq;
 
 namespace Albury.Auth
 {
@@ -15,14 +14,8 @@ namespace Albury.Auth
     public class AuthService : IAuthService
     {
         /// <summary>
-        /// The HTTP client used for HTTP calls.
-        /// </summary>
-        private readonly HttpClient _httpClient;
-
-        /// <summary>
         /// The metadata address used to retrieve OpenID Connect info.
         /// </summary>
-        private readonly string _metadataAddress = "https://login.microsoftonline.com/0542565e-7cf0-4c31-ad35-72deec83b26c/v2.0/.well-known/openid-configuration";
 
         /// <summary>
         /// The issuer of the token.
@@ -30,42 +23,15 @@ namespace Albury.Auth
         /// </summary>
         private readonly string _issuer = "https://login.microsoftonline.com/0542565e-7cf0-4c31-ad35-72deec83b26c/v2.0";
 
+        private readonly ISigningKeyService _signingKeyService;
+
         /// <summary>
         /// Initializes a new instance of the class.
         /// </summary>
         /// <param name="httpClient"></param>
-        public AuthService(HttpClient httpClient)
+        public AuthService(ISigningKeyService signingKeyService)
         {
-            _httpClient = httpClient;
-        }
-
-        /// <summary>
-        /// Asynchronously retrieves the signing keys from the OpenID Connect metadata endpoint.
-        /// These keys are used to validate JWT tokens.
-        /// </summary>
-        /// <returns>A collection of security keys used to validate tokens.</returns>
-        public async Task<IEnumerable<SecurityKey>> GetSigningKeysAsync()
-        {
-            try
-            {
-                var response = await _httpClient.GetAsync(_metadataAddress);
-                response.EnsureSuccessStatusCode();
-
-                var json = await response.Content.ReadAsStringAsync();
-                var jwksUri = JObject.Parse(json)["jwks_uri"].ToString();
-
-                var jwksResponse = await _httpClient.GetAsync(jwksUri);
-                jwksResponse.EnsureSuccessStatusCode();
-
-                var jwksJson = await jwksResponse.Content.ReadAsStringAsync();
-                var keys = new JsonWebKeySet(jwksJson).Keys;
-
-                return keys;
-            }
-            catch (Exception e)
-            {
-                throw new AuthException("Failed to get signing keys.", e);
-            }
+            _signingKeyService = signingKeyService;
         }
 
         /// <summary>
@@ -101,7 +67,7 @@ namespace Albury.Auth
                     ValidateIssuer = true,
                     ValidateAudience = false,
                     ValidIssuer = _issuer,
-                    IssuerSigningKeys = await GetSigningKeysAsync(),
+                    IssuerSigningKeys = await _signingKeyService.GetSigningKeysAsync(),
                     ClockSkew = TimeSpan.FromMinutes(60),
                     ValidAlgorithms = new[] { SecurityAlgorithms.RsaSha256 }
                 };

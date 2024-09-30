@@ -1,7 +1,6 @@
 import { ReactElement } from "react";
 import { Lightbulb } from "lucide-react";
 import IconButton from "../../IconButton/IconButton";
-import { useSubmitVote } from "../../../hooks/Votes/useSubmitVote";
 
 /**
  * Idea Header - contains the non-destructive actions a user can take while viewing an idea
@@ -123,7 +122,7 @@ const IdeaVoteButtons = ({
           <p className="w-[3ch] text-lg">{ideaScore}</p>
         </div>
       ) : (
-        <></>
+        <div className="w-[55px]"></div>
       )}
     </div>
   );

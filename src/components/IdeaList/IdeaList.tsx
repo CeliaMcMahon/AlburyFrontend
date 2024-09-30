@@ -1,4 +1,4 @@
-import { ComponentProps, useMemo, useState } from "react";
+import { ComponentProps, useEffect, useMemo, useState } from "react";
 import { useIdeas } from "../../hooks/Ideas/useIdeas";
 import IdeaCardSkeleton from "../IdeaCardSkeleton/IdeaCardSkeleton";
 import IdeaCard from "../IdeaCard/IdeaCard";
@@ -42,7 +42,7 @@ export function IdeaList({
   loadingSkeletonCount = 5,
 }: IdeaListProps) {
   const outerClassName = `flex flex-col gap-2 ${className ?? ""}`;
-  const { ideas, isLoading, isError } = useIdeas();
+  const { ideas, isLoading, isError, error } = useIdeas();
   const { stages } = useStage();
   const [sortOrder, setSortOrder] = useState<SortOrder>(SortOrder.Newest);
   const [showRejected, setShowRejected] = useState(false);
@@ -90,6 +90,16 @@ export function IdeaList({
     });
   }, [ideas, rejectedStage, showRejected, sortOrder]);
 
+  const handleOnClick = (id: string) => {
+    navigate(`/idea/${id}`);
+  };
+
+  useEffect(() => {
+    if (isError) {
+      navigate("/error/Idea_Loading");
+    }
+  }, [error, isError, navigate]);
+
   if (isLoading) {
     return (
       <div data-testid="loading-skeleton" className={outerClassName}>
@@ -99,15 +109,6 @@ export function IdeaList({
       </div>
     );
   }
-
-  if (isError) {
-    return <div>Error loading ideas</div>;
-  }
-
-  const handleOnClick = (id: string) => {
-    navigate(`/idea/${id}`);
-  };
-
   return (
     <div className={outerClassName}>
       <div className="flex flex-row justify-between">

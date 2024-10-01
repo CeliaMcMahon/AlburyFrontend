@@ -6,7 +6,7 @@ To reject an idea, you will need to be in "edit-mode". Click on the **Edit** but
 
 ## 2. Update the Stage
 
-To reject an idea, you need to set the **Current Stage** to **Duplicate - In action** or **Not aligned strategically** . 
+To reject an idea, you need to set the **Current Stage** to **Duplicate - In Action** or **Not Aligned Strategically** . 
 
 **NOTE:** To **delete** an idea and remove it completely from the database, see the instructions **Admin - Deleting an Idea**.
 

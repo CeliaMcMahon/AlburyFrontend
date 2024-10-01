@@ -18,8 +18,8 @@ interface IdeaListProps extends ComponentProps<"div"> {
  * The list of stage names that indicate an idea has been rejected.
  */
 const RejectedStageNames = [
-  "10. Duplicate - In action",
-  "11. Not aligned strategically",
+  "10. Duplicate - In Action",
+  "11. Not Aligned Strategically",
 ];
 
 /**

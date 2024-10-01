@@ -26,20 +26,20 @@ export function useDeleteComment(): UseDeleteCommentResult {
   const queryClient = useQueryClient(); // Initialize query client
   const { bearerToken: token } = useUser(); // Retrieve bearerToken
 
-  const { mutateAsync, isPending, isError, error, data } = useMutation<
-    Comment,
+  const { mutateAsync, isPending, isError, error } = useMutation<
+    void,
     Error,
     { ideaId: string; commentId: string; token: string }
   >({
     mutationFn: deleteCommentMutation,
-    onSuccess: (variables) => {
+    onSuccess: (_, input) => {
       // Invalidate the query for the specific idea to refresh it with the new data
-      queryClient.invalidateQueries({ queryKey: ["idea", variables.id] });
+      queryClient.invalidateQueries({ queryKey: ["idea", input.ideaId] });
     },
   });
 
   // Wrap mutate to include the token and submit comment
-  const deleteComment = (ideaId: string, commentId: string) => {
+  const deleteComment = async (ideaId: string, commentId: string) => {
     if (token) {
       mutateAsync({ ideaId, commentId, token }); // Package the arguments as a single object
     }
@@ -50,6 +50,5 @@ export function useDeleteComment(): UseDeleteCommentResult {
     isPending, // Indicates whether the comment is being submitted
     isError, // Indicates whether an error occurred during the mutation
     error, // Contains error details, if any
-    data, // Contains the result of the successful comment submission
   };
 }

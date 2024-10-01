@@ -1,0 +1,8 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "FUNCTIONS_WORKER_RUNTIME": "dotnet-isolated",
+    "COSMOS_ENDPOINT": "https://albury-db.documents.azure.com/",
+    "COSMOS_PRIMARY_KEY": "f5e7jFj5ZRbfNvJ9dGAyS47vVfjRu1t3ozYaoQRgJti1KCGogzjfm2LuZehUaqucSWO9eXrivBEvACDbaXefsw=="
+  }
+}

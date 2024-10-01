@@ -1,5 +1,3 @@
-import { Comment } from "../../../types";
-
 /**
  * Deletes a comment to the API with authorization.
  *
@@ -19,19 +17,17 @@ export const deleteComment = async ({
   ideaId: string;
   commentId: string;
   token: string;
-}): Promise<Comment> => {
+}): Promise<void> => {
   const response = await fetch(`/api/ideas/${ideaId}/comment/${commentId}`, {
     method: "delete",
     headers: {
       "Content-Type": "application/json",
       "x-Authorization": `Bearer ${token}`,
     },
+    body: JSON.stringify({ ideaId, commentId }),
   });
 
   if (!response.ok) {
     throw new Error("Failed to delete comment.");
   }
-
-  const json = await response.json();
-  return json;
 };

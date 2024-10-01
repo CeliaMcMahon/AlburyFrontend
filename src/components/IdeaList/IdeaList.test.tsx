@@ -126,12 +126,12 @@ const testIdeas = [
 const testStages = [
   {
     id: "20c29c8f-7e14-487b-bf96-837e0feb85ce",
-    name: "Not Progressing",
+    name: "10. Duplicate - In action",
     colour: "#FF9F9F",
   },
   {
     id: "6d129657-2a4c-473a-95cc-b44350d2863a",
-    name: "Unassigned",
+    name: "00. Not Specified",
     colour: "#EAEAEA",
   },
 ];

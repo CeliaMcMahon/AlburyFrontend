@@ -8,14 +8,18 @@ exports[`CommentComponent > matches snapshot 1`] = `
     <div
       class="flex items-center justify-start space-x-10"
     >
-      <a
-        class="underline"
+      <div
+        class="flex gap-5"
       >
-        Test User
-      </a>
-      <time>
-        1 year ago
-      </time>
+        <div
+          class="underline"
+        >
+          Test User
+        </div>
+        <time>
+          1 year ago
+        </time>
+      </div>
     </div>
     <div
       class="text-sm text-left break-words"

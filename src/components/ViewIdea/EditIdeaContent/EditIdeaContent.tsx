@@ -12,6 +12,7 @@ import { useStage } from "../../../hooks/Stages/useStages";
 import { useInnovationType } from "../../../hooks/InnovationType/useInnovationTypes";
 import { CapitaliseFirstLetter } from "../../../utils/StringUtils";
 import useUsername from "../../../hooks/Auth/useUsername";
+import { cleanStageName } from "../../../utils/StageNameCleaner";
 
 export function EditIdeaContent({
   idea,
@@ -260,7 +261,7 @@ export function EditIdeaContent({
         onChange={onInputChange}
         options={stages?.map((stage) => ({
           value: stage.id,
-          label: stage.name,
+          label: cleanStageName(stage.name),
         }))}
       />
       <SideBarInput

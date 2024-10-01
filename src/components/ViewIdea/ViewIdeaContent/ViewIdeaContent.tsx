@@ -19,6 +19,7 @@ import { useCluster } from "../../../hooks/Clusters/useClusters";
 import { useStage } from "../../../hooks/Stages/useStages";
 import { useInnovationType } from "../../../hooks/InnovationType/useInnovationTypes";
 import useUsername from "../../../hooks/Auth/useUsername";
+import { cleanStageName } from "../../../utils/StageNameCleaner";
 
 export function ViewIdeaContent({
   idea,
@@ -178,7 +179,7 @@ export function ViewIdeaContent({
       <SideBarElement
         content={
           idea?.stageId
-            ? idToString<Stage>(idea?.stageId, stages ?? [])?.name
+            ? cleanStageName(idToString<Stage>(idea.stageId, stages ?? [])?.name || "")
             : "-"
         }
         subtitle="Current Stage"

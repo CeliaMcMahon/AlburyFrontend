@@ -1,4 +1,4 @@
-import { ReactElement } from "react";
+import { ReactElement, useState } from "react";
 import TimeAgo from "timeago-react";
 
 import Text from "../../Typography/Text";
@@ -7,6 +7,7 @@ import useUser from "../../../hooks/Auth/useUser";
 import IconButton from "../../IconButton/IconButton";
 import { Trash2Icon } from "lucide-react";
 import { useDeleteComment } from "../../../hooks/Comments/useDeleteComment";
+import Modal from "../../Modal/Modal";
 
 /**
  * Commment Component
@@ -34,6 +35,7 @@ const Comment = ({
   const username = useUsername(userId);
   const { isAdmin } = useUser();
   const { deleteComment, isPending } = useDeleteComment();
+  const [showModal, setShowModal] = useState(false);
   return (
     <div key={id} className="box-border py-2">
       <div className="flex items-center justify-start space-x-10">
@@ -45,8 +47,8 @@ const Comment = ({
           <TimeAgo datetime={timePosted} />
           {isAdmin && (
             <IconButton
-              onClick={async () => {
-                await deleteComment(ideaId, id);
+              onClick={() => {
+                setShowModal(true);
               }}
               icon={<Trash2Icon />}
               size="sm"
@@ -62,6 +64,32 @@ const Comment = ({
       <div className="text-sm text-left break-words">
         <Text>{message}</Text>
       </div>
+      <Modal
+        header="Are you sure you want to delete this comment?"
+        body="This action cannot be undone."
+        buttons={[
+          {
+            onClick: () => {
+              setShowModal(false);
+            },
+            buttonColor: "bg-AlburyAqua",
+            buttonText: "No",
+            size: "sm",
+            textSize: "sm",
+          },
+          {
+            onClick: async () => {
+              await deleteComment(ideaId, id);
+              setShowModal(false);
+            },
+            buttonColor: "bg-AlburyCoral",
+            buttonText: "Yes",
+            size: "sm",
+            textSize: "sm",
+          },
+        ]}
+        showModal={showModal}
+      />
     </div>
   );
 };

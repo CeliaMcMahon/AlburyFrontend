@@ -21,7 +21,7 @@ const ViewError = ({ errorCode }: { errorCode?: string }): ReactElement => {
     <div className="flex flex-col lg:flex-row gap-10 justify-center lg:justify-start mt-10 mx-10 lg:mr-[10%]">
       <div className="flex flex-col gap-12 lg:max-w-[55%] ">
         <span className="text-5xl font-bold lg:text-7xl text-AlburyNavy">
-          {`We Couldn't Find Your Page! (${errorCode} Error)`}
+          We Couldn't Find Your Page!
         </span>
         {errorCode === "404" ? (
           <span className="lg:mr-[20%] text-2xl text-AlburyNavy">
@@ -41,6 +41,8 @@ const ViewError = ({ errorCode }: { errorCode?: string }): ReactElement => {
               homepage
             </a>
             .
+            <br/><br/>
+            {`Error Details: ${errorCode}`}
           </span>
         )}
       </div>

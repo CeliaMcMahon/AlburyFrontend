@@ -44,7 +44,6 @@ describe("ViewIdeaContent", () => {
           isAdmin={false}
           comments={<div>Comments Here</div>}
           commentCount={5}
-          handleVote={() => {}}
           userId=""
         />
       </QueryClientProvider>
@@ -64,7 +63,6 @@ describe("ViewIdeaContent", () => {
           isAdmin={true}
           comments={<div>Comments Here</div>}
           commentCount={5}
-          handleVote={() => {}}
           userId=""
         />
       </QueryClientProvider>
@@ -85,7 +83,6 @@ describe("ViewIdeaContent", () => {
           isAdmin={false}
           comments={<div>Comments Here</div>}
           commentCount={5}
-          handleVote={() => {}}
           userId=""
         />
       </QueryClientProvider>

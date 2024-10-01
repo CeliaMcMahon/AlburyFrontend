@@ -3,6 +3,10 @@ import TimeAgo from "timeago-react";
 
 import Text from "../../Typography/Text";
 import useUsername from "../../../hooks/Auth/useUsername";
+import useUser from "../../../hooks/Auth/useUser";
+import IconButton from "../../IconButton/IconButton";
+import { Trash2Icon } from "lucide-react";
+import { useDeleteComment } from "../../../hooks/Comments/useDeleteComment";
 
 /**
  * Commment Component
@@ -17,22 +21,43 @@ import useUsername from "../../../hooks/Auth/useUsername";
 const Comment = ({
   id,
   userId,
+  ideaId,
   timePosted,
   message,
 }: {
   id: string;
   userId: string;
+  ideaId: string;
   timePosted: Date;
   message: string;
 }): ReactElement => {
   const username = useUsername(userId);
+  const { isAdmin } = useUser();
+  const { deleteComment, isPending } = useDeleteComment();
   return (
     <div key={id} className="box-border py-2">
       <div className="flex items-center justify-start space-x-10">
-        <a className="underline">
-          {username.isLoading ? "-" : username.username}
-        </a>
-        <TimeAgo datetime={timePosted} />
+        <div className="flex gap-5">
+          <div className="underline">
+            {username.isLoading ? "-" : username.username}
+          </div>
+
+          <TimeAgo datetime={timePosted} />
+          {isAdmin && (
+            <IconButton
+              onClick={async () => {
+                await deleteComment(ideaId, id);
+              }}
+              icon={<Trash2Icon />}
+              size="sm"
+              tooltip="Delete comment"
+              className={`hover:opacity-100 opacity-35 ${
+                isPending ? "cursor-not-allowed" : ""
+              }`}
+              isDisabled={isPending}
+            />
+          )}
+        </div>
       </div>
       <div className="text-sm text-left break-words">
         <Text>{message}</Text>

@@ -2,13 +2,13 @@
 
 On the "Ideas" page, click the **"Submit Your Idea"** button which will redirect you to an idea submission form.
 
-![alt text](/2024-09-22_01h49_45.png)
+![alt text](/submitButton.png)
 
 ## 2. Enter your idea details ##
 
-Fill out the form, ensuring all required fields are completed.
+Fill out the form, ensuring all required fields are completed. Required fields are marked with a *
 
-![alt text](/2024-09-22_01h53_39.png)
+![alt text](/submitIdeaFields.png)
 
 The fields to be filled out are:
 1. **Requester** - The email address of the user submitting the idea. This will be pre-filled in and cannot be changed.
@@ -26,10 +26,10 @@ The fields to be filled out are:
 
 Once you have completed the form, click on the **"Submit"** button.
 
-![alt text](/2024-09-22_01h56_30.png)
+![alt text](/submitIdeaFilled.png)
 
-Click **"Yes"** in the popup to submit your idea and return to the home page.
+You will be returned to the **Ideas** page where a notification will pop up confirming that your idea has been submitted.
 
-![alt text](/2024-09-22_01h58_02.png)
+![alt text](/submitToastv2.png)
 
-**Note:** Your idea will not be visible on the home page until it has been approved.
+**Note:** Your idea will not be visible on the **Ideas** page until it has been approved.

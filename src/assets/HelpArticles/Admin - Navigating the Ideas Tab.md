@@ -20,7 +20,7 @@ Ideas can be sorted by the following criteria:
 
 **Highest Score** - The ideas with the highest innovation score.
 
-**Stage** - The ideas furthest along into implementation.
+**Stage** - The sequential progression of ideas, from the initial stage to the final stage.
 
 ### Viewing Rejected Ideas
 

@@ -6,6 +6,7 @@ import Text from "../Typography/Text";
 import { useStage } from "../../hooks/Stages/useStages";
 import useUser from "../../hooks/Auth/useUser";
 import { useNavigate } from "react-router-dom";
+import { Vote } from "../../types";
 
 /**
  * Props for the IdeaList component.
@@ -61,6 +62,11 @@ export function IdeaList({
     setSortOrder(event.target.value as SortOrder);
   };
 
+  const countVotes = (votes: Vote[] = []) =>
+    votes.filter((v) => v.voteStatus !== 0).length;
+  const countUpvotes = (votes: Vote[] = []) =>
+    votes.filter((v) => v.voteStatus === 1).length;
+
   const rejectedStages = useMemo(() => {
     if (!stages) return [];
     return stages.filter((stage) => RejectedStageNames.includes(stage.name));
@@ -94,8 +100,19 @@ export function IdeaList({
             new Date(a.createdDate).getTime() -
             new Date(b.createdDate).getTime()
           );
-        case SortOrder.MostVotes:
-          return (b?.votes?.length ?? 0) - (a?.votes?.length ?? 0);
+        case SortOrder.MostVotes: {
+          const totalVotesA = countVotes(a?.votes);
+          const totalVotesB = countVotes(b?.votes);
+
+          if (totalVotesB !== totalVotesA) {
+            return totalVotesB - totalVotesA; // Sort by total votes
+          } else {
+            // If total votes are tied, sort by upvotes
+            const upvotesA = countUpvotes(a?.votes);
+            const upvotesB = countUpvotes(b?.votes);
+            return upvotesB - upvotesA; // Sort by upvotes if votes are tied
+          }
+        }
         case SortOrder.HighestScore:
           return b.innovationScore - a.innovationScore;
         case SortOrder.Stage: {

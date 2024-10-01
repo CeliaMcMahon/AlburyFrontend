@@ -51,7 +51,6 @@ describe("EditIdeaContent", () => {
           comments={<div>Comment Section</div>}
           commentCount={3}
           userId={""}
-          handleVote={() => {}}
           validateFields={mockValidateFields}
         />
       </QueryClientProvider>
@@ -73,7 +72,6 @@ describe("EditIdeaContent", () => {
           isAdmin={true}
           buttons={mockButtons}
           onInputChange={mockOnInputChange}
-          handleVote={() => {}}
           userId={""}
           validateFields={mockValidateFields}
         />
@@ -96,7 +94,6 @@ describe("EditIdeaContent", () => {
           isAdmin={false}
           buttons={mockButtons}
           onInputChange={mockOnInputChange}
-          handleVote={() => {}}
           userId={""}
           validateFields={mockValidateFields}
         />
@@ -124,7 +121,6 @@ describe("EditIdeaContent", () => {
           comments={<div>Comment Section</div>}
           commentCount={3}
           userId={""}
-          handleVote={() => {}}
           validateFields={mockValidateFields}
         />
       </QueryClientProvider>
@@ -142,7 +138,6 @@ describe("EditIdeaContent", () => {
           isAdmin={true}
           buttons={mockButtons}
           onInputChange={mockOnInputChange}
-          handleVote={() => {}}
           userId={""}
           validateFields={mockValidateFields}
         />
@@ -165,7 +160,6 @@ describe("EditIdeaContent", () => {
           comments={<div>Comment Section</div>}
           commentCount={3}
           userId={""}
-          handleVote={() => {}}
           validateFields={mockValidateFields}
         />
       </QueryClientProvider>

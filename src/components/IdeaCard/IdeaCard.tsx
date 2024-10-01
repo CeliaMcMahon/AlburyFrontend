@@ -10,6 +10,7 @@ import Title from "../Typography/Title";
 import Text from "../Typography/Text";
 import { CapitaliseFirstLetter, idToString } from "../../utils/StringUtils";
 import { Stage } from "../../types";
+import { cleanStageName } from "../../utils/StageNameCleaner";
 
 /**
  * Idea List Item, Displays an idea for use in a List.
@@ -110,7 +111,7 @@ export function IdeaCard({
           {isAdmin && stage && (
             <div className="flex items-center justify-start gap-2 font-bold mt-2 lg:mt-0 lg:ml-4">
               <BarChart />
-              {stage.name} {/* Display the stage name */}
+              {cleanStageName(stage.name)} {/* Display the stage name */}
             </div>
           )}
         </div>

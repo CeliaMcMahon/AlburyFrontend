@@ -15,6 +15,7 @@ import Modal from "../../Modal/Modal";
  *
  * @param {string} id - The identifier of the comment itself. Used to stablize the list.
  * @param {string} userId - The user Id of the person posting the comment.
+ * @param {string} ideaId - The idea Id that the comment is associated with.
  * @param {Date} timePosted - The timestamp at which the message was posted.
  * @param {string} message - The main content of the comment.
  */

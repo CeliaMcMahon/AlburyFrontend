@@ -10,10 +10,10 @@ To reject an idea, you need to set the **Current Stage** to **Duplicate - In Act
 
 **NOTE:** To **delete** an idea and remove it completely from the database, see the instructions **Admin - Deleting an Idea**.
 
-![alt text](/rejectIdea.png)
+![alt text](/editStage.png)
 
 ## 3. Save All Changes
 
 Click on the Save button to save your changes. This will update the idea stage and keep the idea in the database, but remove it from the ideas list for all non-admin users.
 
-![alt text](/2024-09-23_18h28_02-1.png)
+![alt text](/saveIdea.png)

@@ -69,7 +69,7 @@ exports[`SubmitAnIdeaForm > matches the snapshot 1`] = `
               class="css-hlgwow"
             >
               <div
-                class="css-1jqq78o-placeholder"
+                class="css-13rtw1x-placeholder"
                 id="react-select-10-placeholder"
               >
                 Not specified
@@ -166,7 +166,7 @@ exports[`SubmitAnIdeaForm > matches the snapshot 1`] = `
                 class="css-hlgwow"
               >
                 <div
-                  class="css-1jqq78o-placeholder"
+                  class="css-13rtw1x-placeholder"
                   id="react-select-11-placeholder"
                 >
                   Choose all applicable options...
@@ -264,7 +264,7 @@ exports[`SubmitAnIdeaForm > matches the snapshot 1`] = `
                 class="css-hlgwow"
               >
                 <div
-                  class="css-1jqq78o-placeholder"
+                  class="css-13rtw1x-placeholder"
                   id="react-select-12-placeholder"
                 >
                   Choose all applicable options...
@@ -362,7 +362,7 @@ exports[`SubmitAnIdeaForm > matches the snapshot 1`] = `
                 class="css-hlgwow"
               >
                 <div
-                  class="css-1jqq78o-placeholder"
+                  class="css-13rtw1x-placeholder"
                   id="react-select-13-placeholder"
                 >
                   Choose all applicable options...

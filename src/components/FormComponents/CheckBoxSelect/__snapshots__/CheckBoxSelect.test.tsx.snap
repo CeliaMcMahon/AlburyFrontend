@@ -24,7 +24,7 @@ exports[`CheckBoxSelect > matches snapshot 1`] = `
         class="css-hlgwow"
       >
         <div
-          class="css-1jqq78o-placeholder"
+          class="css-13rtw1x-placeholder"
           id="react-select-8-placeholder"
         >
           Choose all applicable options...

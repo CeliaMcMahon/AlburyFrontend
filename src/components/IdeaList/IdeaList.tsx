@@ -47,10 +47,19 @@ export function IdeaList({
   const outerClassName = `flex flex-col gap-2 ${className ?? ""}`;
   const { ideas, isLoading, isError, error } = useIdeas();
   const { stages } = useStage();
-  const [sortOrder, setSortOrder] = useState<SortOrder>(SortOrder.Newest);
+  const [sortOrder, setSortOrder] = useState<SortOrder>( //default sort order from local storage
+    (localStorage.getItem("ideaListSortOrder") as SortOrder) || SortOrder.Newest
+  );
   const [showRejected, setShowRejected] = useState(false);
   const navigate = useNavigate();
   const { isAdmin } = useUser();
+
+  const handleSortChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
+    //set local storage
+    localStorage.setItem("ideaListSortOrder", event.target.value);
+
+    setSortOrder(event.target.value as SortOrder);
+  };
 
   const rejectedStages = useMemo(() => {
     if (!stages) return [];
@@ -143,7 +152,8 @@ export function IdeaList({
         </div>
         <select
           className="text-black p-2 md:w-[260px] w-[150px] border border-black"
-          onChange={(e) => setSortOrder(e.target.value as SortOrder)}
+          onChange={(e) => handleSortChange(e)}
+          value={sortOrder}
         >
           <option className="text-inherit" value={SortOrder.Newest}>
             Newest

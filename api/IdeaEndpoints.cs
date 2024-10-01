@@ -6,6 +6,7 @@ using MediatR;
 using Albury.Extensions;
 using Albury.Ideas.Commands;
 using Albury.Auth;
+using Albury.Comments.Commands;
 
 namespace Albury.Function;
 
@@ -170,6 +171,42 @@ public class IdeaEndpoints
 
         var result = await _sender.Send(command);
         return new OkObjectResult(result);
+    }
+
+    /// <summary>
+    /// Function to handle requests for deleting a comment on an idea.
+    /// </summary>
+    /// <param name="req">The HTTP request object.</param>
+    /// <param name="ideaId">The ID of the idea associated with the comment.</param>
+    /// <param name="commentId">The ID of the comment to delete.</param>
+    /// <returns>Result of processing the delete request.</returns>
+    [Function("deleteCommentOnIdea")]
+    public async Task<IActionResult> DeleteCommentOnIdea(
+        [HttpTrigger(AuthorizationLevel.Anonymous, "delete", Route = "ideas/{ideaId:guid}/comment/{commentId:guid}")] HttpRequest req,
+        Guid ideaId,
+        Guid commentId)
+    {
+        var token = _authService.GetToken(req);
+        var principal = await _authService.ValidateTokenAsync(token);
+
+        // Ensure the user has proper permissions (expand to check ownership if needed)
+        if (!_authService.IsAdmin(principal))
+        {
+            return new UnauthorizedResult();
+        }
+
+        // Create and send the DeleteCommentOnIdeaCommand
+        var command = new DeleteCommentOnIdeaCommand(ideaId, commentId);
+        var success = await _sender.Send(command);
+
+        if (success)
+        {
+            return new NoContentResult(); // 204 No Content if successfully deleted
+        }
+        else
+        {
+            return new NotFoundResult(); // 404 Not Found if the comment does not exist
+        }
     }
 
     /// <summary>

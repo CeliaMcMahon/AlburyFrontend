@@ -21,11 +21,13 @@ vi.mock("timeago-react", () => ({
 const dummyComment: {
   id: string;
   userId: string;
+  ideaId: string;
   timePosted: Date;
   message: string;
 } = {
   id: "test_id",
   userId: "test-user-id",
+  ideaId: "test-idea-id",
   timePosted: new Date("2022-01-01T00:00:00Z"), // Fixed date
   message: "Test Message",
 };

@@ -65,8 +65,8 @@ const Comment = ({
         <Text>{message}</Text>
       </div>
       <Modal
-        header="Are you sure you want to delete this comment?"
-        body="This action cannot be undone."
+        header="Delete"
+        body="Are you sure you wish to permanently delete this comment? Please note this action cannot be undone."
         buttons={[
           {
             onClick: () => {

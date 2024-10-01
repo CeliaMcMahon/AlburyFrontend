@@ -15,9 +15,12 @@ interface IdeaListProps extends ComponentProps<"div"> {
 }
 
 /**
- * The name of the stage that indicates an idea has been rejected.
+ * The list of stage names that indicate an idea has been rejected.
  */
-const RejectedStageName = "Not Progressing";
+const RejectedStageNames = [
+  "10. Duplicate - In Action",
+  "11. Not Aligned Strategically",
+];
 
 /**
  * Sorting options for the idea list.
@@ -29,23 +32,6 @@ enum SortOrder {
   HighestScore = "HighestScore",
   Stage = "Stage",
 }
-
-/**
- * The order of stages in the system.
- */
-const stageOrderMap: { [key: string]: number } = {
-  Unassigned: 0,
-  "Pending Panel": 1,
-  "Scheduled for Panel": 2,
-  "Ideas Nursery – Grow and Nurture": 3,
-  "Scoping Stage": 4,
-  Development: 5,
-  "Testing and Validation": 6,
-  Launch: 7,
-  "PIR – Benefits Realisation": 8,
-  Completed: 9,
-  "Not Progressing": 10,
-};
 
 /**
  * Display a list of IdeaCards for each idea in the system with controls for sorting and showing / hiding rejected ideas.
@@ -75,21 +61,25 @@ export function IdeaList({
     setSortOrder(event.target.value as SortOrder);
   };
 
-  const rejectedStage = useMemo(() => {
-    if (!stages) return null;
-    return stages.find((stage) => stage.name === RejectedStageName);
+  const rejectedStages = useMemo(() => {
+    if (!stages) return [];
+    return stages.filter((stage) => RejectedStageNames.includes(stage.name));
   }, [stages]);
 
+  // Use `rejectedStages` to check for rejection
+  const isRejected = (ideaStageId: string) => {
+    return rejectedStages.some((stage) => stage.id === ideaStageId);
+  };
+
   const sortedIdeas = useMemo(() => {
-    if (!ideas || !rejectedStage) return [];
+    if (!ideas || !isRejected) return [];
 
     const filteredIdeas = isAdmin
       ? showRejected
-        ? ideas //Admin can see all ideas if showRejected is true
-        : ideas.filter((idea) => idea.stageId !== rejectedStage?.id) // Admin filters out rejected ideas
+        ? ideas // Admin can see all ideas if showRejected is true
+        : ideas.filter((idea) => !isRejected(idea.stageId)) // Admin filters out rejected ideas
       : ideas.filter(
-          (idea) =>
-            idea.stageId !== rejectedStage?.id && idea.approval?.isApproved
+          (idea) => !isRejected(idea.stageId) && idea.approval?.isApproved
         ); // Non-admin filters out rejected and not approved
 
     return filteredIdeas.sort((a, b) => {
@@ -114,16 +104,13 @@ export function IdeaList({
           const stageB =
             stages?.find((stage) => stage.id === b.stageId)?.name ?? "";
 
-          const stageAIndex = stageOrderMap[stageA] ?? Infinity; // Fallback to Infinity if the stage is not found
-          const stageBIndex = stageOrderMap[stageB] ?? Infinity;
-
-          return stageAIndex - stageBIndex;
+          return stageA.localeCompare(stageB);
         }
         default:
           return 0;
       }
     });
-  }, [ideas, rejectedStage, showRejected, sortOrder]);
+  }, [ideas, isRejected, showRejected, sortOrder]);
 
   const handleOnClick = (id: string) => {
     navigate(`/idea/${id}`);

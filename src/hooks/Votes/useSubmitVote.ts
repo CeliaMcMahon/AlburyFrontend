@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { submitVote } from "./mutations/submitVote";
 import { Vote } from "../../types";
 import useUser from "../Auth/useUser";
+import { useEffect, useState } from "react";
 
 interface UseSubmitVoteResult {
   // Function to trigger the vote mutation, accepts ideaId, userId, and voteStatus as arguments.
@@ -28,7 +29,16 @@ interface UseSubmitVoteResult {
  */
 export function useSubmitVote(): UseSubmitVoteResult {
   const queryClient = useQueryClient(); // Initialize query client
-  const { bearerToken: token } = useUser(); // Retrieve bearerToken
+  const { getToken } = useUser(); // Retrieve bearerToken
+  const [token, setToken] = useState<string | undefined>(undefined);
+
+  useEffect(() => {
+    const fetchToken = async () => {
+      const newToken = await getToken();
+      setToken(newToken);
+    };
+    fetchToken();
+  }, [getToken, token]);
 
   const { mutateAsync, isPending, isError, error, data } = useMutation<
     Vote,

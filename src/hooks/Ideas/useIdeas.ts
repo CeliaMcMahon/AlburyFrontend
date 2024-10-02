@@ -1,6 +1,6 @@
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { fetchIdeasQuery } from "./queries/fetchIdeasQuery";
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Idea } from "../../types";
 import useUser from "../Auth/useUser";
 
@@ -29,7 +29,16 @@ interface UseIdeasResult {
  */
 export function useIdeas(): UseIdeasResult {
   // Retrieve token using useUser custom hook
-  const { bearerToken: token } = useUser(); // Retrieve bearerToken
+  const { getToken } = useUser(); // Retrieve bearerToken
+  const [token, setToken] = useState<string | undefined>(undefined);
+
+  useEffect(() => {
+    const fetchToken = async () => {
+      const newToken = await getToken();
+      setToken(newToken);
+    };
+    fetchToken();
+  }, [getToken, token]);
 
   const {
     data,

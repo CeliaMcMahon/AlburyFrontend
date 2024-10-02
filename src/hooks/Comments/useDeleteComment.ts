@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { deleteComment as deleteCommentMutation } from "./mutations/deleteComment";
 import { Comment } from "../../types";
 import useUser from "../Auth/useUser";
+import { useEffect, useState } from "react";
 
 interface UseDeleteCommentResult {
   // Function to trigger the comment mutation, accepts ideaId, userId and content as arguments.
@@ -24,7 +25,16 @@ interface UseDeleteCommentResult {
  */
 export function useDeleteComment(): UseDeleteCommentResult {
   const queryClient = useQueryClient(); // Initialize query client
-  const { bearerToken: token } = useUser(); // Retrieve bearerToken
+  const [token, setToken] = useState<string | undefined>(undefined);
+  const { getToken } = useUser();
+
+  useEffect(() => {
+    const fetchToken = async () => {
+      const newToken = await getToken();
+      setToken(newToken);
+    };
+    fetchToken();
+  }, [getToken, token]);
 
   const { mutateAsync, isPending, isError, error } = useMutation<
     void,

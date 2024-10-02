@@ -13,9 +13,6 @@ vi.mock("../../../utils/Toast", () => ({
 }));
 
 // Mocking hooks
-vi.mock("../../../hooks/Auth/useUser", () => ({
-  default: () => ({ user: { username: "testuser", id: "user-123" }, isAdmin: false }),
-}));
 
 vi.mock("../../../hooks/Auth/useAllUsers", () => ({
   default: () => ({ users: [], isLoading: false }),

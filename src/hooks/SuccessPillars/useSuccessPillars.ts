@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { SuccessPillar } from "../../types";
 import { fetchSuccessPillarQuery } from "./queries/fetchSuccessPillarsQuery";
 import useUser from "../Auth/useUser";
+import { useEffect, useState } from "react";
 
 interface UseSuccessPillarResult {
   // Array of fetched SuccessPillar documents, or undefined if not yet loaded.
@@ -20,7 +21,16 @@ interface UseSuccessPillarResult {
  */
 export function useSuccessPillar(): UseSuccessPillarResult {
   // Retrieve token using useUser custom hook
-  const { bearerToken: token } = useUser(); // Retrieve bearerToken
+  const { getToken } = useUser(); // Retrieve bearerToken
+  const [token, setToken] = useState<string | undefined>(undefined);
+
+  useEffect(() => {
+    const fetchToken = async () => {
+      const newToken = await getToken();
+      setToken(newToken);
+    };
+    fetchToken();
+  }, [getToken, token]);
 
   const {
     data: successPillars,

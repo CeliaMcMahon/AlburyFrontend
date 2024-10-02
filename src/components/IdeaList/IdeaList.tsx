@@ -127,7 +127,7 @@ export function IdeaList({
           return 0;
       }
     });
-  }, [ideas, isRejected, showRejected, sortOrder]);
+  }, [ideas, isAdmin, isRejected, showRejected, sortOrder]);
 
   const handleOnClick = (id: string) => {
     navigate(`/idea/${id}`);

@@ -3,6 +3,7 @@ import { createIdeaMutation } from "./mutations/createIdeaMutation";
 import { Idea } from "../../types";
 import useUser from "../Auth/useUser";
 import { showSuccessToast } from "../../utils/Toast";
+import { useEffect, useState } from "react";
 
 interface UseCreateIdeaResult {
   // Function to trigger the idea mutation, accepts ideaId, userId, content and createdAt as arguments.
@@ -34,7 +35,16 @@ export interface CreateIdeaInput {
  */
 export function useCreateIdea(): UseCreateIdeaResult {
   const queryClient = useQueryClient(); // Initialize query client
-  const { bearerToken: token } = useUser(); // Retrieve bearerToken
+  const { getToken } = useUser(); // Retrieve bearerToken
+  const [token, setToken] = useState<string | undefined>(undefined);
+
+  useEffect(() => {
+    const fetchToken = async () => {
+      const newToken = await getToken();
+      setToken(newToken);
+    };
+    fetchToken();
+  }, [getToken, token]);
 
   const { mutateAsync, isPending, isError, error } = useMutation<
     Idea,

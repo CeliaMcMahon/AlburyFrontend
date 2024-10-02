@@ -4,7 +4,7 @@
     "apiRuntime": "dotnet-isolated:8.0"
   },
   "navigationFallback": {
-    "rewrite": "index.html",
+    "rewrite": "/index.html",
     "exclude": ["*.{svg,png,jpg,gif}","*.{css,scss}","*.js"]
   }
 }

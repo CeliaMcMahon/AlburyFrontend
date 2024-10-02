@@ -1,13 +1,12 @@
 import { AccountInfo, InteractionRequiredAuthError } from "@azure/msal-browser";
 import { useMsal } from "@azure/msal-react";
-import { useEffect, useState } from "react";
 
 interface UseUserResult {
   user: AccountInfo | undefined;
   userId: string | undefined;
   isAdmin: boolean | undefined;
   name: string | undefined;
-  bearerToken: string | undefined;
+  getToken: () => Promise<string | undefined>;
   isLoading: boolean;
 }
 
@@ -17,7 +16,6 @@ interface UseUserResult {
  */
 export default function useUser(): UseUserResult {
   const { accounts, instance } = useMsal();
-  const [bearerToken, setBearerToken] = useState<string | undefined>(undefined);
   const user = accounts[0];
   const name = user?.name;
   const userId = user?.localAccountId;
@@ -25,27 +23,23 @@ export default function useUser(): UseUserResult {
     user?.idTokenClaims?.roles?.includes("Innovation.Admin") ?? false;
   const isLoading = !user;
 
-  useEffect(() => {
-    async function acquireToken() {
-      if (!user) return;
+  async function getToken(): Promise<string | undefined> {
+    if (!user) return;
 
-      const tokenRequest = {
-        scopes: ["User.Read", "openid", "profile"],
-        account: user,
-      };
+    const tokenRequest = {
+      scopes: ["User.Read", "openid", "profile"],
+      account: user,
+    };
 
-      try {
-        const response = await instance.acquireTokenSilent(tokenRequest);
-        setBearerToken(response.idToken);
-      } catch (error) {
-        if (error instanceof InteractionRequiredAuthError) {
-          await instance.acquireTokenRedirect(tokenRequest);
-        }
+    try {
+      const response = await instance.acquireTokenSilent(tokenRequest);
+      return response.idToken;
+    } catch (error) {
+      if (error instanceof InteractionRequiredAuthError) {
+        await instance.acquireTokenRedirect(tokenRequest);
       }
     }
+  }
 
-    acquireToken();
-  }, [instance, user]);
-
-  return { user, userId, isAdmin, name, bearerToken, isLoading };
+  return { user, userId, isAdmin, name, isLoading, getToken };
 }

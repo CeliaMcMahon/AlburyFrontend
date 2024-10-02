@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { InnovationType } from "../../types";
 import { fetchInnovationTypeQuery } from "./queries/fetchInnovationTypesQuery";
 import useUser from "../Auth/useUser";
+import { useEffect, useState } from "react";
 
 interface UseInnovationTypeResult {
   // Array of fetched InnovationType documents, or undefined if not yet loaded.
@@ -20,7 +21,16 @@ interface UseInnovationTypeResult {
  */
 export function useInnovationType(): UseInnovationTypeResult {
   // Retrieve token using useUser custom hook
-  const { bearerToken: token } = useUser(); // Retrieve bearerToken
+  const { getToken } = useUser(); // Retrieve bearerToken
+  const [token, setToken] = useState<string | undefined>(undefined);
+
+  useEffect(() => {
+    const fetchToken = async () => {
+      const newToken = await getToken();
+      setToken(newToken);
+    };
+    fetchToken();
+  }, [getToken, token]);
 
   const {
     data: innovationTypes,

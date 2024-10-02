@@ -231,7 +231,7 @@ exports[`EditIdeaContent > matches the snapshot 1`] = `
         >
           Posted on
         </div>
-        01/10/2024
+        10/2/2024
       </div>
       <div
         class="flex flex-col gap-1"
@@ -642,7 +642,7 @@ exports[`EditIdeaContent > matches the snapshot 1`] = `
         >
           Approval Date
         </div>
-        01/10/2024
+        10/2/2024
       </div>
     </div>
   </div>

@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { deleteIdeaMutation } from "./mutations/deleteIdea";
 import useUser from "../Auth/useUser";
+import { useEffect, useState } from "react";
 
 /**
  * Custom hook for deleting an idea.
@@ -8,7 +9,16 @@ import useUser from "../Auth/useUser";
  */
 export function useDeleteIdea() {
   const queryClient = useQueryClient(); // Initialize query client
-  const { bearerToken: token } = useUser(); // Retrieve bearer token
+  const { getToken } = useUser(); // Retrieve bearerToken
+  const [token, setToken] = useState<string | undefined>(undefined);
+
+  useEffect(() => {
+    const fetchToken = async () => {
+      const newToken = await getToken();
+      setToken(newToken);
+    };
+    fetchToken();
+  }, [getToken, token]);
 
   const { mutateAsync, isPending, isError, error, data } = useMutation<
     boolean, // The mutation resolves to a boolean indicating success

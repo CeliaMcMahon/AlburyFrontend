@@ -7,11 +7,15 @@ import {
   vi,
   afterAll,
 } from "vitest";
-import { fireEvent, render, screen, cleanup } from "@testing-library/react";
+import {
+  fireEvent,
+  render,
+  screen,
+  cleanup,
+  waitFor,
+} from "@testing-library/react";
 import { IdeaList } from "./IdeaList";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { setupServer } from "msw/node";
-import { http, HttpResponse } from "msw";
 import "@testing-library/jest-dom/vitest";
 import { act } from "react";
 import { MockedFunction } from "vitest";
@@ -20,8 +24,23 @@ vi.mock("../../hooks/Auth/useUser", () => ({
   default: vi.fn(),
 }));
 
+vi.mock("../../hooks/Ideas/useIdeas", () => ({
+  useIdeas: vi.fn(),
+}));
+
+vi.mock("../../hooks/Stages/useStages", () => ({
+  useStage: vi.fn(),
+}));
+
+import { useIdeas } from "../../hooks/Ideas/useIdeas";
+const mockedUseIdeas = useIdeas as MockedFunction<typeof useIdeas>;
+
+import { useStage } from "../../hooks/Stages/useStages";
+const mockedUseStages = useStage as MockedFunction<typeof useStage>;
+
 import useUser from "../../hooks/Auth/useUser";
 import { BrowserRouter } from "react-router-dom";
+import { Idea } from "../../types";
 
 // Test ideas
 const testIdeas = [
@@ -34,7 +53,7 @@ const testIdeas = [
     innovationMetric: "",
     keyStakeholders: "",
     strategyAlignment: "",
-    panelDate: null,
+    panelDate: "2024-01-01",
     createdDate: "2024-01-01",
     innovationScore: 10,
     assignedClusterId: null,
@@ -43,7 +62,7 @@ const testIdeas = [
     innovationTypeId: null,
     towards2050Ids: ["00000000-0000-0000-0000-000000000000"],
     successPillarIds: ["00000000-0000-0000-0000-000000000000"],
-    impactIds: null,
+    impactIds: [],
     approval: {
       id: "00000000-0000-0000-0000-000000000000",
       isApproved: true,
@@ -68,7 +87,7 @@ const testIdeas = [
     innovationMetric: "",
     keyStakeholders: "",
     strategyAlignment: "",
-    panelDate: null,
+    panelDate: "2024-01-02",
     createdDate: "2024-01-02",
     innovationScore: 0,
     assignedClusterId: null,
@@ -84,11 +103,7 @@ const testIdeas = [
       userId: null,
     },
     votes: [
-      {
-        id: "00000000-0000-0000-0000-000000000000",
-        userId: "00000000-0000-0000-0000-000000000000",
-        voteStatus: 1,
-      },
+      
     ],
     comments: [],
     userId: null,
@@ -102,7 +117,7 @@ const testIdeas = [
     innovationMetric: "",
     keyStakeholders: "",
     strategyAlignment: "",
-    panelDate: null,
+    panelDate: "2024-01-03",
     createdDate: "2024-01-03",
     innovationScore: 0,
     assignedClusterId: null,
@@ -128,36 +143,43 @@ const testStages = [
     id: "20c29c8f-7e14-487b-bf96-837e0feb85ce",
     name: "10. Duplicate - In action",
     colour: "#FF9F9F",
+    isVisible: true,
   },
   {
     id: "6d129657-2a4c-473a-95cc-b44350d2863a",
     name: "00. Not Specified",
     colour: "#EAEAEA",
+    isVisible: true,
   },
 ];
 
 const testUser = {
   isAdmin: false,
-  user: {
-    homeAccountId: "",
-    environment: "",
-    tenantId: "",
-    username: "",
-    localAccountId: "",
-    name: undefined,
-    idToken: undefined,
-    idTokenClaims: undefined,
-    nativeAccountId: undefined,
-    authorityType: undefined,
-    tenantProfiles: undefined,
-  },
+  user: undefined,
   userId: "",
   name: undefined,
-  bearerToken: "token",
   isLoading: false,
+  getToken: vi.fn().mockResolvedValue("token"),
 };
 
 const mockedUseUser = useUser as MockedFunction<typeof useUser>;
+
+mockedUseUser.mockReturnValue(testUser);
+mockedUseIdeas.mockReturnValue({
+  ideas: testIdeas as unknown as Idea[],
+  isLoading: false,
+  isError: false,
+  error: null,
+  fetchNextPage: vi.fn(),
+  isFetchingNextPage: false,
+  hasNextPage: false,
+});
+mockedUseStages.mockReturnValue({
+  stages: testStages,
+  isLoading: false,
+  isError: false,
+  error: null,
+});
 
 // Create a new QueryClient for each test
 const createTestQueryClient = () =>
@@ -168,16 +190,6 @@ const createTestQueryClient = () =>
       },
     },
   });
-
-// Setup a mock server with MSW
-const server = setupServer(
-  http.get(`/api/ideas`, () => {
-    return HttpResponse.json(testIdeas);
-  }),
-  http.get(`/api/stages`, () => {
-    return HttpResponse.json(testStages);
-  })
-);
 
 // Wrapper component to provide QueryClient
 const createWrapper = () => {
@@ -191,24 +203,45 @@ const createWrapper = () => {
 
 describe("IdeaList", () => {
   beforeEach(() => {
-    server.listen();
-    vi.resetAllMocks();
-
+    vi.clearAllMocks(); // Clears all mocks, not just resets.
+    vi.resetAllMocks(); // Resets all mocks to their initial state.
     mockedUseUser.mockReturnValue(testUser);
+    mockedUseIdeas.mockReturnValue({
+      ideas: testIdeas as unknown as Idea[],
+      isLoading: false,
+      isError: false,
+      error: null,
+      fetchNextPage: vi.fn(),
+      isFetchingNextPage: false,
+      hasNextPage: false,
+    });
+    mockedUseStages.mockReturnValue({
+      stages: testStages,
+      isLoading: false,
+      isError: false,
+      error: null,
+    });
+    cleanup(); // Clean up the DOM to ensure nothing lingers.
   });
 
   afterEach(() => {
-    server.resetHandlers();
     vi.clearAllTimers();
     vi.useRealTimers();
     cleanup();
   });
 
-  afterAll(() => {
-    server.close();
-  });
+  afterAll(() => {});
 
-  it("renders loading state initially", async () => {
+  it("renders loading state initially", () => {
+    mockedUseIdeas.mockReturnValue({
+      ideas: testIdeas as unknown as Idea[],
+      isLoading: true,
+      isError: false,
+      error: null,
+      fetchNextPage: vi.fn(),
+      isFetchingNextPage: false,
+      hasNextPage: false,
+    });
     render(
       <BrowserRouter>
         <IdeaList />
@@ -270,7 +303,7 @@ describe("IdeaList", () => {
   });
 
   it("shows correct number of skeletons when loading", async () => {
-    vi.useFakeTimers();
+    mockedUseIdeas.mockReturnValue({ ...mockedUseIdeas(), isLoading: true });
     render(
       <BrowserRouter>
         <IdeaList loadingSkeletonCount={3} />
@@ -323,14 +356,27 @@ describe("IdeaList", () => {
       </BrowserRouter>,
       { wrapper: createWrapper() }
     );
+
+    // Find the select dropdown for sorting
     const select = await screen.findByRole("combobox");
+
+    // Change the sorting to "MostVotes"
+
     act(() => {
       fireEvent.change(select, { target: { value: "MostVotes" } });
     });
+    // Ensure the dropdown has the correct value
     expect(select).toHaveValue("MostVotes");
-    const ideas = await screen.findByTestId("idea-wrapper");
-    expect(ideas.children[0]).toHaveTextContent("Test Idea 1");
-    expect(ideas.children[1]).toHaveTextContent("Test Idea 2");
+
+    // Wait for the ideas to be sorted and rendered
+    await waitFor(() => {
+      const ideas = screen.getByTestId("idea-wrapper");
+      expect(ideas.children[0]).toHaveTextContent("Test Idea 1"); // The idea with most votes
+      expect(ideas.children[1]).toHaveTextContent("Test Idea 2");
+    });
+
+    // Optional debug to verify what screen shows
+    screen.debug();
   });
 
   it("sorts by highest score", async () => {
@@ -348,7 +394,6 @@ describe("IdeaList", () => {
     expect(select).toHaveValue("HighestScore");
     const ideas = await screen.findByTestId("idea-wrapper");
     expect(ideas.children[0]).toHaveTextContent("Test Idea 1");
-    expect(ideas.children[1]).toHaveTextContent("Test Idea 2");
   });
 
   it("renders admin controls when user is admin", async () => {

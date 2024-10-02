@@ -26,6 +26,7 @@ interface UseAllUsersResult {
 export default function useAllUsers(): UseAllUsersResult {
   const { token, isLoading: graphTokenLoading } = useGraphToken(); // Fetch the Graph API token using useGraphToken hook
 
+  console.log(token);
   const {
     data: users,
     isLoading,

@@ -31,9 +31,7 @@ exports[`SubmitAnIdeaForm > matches the snapshot 1`] = `
         class="h-13 mt-1 block w-full p-2 border border-gray-300 rounded-md bg-gray-200"
         id="email"
         style="pointer-events: none; user-select: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"
-      >
-        testuser
-      </div>
+      />
     </div>
     <div
       class="grid grid-cols-1 gap-6 mb-4 sm:grid-cols-2"

@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { updateIdeaMutation } from "./mutations/updateIdea";
 import { Idea } from "../../types";
 import useUser from "../Auth/useUser";
+import { useEffect, useState } from "react";
 
 /**
  * Custom hook for updating an idea.
@@ -9,7 +10,16 @@ import useUser from "../Auth/useUser";
  */
 export function useUpdateIdea() {
   const queryClient = useQueryClient();
-  const { bearerToken: token } = useUser(); // Retrieve bearerToken
+  const { getToken } = useUser(); // Retrieve bearerToken
+  const [token, setToken] = useState<string | undefined>(undefined);
+
+  useEffect(() => {
+    const fetchToken = async () => {
+      const newToken = await getToken();
+      setToken(newToken);
+    };
+    fetchToken();
+  }, [getToken, token]);
 
   const {
     mutateAsync: updateIdea, // The function to call when you want to update the idea

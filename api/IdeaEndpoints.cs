@@ -45,81 +45,100 @@ public class IdeaEndpoints
     /// Function to handle requests to the ideas endpoint.
     /// </summary>
     /// <param name="req">Request object</param>
-    /// <param name="log"></param>
+    /// <param name="id">Idea ID (optional)</param>
     /// <returns>Result of executing the function.</returns>
     [Function("ideas")]
     public async Task<IActionResult> Run(
         [HttpTrigger(AuthorizationLevel.Anonymous, "get", "post", "put", "delete", Route = "ideas/{id:guid?}")] HttpRequest req,
         Guid? id)
     {
+        _logger.LogInformation("Started handling request for ideas endpoint with method {Method}", req.Method);
+
         var token = _authService.GetToken(req);
         var principal = await _authService.ValidateTokenAsync(token);
         var isAdmin = _authService.IsAdmin(principal);
 
-        switch (req.Method)
+        try
         {
-            case "GET":
-                {
+            switch (req.Method)
+            {
+                case "GET":
+                    _logger.LogInformation("Processing GET request for ideas.");
                     if (id is not null)
                     {
+                        _logger.LogInformation("Fetching idea with ID: {IdeaId}", id.Value);
                         var query = new GetIdeaByIdQuery(id.Value);
                         var result = await _sender.Send(query);
                         return new OkObjectResult(result);
                     }
                     else
                     {
+                        _logger.LogInformation("Fetching all ideas.");
                         var query = new GetIdeasQuery();
                         var result = await _sender.Send(query);
                         return new OkObjectResult(result);
                     }
-                }
-            case "POST":
-                {
-                    var command = await req.Deserialize<CreateIdeaCommand>();
-                    if (command is null)
+
+                case "POST":
+                    _logger.LogInformation("Processing POST request to create a new idea.");
+                    var createCommand = await req.Deserialize<CreateIdeaCommand>();
+                    if (createCommand is null)
                     {
+                        _logger.LogWarning("POST request failed: invalid request body.");
                         return new BadRequestResult();
                     }
-                    var result = await _sender.Send(command);
-                    return new OkObjectResult(result);
-                }
-            case "PUT":
-                {
+                    var createResult = await _sender.Send(createCommand);
+                    _logger.LogInformation("Successfully created a new idea.");
+                    return new OkObjectResult(createResult);
+
+                case "PUT":
+                    _logger.LogInformation("Processing PUT request to update an idea.");
                     if (!isAdmin)
                     {
+                        _logger.LogWarning("Unauthorized PUT request.");
                         return new UnauthorizedResult();
                     }
-                    var command = await req.Deserialize<UpdateIdeaCommand>();
-                    if (command is null)
+                    var updateCommand = await req.Deserialize<UpdateIdeaCommand>();
+                    if (updateCommand is null)
                     {
+                        _logger.LogWarning("PUT request failed: invalid request body.");
                         return new BadRequestResult();
                     }
-                    var result = await _sender.Send(command);
-                    return new OkObjectResult(result);
-                }
-            case "DELETE":
-                {
+                    var updateResult = await _sender.Send(updateCommand);
+                    _logger.LogInformation("Successfully updated idea.");
+                    return new OkObjectResult(updateResult);
+
+                case "DELETE":
+                    _logger.LogInformation("Processing DELETE request for idea with ID: {IdeaId}", id);
                     if (id is null)
                     {
+                        _logger.LogWarning("DELETE request failed: no ID provided.");
                         return new BadRequestResult();
                     }
 
-                    // Create and send the DeleteIdeaCommand
-                    var command = new DeleteIdeaCommand(id.Value);
-                    var success = await _sender.Send(command);
+                    var deleteCommand = new DeleteIdeaCommand(id.Value);
+                    var deleteSuccess = await _sender.Send(deleteCommand);
 
-                    if (success)
+                    if (deleteSuccess)
                     {
-                        return new NoContentResult(); // Return 204 No Content if successful
+                        _logger.LogInformation("Successfully deleted idea with ID: {IdeaId}", id.Value);
+                        return new NoContentResult();
                     }
                     else
                     {
-                        return new NotFoundResult(); // Return 404 Not Found if deletion fails
+                        _logger.LogWarning("Failed to delete idea with ID: {IdeaId}. Idea not found.", id.Value);
+                        return new NotFoundResult();
                     }
-                }
 
-            default:
-                return new BadRequestResult();
+                default:
+                    _logger.LogWarning("Unsupported HTTP method: {Method}", req.Method);
+                    return new BadRequestResult();
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Error handling request for ideas endpoint.");
+            return new StatusCodeResult(StatusCodes.Status500InternalServerError);
         }
     }
 
@@ -135,17 +154,29 @@ public class IdeaEndpoints
         [HttpTrigger(AuthorizationLevel.Anonymous, "post", Route = "ideas/{ideaId:guid}/vote")] HttpRequest req,
         Guid ideaId)
     {
-        var token = _authService.GetToken(req);
-        _ = await _authService.ValidateTokenAsync(token);
+        _logger.LogInformation("Started handling vote request for idea ID: {IdeaId}", ideaId);
 
-        var command = await req.Deserialize<VoteOnIdeaCommand>();
-        if (command is null || command.IdeaId != ideaId)
+        try
         {
-            return new BadRequestResult();
-        }
+            var token = _authService.GetToken(req);
+            await _authService.ValidateTokenAsync(token);
 
-        var result = await _sender.Send(command);
-        return new OkObjectResult(result);
+            var command = await req.Deserialize<VoteOnIdeaCommand>();
+            if (command is null || command.IdeaId != ideaId)
+            {
+                _logger.LogWarning("Vote request failed: invalid request body or mismatched idea ID.");
+                return new BadRequestResult();
+            }
+
+            var result = await _sender.Send(command);
+            _logger.LogInformation("Successfully processed vote for idea ID: {IdeaId}", ideaId);
+            return new OkObjectResult(result);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Error handling vote request for idea ID: {IdeaId}", ideaId);
+            return new StatusCodeResult(StatusCodes.Status500InternalServerError);
+        }
     }
 
     /// <summary>
@@ -160,17 +191,29 @@ public class IdeaEndpoints
         [HttpTrigger(AuthorizationLevel.Anonymous, "post", Route = "ideas/{ideaId:guid}/comment")] HttpRequest req,
         Guid ideaId)
     {
-        var token = _authService.GetToken(req);
-        _ = await _authService.ValidateTokenAsync(token);
+        _logger.LogInformation("Started handling comment request for idea ID: {IdeaId}", ideaId);
 
-        var command = await req.Deserialize<CommentOnIdeaCommand>();
-        if (command is null || command.IdeaId != ideaId)
+        try
         {
-            return new BadRequestResult();
-        }
+            var token = _authService.GetToken(req);
+            await _authService.ValidateTokenAsync(token);
 
-        var result = await _sender.Send(command);
-        return new OkObjectResult(result);
+            var command = await req.Deserialize<CommentOnIdeaCommand>();
+            if (command is null || command.IdeaId != ideaId)
+            {
+                _logger.LogWarning("Comment request failed: invalid request body or mismatched idea ID.");
+                return new BadRequestResult();
+            }
+
+            var result = await _sender.Send(command);
+            _logger.LogInformation("Successfully processed comment for idea ID: {IdeaId}", ideaId);
+            return new OkObjectResult(result);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Error handling comment request for idea ID: {IdeaId}", ideaId);
+            return new StatusCodeResult(StatusCodes.Status500InternalServerError);
+        }
     }
 
     /// <summary>
@@ -186,26 +229,37 @@ public class IdeaEndpoints
         Guid ideaId,
         Guid commentId)
     {
-        var token = _authService.GetToken(req);
-        var principal = await _authService.ValidateTokenAsync(token);
+        _logger.LogInformation("Started handling delete comment request for idea ID: {IdeaId}, comment ID: {CommentId}", ideaId, commentId);
 
-        // Ensure the user has proper permissions (expand to check ownership if needed)
-        if (!_authService.IsAdmin(principal))
+        try
         {
-            return new UnauthorizedResult();
+            var token = _authService.GetToken(req);
+            var principal = await _authService.ValidateTokenAsync(token);
+
+            if (!_authService.IsAdmin(principal))
+            {
+                _logger.LogWarning("Unauthorized delete comment request for comment ID: {CommentId}", commentId);
+                return new UnauthorizedResult();
+            }
+
+            var command = new DeleteCommentOnIdeaCommand(ideaId, commentId);
+            var success = await _sender.Send(command);
+
+            if (success)
+            {
+                _logger.LogInformation("Successfully deleted comment with ID: {CommentId} for idea ID: {IdeaId}", commentId, ideaId);
+                return new NoContentResult(); // 204 No Content if successfully deleted
+            }
+            else
+            {
+                _logger.LogWarning("Failed to delete comment with ID: {CommentId}. Comment not found.", commentId);
+                return new NotFoundResult(); // 404 Not Found if the comment does not exist
+            }
         }
-
-        // Create and send the DeleteCommentOnIdeaCommand
-        var command = new DeleteCommentOnIdeaCommand(ideaId, commentId);
-        var success = await _sender.Send(command);
-
-        if (success)
+        catch (Exception ex)
         {
-            return new NoContentResult(); // 204 No Content if successfully deleted
-        }
-        else
-        {
-            return new NotFoundResult(); // 404 Not Found if the comment does not exist
+            _logger.LogError(ex, "Error handling delete comment request for idea ID: {IdeaId}, comment ID: {CommentId}", ideaId, commentId);
+            return new StatusCodeResult(StatusCodes.Status500InternalServerError);
         }
     }
 
@@ -221,16 +275,28 @@ public class IdeaEndpoints
         [HttpTrigger(AuthorizationLevel.Anonymous, "post", Route = "ideas/{ideaId:guid}/approval")] HttpRequest req,
         Guid ideaId)
     {
-        var token = _authService.GetToken(req);
-        _ = await _authService.ValidateTokenAsync(token);
+        _logger.LogInformation("Started handling approval request for idea ID: {IdeaId}", ideaId);
 
-        var command = await req.Deserialize<ApprovalOfIdeaCommand>();
-        if (command is null || command.IdeaId != ideaId)
+        try
         {
-            return new BadRequestResult();
-        }
+            var token = _authService.GetToken(req);
+            await _authService.ValidateTokenAsync(token);
 
-        var result = await _sender.Send(command);
-        return new OkObjectResult(result);
+            var command = await req.Deserialize<ApprovalOfIdeaCommand>();
+            if (command is null || command.IdeaId != ideaId)
+            {
+                _logger.LogWarning("Approval request failed: invalid request body or mismatched idea ID.");
+                return new BadRequestResult();
+            }
+
+            var result = await _sender.Send(command);
+            _logger.LogInformation("Successfully processed approval for idea ID: {IdeaId}", ideaId);
+            return new OkObjectResult(result);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Error handling approval request for idea ID: {IdeaId}", ideaId);
+            return new StatusCodeResult(StatusCodes.Status500InternalServerError);
+        }
     }
 }

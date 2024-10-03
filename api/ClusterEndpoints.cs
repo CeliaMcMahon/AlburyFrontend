@@ -48,28 +48,47 @@ namespace Albury.Function
         [Function("clusters")]
         public async Task<IActionResult> Run([HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "clusters/{id:guid?}")] HttpRequest req, Guid? id)
         {
-            var token = _authService.GetToken(req);
-            _ = await _authService.ValidateTokenAsync(token);
+            _logger.LogInformation("Processing request for Cluster endpoint with method: {Method}", req.Method);
 
-            switch (req.Method)
+            var token = _authService.GetToken(req);
+            _logger.LogInformation("Token extracted from request.");
+
+            try
             {
-                case "GET":
-                    {
+                _ = await _authService.ValidateTokenAsync(token);
+                _logger.LogInformation("Token validation successful.");
+
+                switch (req.Method)
+                {
+                    case "GET":
+                        _logger.LogInformation("Processing GET request.");
+
                         if (id is not null)
                         {
+                            _logger.LogInformation("Fetching Cluster with ID: {Id}", id.Value);
                             var query = new GetClusterByIdQuery(id.Value);
                             var result = await _sender.Send(query);
+                            _logger.LogInformation("Successfully retrieved Cluster with ID: {Id}", id.Value);
                             return new OkObjectResult(result);
                         }
                         else
                         {
+                            _logger.LogInformation("Fetching all Clusters.");
                             var query = new GetAllClustersQuery();
                             var result = await _sender.Send(query);
+                            _logger.LogInformation("Successfully retrieved all Clusters.");
                             return new OkObjectResult(result);
                         }
-                    }
-                default:
-                    return new BadRequestResult();
+
+                    default:
+                        _logger.LogWarning("Unsupported HTTP method: {Method}", req.Method);
+                        return new BadRequestResult();
+                }
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "An error occurred while processing the request for Cluster.");
+                return new StatusCodeResult(StatusCodes.Status500InternalServerError);
             }
         }
     }

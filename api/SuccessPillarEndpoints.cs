@@ -48,28 +48,47 @@ namespace Albury.Function
         [Function("successPillars")]
         public async Task<IActionResult> Run([HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "successPillars/{id:guid?}")] HttpRequest req, Guid? id)
         {
-            var token = _authService.GetToken(req);
-            _ = await _authService.ValidateTokenAsync(token);
+            _logger.LogInformation("Processing request for SuccessPillar endpoint with method: {Method}", req.Method);
 
-            switch (req.Method)
+            var token = _authService.GetToken(req);
+            _logger.LogInformation("Token extracted from request.");
+
+            try
             {
-                case "GET":
-                    {
+                _ = await _authService.ValidateTokenAsync(token);
+                _logger.LogInformation("Token validation successful.");
+
+                switch (req.Method)
+                {
+                    case "GET":
+                        _logger.LogInformation("Processing GET request.");
+
                         if (id is not null)
                         {
+                            _logger.LogInformation("Fetching SuccessPillar with ID: {Id}", id.Value);
                             var query = new GetSuccessPillarByIdQuery(id.Value);
                             var result = await _sender.Send(query);
+                            _logger.LogInformation("Successfully retrieved SuccessPillar with ID: {Id}", id.Value);
                             return new OkObjectResult(result);
                         }
                         else
                         {
+                            _logger.LogInformation("Fetching all SuccessPillars.");
                             var query = new GetAllSuccessPillarsQuery();
                             var result = await _sender.Send(query);
+                            _logger.LogInformation("Successfully retrieved all SuccessPillars.");
                             return new OkObjectResult(result);
                         }
-                    }
-                default:
-                    return new BadRequestResult();
+
+                    default:
+                        _logger.LogWarning("Unsupported HTTP method: {Method}", req.Method);
+                        return new BadRequestResult();
+                }
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "An error occurred while processing the request for SuccessPillar.");
+                return new StatusCodeResult(StatusCodes.Status500InternalServerError);
             }
         }
     }

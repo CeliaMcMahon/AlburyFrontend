@@ -48,28 +48,47 @@ namespace Albury.Function
         [Function("stages")]
         public async Task<IActionResult> Run([HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "stages/{id:guid?}")] HttpRequest req, Guid? id)
         {
-            var token = _authService.GetToken(req);
-            _ = await _authService.ValidateTokenAsync(token);
+            _logger.LogInformation("Processing request for Stage endpoint with method: {Method}", req.Method);
 
-            switch (req.Method)
+            var token = _authService.GetToken(req);
+            _logger.LogInformation("Token extracted from request.");
+
+            try
             {
-                case "GET":
-                    {
+                _ = await _authService.ValidateTokenAsync(token);
+                _logger.LogInformation("Token validation successful.");
+
+                switch (req.Method)
+                {
+                    case "GET":
+                        _logger.LogInformation("Processing GET request.");
+
                         if (id is not null)
                         {
+                            _logger.LogInformation("Fetching Stage with ID: {Id}", id.Value);
                             var query = new GetStageByIdQuery(id.Value);
                             var result = await _sender.Send(query);
+                            _logger.LogInformation("Successfully retrieved Stage with ID: {Id}", id.Value);
                             return new OkObjectResult(result);
                         }
                         else
                         {
+                            _logger.LogInformation("Fetching all Stages.");
                             var query = new GetAllStagesQuery();
                             var result = await _sender.Send(query);
+                            _logger.LogInformation("Successfully retrieved all Stages.");
                             return new OkObjectResult(result);
                         }
-                    }
-                default:
-                    return new BadRequestResult();
+
+                    default:
+                        _logger.LogWarning("Unsupported HTTP method: {Method}", req.Method);
+                        return new BadRequestResult();
+                }
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "An error occurred while processing the request for Stage.");
+                return new StatusCodeResult(StatusCodes.Status500InternalServerError);
             }
         }
     }

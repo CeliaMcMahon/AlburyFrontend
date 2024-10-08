@@ -48,28 +48,47 @@ namespace Albury.Function
         [Function("innovationTypes")]
         public async Task<IActionResult> Run([HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "innovationTypes/{id:guid?}")] HttpRequest req, Guid? id)
         {
-            var token = _authService.GetToken(req);
-            _ = await _authService.ValidateTokenAsync(token);
+            _logger.LogInformation("Processing request for InnovationType endpoint with method: {Method}", req.Method);
 
-            switch (req.Method)
+            var token = _authService.GetToken(req);
+            _logger.LogInformation("Token extracted from request.");
+
+            try
             {
-                case "GET":
-                    {
+                _ = await _authService.ValidateTokenAsync(token);
+                _logger.LogInformation("Token validation successful.");
+
+                switch (req.Method)
+                {
+                    case "GET":
+                        _logger.LogInformation("Processing GET request.");
+
                         if (id is not null)
                         {
+                            _logger.LogInformation("Fetching InnovationType with ID: {Id}", id.Value);
                             var query = new GetInnovationTypeByIdQuery(id.Value);
                             var result = await _sender.Send(query);
+                            _logger.LogInformation("Successfully retrieved InnovationType with ID: {Id}", id.Value);
                             return new OkObjectResult(result);
                         }
                         else
                         {
+                            _logger.LogInformation("Fetching all InnovationTypes.");
                             var query = new GetAllInnovationTypesQuery();
                             var result = await _sender.Send(query);
+                            _logger.LogInformation("Successfully retrieved all InnovationTypes.");
                             return new OkObjectResult(result);
                         }
-                    }
-                default:
-                    return new BadRequestResult();
+
+                    default:
+                        _logger.LogWarning("Unsupported HTTP method: {Method}", req.Method);
+                        return new BadRequestResult();
+                }
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "An error occurred while processing the request for InnovationType.");
+                return new StatusCodeResult(StatusCodes.Status500InternalServerError);
             }
         }
     }

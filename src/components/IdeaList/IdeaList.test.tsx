@@ -289,7 +289,6 @@ describe("IdeaList", () => {
   });
 
   it("onclick fires when idea clicked", async () => {
-    // TODO: This should be updated when the handleOnClick function is implemented
     const handleOnClick = vi.spyOn(console, "log");
     render(
       <BrowserRouter>

@@ -44,7 +44,6 @@ class ExceptionHandlingMiddleware : IFunctionsWorkerMiddleware
                 // a server error.. 
                 if (ex is IBaseException baseException)
                 {
-                    Console.WriteLine($"Exception status code: {baseException.StatusCode}");
                     response = httpReqData.CreateResponse(baseException.StatusCode);
                     await response.WriteStringAsync(JsonSerializer.Serialize(new ExceptionResponse(ex.Message)));
                 }

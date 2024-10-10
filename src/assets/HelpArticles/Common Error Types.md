@@ -2,7 +2,7 @@ While using the AlburyCity Innovations Hub, you may encounter an error page if s
 
 The page will display some error details to help you understand what went wrong.
 
-![alt text](../../../public/errorCode.png)
+![alt text](/public/errorCode.png)
 
 Below are the codes that you are most likely to see, and what each of them means:
 

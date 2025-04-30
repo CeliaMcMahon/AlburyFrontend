@@ -16,10 +16,10 @@ import { LogLevel } from "@azure/msal-browser";
  */
 export const msalConfig = {
   auth: {
-    clientId: "f7173e39-19a1-4864-9b1f-bd2273a1e9b3", // This is the ONLY mandatory field that you need to supply.
+    clientId: "77746ada-f338-4fdf-8b71-98cff1751a8e", // This is the ONLY mandatory field that you need to supply.
     authority:
-      "https://login.microsoftonline.com/0542565e-7cf0-4c31-ad35-72deec83b26c/", // Replace the placeholder with your tenant subdomain
-    redirectUri: "http://localhost:4280", // Points to window.location.origin. You must register this URI on Azure Portal/App Registration.
+      "https://login.microsoftonline.com/ced710ac-7095-432e-8042-f63460de2c81/", // Replace the placeholder with your tenant subdomain
+    redirectUri: "http://localhost:5173/", // Points to window.location.origin. You must register this URI on Azure Portal/App Registration.
     postLogoutRedirectUri: "/", // Indicates the page to navigate after logout.
     navigateToLoginRequestUrl: false, // If "true", will navigate back to the original request location before processing the auth code response.
   },

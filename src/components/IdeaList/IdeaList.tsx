@@ -17,7 +17,10 @@ interface IdeaListProps extends ComponentProps<"div"> {
 /**
  * The name of the stage that indicates an idea has been rejected.
  */
-const RejectedStageName = "Not Progressing";
+const RejectedStageNames = [
+  "11. Not Aligned Strategically",
+  "10. Duplicate - In Action",
+];
 
 /**
  * Sorting options for the idea list.
@@ -47,23 +50,26 @@ export function IdeaList({
   const [sortOrder, setSortOrder] = useState<SortOrder>(SortOrder.Newest);
   const [showRejected, setShowRejected] = useState(false);
   const navigate = useNavigate();
-  const { isAdmin } = useUser();
+  const { isAdmin } = useUser();  
 
-  const rejectedStage = useMemo(() => {
-    if (!stages) return null;
-    return stages.find((stage) => stage.name === RejectedStageName);
+  const rejectedStages = useMemo(() => {
+    if (!stages) return [];
+    return stages.filter((stage) => RejectedStageNames.includes(stage.name));
   }, [stages]);
 
   const sortedIdeas = useMemo(() => {
-    if (!ideas || !rejectedStage) return [];
+    if (!ideas || !rejectedStages) return [];
+
+    const rejectedStageIds = rejectedStages.map((stage) => stage.id);
 
     const filteredIdeas = isAdmin
       ? showRejected
         ? ideas //Admin can see all ideas if showRejected is true
-        : ideas.filter((idea) => idea.stageId !== rejectedStage?.id) // Admin filters out rejected ideas
+        : ideas.filter((idea) => !rejectedStageIds.includes(idea.stageId)) // Admin filters out rejected ideas
       : ideas.filter(
           (idea) =>
-            idea.stageId !== rejectedStage?.id && idea.approval?.isApproved
+            !rejectedStageIds.includes(idea.stageId) &&
+            idea.approval?.isApproved
         ); // Non-admin filters out rejected and not approved
 
     return filteredIdeas.sort((a, b) => {
@@ -88,7 +94,7 @@ export function IdeaList({
           return 0;
       }
     });
-  }, [ideas, rejectedStage, showRejected, sortOrder]);
+  }, [ideas, rejectedStages, showRejected, sortOrder]);
 
   if (isLoading) {
     return (

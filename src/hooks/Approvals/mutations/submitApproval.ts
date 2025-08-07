@@ -18,7 +18,7 @@ export const submitApproval = async ({
   userId: string;
   token: string;
 }): Promise<Approval> => {
-  const response = await fetch(`${API_URL}ideas/${ideaId}/approval`, {
+  const response = await fetch(`${API_URL}/ideas/${ideaId}/approval`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",

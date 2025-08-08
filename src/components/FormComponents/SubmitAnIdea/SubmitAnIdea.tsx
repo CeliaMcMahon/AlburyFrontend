@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Select, { MultiValue } from "react-select";
 import CheckBoxSelect, { SelectOption } from "../CheckBoxSelect/CheckBoxSelect";
 import Button from "../../Button/Button";
@@ -52,6 +52,17 @@ const SubmitAnIdeaForm: React.FC = () => {
     problemDescription: "",
     benefitDescription: "",
   });
+
+  // Keep Requester email in sync with the logged-in user once user loads
+  useEffect(() => {
+    if (user?.username) {
+      setFormState((prev) => ({
+        ...prev,
+        email: prev.email || user.username, // don’t clobber admin selection
+      }));
+    }
+  }, [user?.username]);
+
   const { createIdea } = useCreateIdea();
 
   // State to keep track of which form fields have validation errors
@@ -235,15 +246,17 @@ const SubmitAnIdeaForm: React.FC = () => {
             <Select
               id="email"
               isLoading={isUsersLoading}
-              placeholder={formState.email}
+              placeholder={formState.email || user?.username || ""}
               options={users?.map((user) => ({
                 id: user.id,
                 displayName: user.displayName,
                 mail: user.mail,
               }))}
               getOptionLabel={(option) => option.mail} // Display the email address in the dropdown
-              getOptionValue={(option) => option.id} // Use value (id) as the identifier
-              value={users?.find((user) => user.id === formState.email) || null} // Match based on id
+              getOptionValue={(option) => option.mail} // Use email as the identifier
+              value={
+                users?.find((user) => user.mail === formState.email) || null
+              } // Match based on email
               onChange={(selectedOption) => {
                 setFormState((prevState) => ({
                   ...prevState,
@@ -266,7 +279,7 @@ const SubmitAnIdeaForm: React.FC = () => {
                 textOverflow: "ellipsis", // Show "..." when the text overflows
               }}
             >
-              {formState.email}
+              {formState.email || user?.username || ""}
             </div>
           )}
         </div>

@@ -1,3 +1,5 @@
+import { API_URL } from "../../../Constants";
+
 /**
  * Deletes a comment to the API with authorization.
  *
@@ -18,11 +20,11 @@ export const deleteComment = async ({
   commentId: string;
   token: string;
 }): Promise<void> => {
-  const response = await fetch(`/api/ideas/${ideaId}/comment/${commentId}`, {
+  const response = await fetch(`${API_URL}/ideas/${ideaId}/comment/${commentId}`, {
     method: "delete",
     headers: {
       "Content-Type": "application/json",
-      "x-Authorization": `Bearer ${token}`,
+      Authorization: `Bearer ${token}`,
     },
     body: JSON.stringify({ ideaId, commentId }),
   });

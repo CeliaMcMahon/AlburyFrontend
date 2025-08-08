@@ -1,5 +1,6 @@
 import { Cluster } from "../../../types";
 import { requestHelper } from "../../../utils/requestHelper";
+import { API_URL } from "../../../Constants";
 
 /**
  * Fetches the Cluster data from the API using the requestHelper.
@@ -9,7 +10,12 @@ import { requestHelper } from "../../../utils/requestHelper";
  */
 export const fetchClusterQuery = async (token: string): Promise<Cluster[]> => {
   // Use the requestHelper function to fetch clusters with authorization
-  const response = await requestHelper<null, Cluster[]>("/api/clusters", "GET", null, token);
-  
+  const response = await requestHelper<null, Cluster[]>(
+    `${API_URL}/clusters`,
+    "GET",
+    null,
+    token
+  );
+
   return response;
 };

@@ -1,3 +1,4 @@
+import { API_URL } from "../../../Constants";
 import { Idea } from "../../../types";
 
 /**
@@ -24,9 +25,9 @@ export const fetchIdeaQuery = async ({
   const [, ideaId] = queryKey; // Extract ideaId from queryKey
 
   // Fetch the idea with authorization using the provided token
-  const response = await fetch(`/api/ideas/${ideaId}`, {
+  const response = await fetch(`${API_URL}/ideas/${ideaId}`, {
     headers: {
-      "x-Authorization": `Bearer ${token}`,
+      Authorization: `Bearer ${token}`,
     },
   });
   const json = await response.json();

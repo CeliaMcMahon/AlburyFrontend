@@ -1,4 +1,5 @@
 import { Comment } from "../../../types";
+import { API_URL } from "../../../Constants";
 
 /**
  * Submits a comment to the API with authorization.
@@ -21,11 +22,11 @@ export const submitComment = async ({
   content: string;
   token: string;
 }): Promise<Comment> => {
-  const response = await fetch(`/api/ideas/${ideaId}/comment`, {
+  const response = await fetch(`${API_URL}/ideas/${ideaId}/comment`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      "x-Authorization": `Bearer ${token}`,
+      Authorization: `Bearer ${token}`,
     },
     body: JSON.stringify({
       ideaId,

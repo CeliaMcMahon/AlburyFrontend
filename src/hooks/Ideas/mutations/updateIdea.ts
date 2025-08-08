@@ -1,3 +1,4 @@
+import { API_URL } from "../../../Constants";
 import { Idea } from "../../../types";
 
 /**
@@ -11,11 +12,11 @@ export const updateIdeaMutation = async (
   updatedIdea: Partial<Idea>,
   token: string
 ): Promise<Idea> => {
-  const response = await fetch(`/api/ideas/${ideaId}`, {
+  const response = await fetch(`${API_URL}/ideas/${ideaId}`, {
     method: "PUT",
     headers: {
       "Content-Type": "application/json",
-      "x-Authorization": `Bearer ${token}`,
+      Authorization: `Bearer ${token}`,
     },
     body: JSON.stringify(updatedIdea),
   });

@@ -1,3 +1,4 @@
+import { API_URL } from "../../../Constants";
 import { Idea } from "../../../types";
 
 /**
@@ -26,9 +27,9 @@ export const fetchIdeasQuery = async ({
   pageParam = 0,
   token,
 }: FetchIdeasQueryProps): Promise<FetchIdeasQueryResult> => {
-  const response = await fetch(`/api/ideas?page=${pageParam}`, {
+  const response = await fetch(`${API_URL}/ideas?page=${pageParam}`, {
     headers: {
-      "x-Authorization": `Bearer ${token}`,
+      Authorization: `Bearer ${token}`,
     },
   });
   const json = await response.json();

@@ -1,3 +1,4 @@
+import { API_URL } from "../../../Constants";
 import { Idea } from "../../../types";
 import { CreateIdeaInput } from "../usecreateIdea";
 
@@ -12,11 +13,11 @@ export const createIdeaMutation = async (
   ideaInput: CreateIdeaInput,
   token: string
 ): Promise<Idea> => {
-  const response = await fetch(`/api/ideas/`, {
+  const response = await fetch(`${API_URL}/ideas/`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      "x-Authorization": `Bearer ${token}`,
+      Authorization: `Bearer ${token}`,
     },
     body: JSON.stringify(ideaInput), // Directly use ideaInput
   });

@@ -1,4 +1,5 @@
 import { Approval } from "../../../types";
+import { API_URL } from "../../../Constants";
 
 /**
  * Submits an approval to the API with authorization.
@@ -18,11 +19,11 @@ export const submitApproval = async ({
   userId: string;
   token: string;
 }): Promise<Approval> => {
-  const response = await fetch(`/api/ideas/${ideaId}/approval`, {
+  const response = await fetch(`${API_URL}/ideas/${ideaId}/approval`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      "x-Authorization": `Bearer ${token}`,
+      Authorization: `Bearer ${token}`,
     },
     body: JSON.stringify({
       ideaId,

@@ -1,3 +1,5 @@
+import { API_URL } from "../../../Constants";
+
 /**
  * @param {object} params - The parameters for deleting an idea.
  * @param {string} params.ideaId - The ID of the idea to delete.
@@ -11,10 +13,10 @@ export const deleteIdeaMutation = async ({
   ideaId: string;
   token: string;
 }): Promise<boolean> => {
-  const response = await fetch(`/api/ideas/${ideaId}`, {
+  const response = await fetch(`${API_URL}/ideas/${ideaId}`, {
     method: "DELETE",
     headers: {
-      "x-Authorization": `Bearer ${token}`,
+      Authorization: `Bearer ${token}`,
     },
   });
 

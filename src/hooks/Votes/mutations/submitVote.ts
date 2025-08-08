@@ -1,3 +1,4 @@
+import { API_URL } from "../../../Constants";
 import { Vote } from "../../../types";
 
 /**
@@ -20,11 +21,11 @@ export const submitVote = async ({
   voteStatus: number;
   token: string;
 }): Promise<Vote> => {
-  const response = await fetch(`/api/ideas/${ideaId}/vote`, {
+  const response = await fetch(`${API_URL}/ideas/${ideaId}/vote`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      "x-Authorization": `Bearer ${token}`,
+      Authorization: `Bearer ${token}`,
     },
     body: JSON.stringify({
       ideaId,

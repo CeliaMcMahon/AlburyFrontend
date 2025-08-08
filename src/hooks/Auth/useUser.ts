@@ -1,6 +1,6 @@
 import { AccountInfo, InteractionRequiredAuthError } from "@azure/msal-browser";
 import { useMsal } from "@azure/msal-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ADMIN_GROUP_ID } from "../../Constants";
 
 interface UseUserResult {
@@ -8,8 +8,8 @@ interface UseUserResult {
   userId: string | undefined;
   isAdmin: boolean | undefined;
   name: string | undefined;
-  getToken: () => Promise<string | undefined>;
   isLoading: boolean;
+  bearerToken: string | undefined;
 }
 
 /**
@@ -24,15 +24,16 @@ export default function useUser(): UseUserResult {
   const user = accounts[0];
   const name = user?.name;
   const userId = user?.localAccountId;
-  const isLoading = !user;
+  const isLoading = !user || bearerToken === undefined;
 
-  async function getToken(): Promise<string | undefined> {
-    if (!user) return;
+  useEffect(() => {
+    async function acquireToken() {
+      if (!user) return;
 
-    const tokenRequest = {
-      scopes: ["User.Read", "openid", "profile"],
-      account: user,
-    };
+      const tokenRequest = {
+        scopes: ["User.Read", "openid", "profile"],
+        account: user,
+      };
 
       try {
         const response = await instance.acquireTokenSilent(tokenRequest);
@@ -54,5 +55,8 @@ export default function useUser(): UseUserResult {
       }
     }
 
-  return { user, userId, isAdmin, name, isLoading, getToken };
+    acquireToken();
+  }, [instance, user]);
+
+  return { user, userId, isAdmin, name, isLoading, bearerToken };
 }

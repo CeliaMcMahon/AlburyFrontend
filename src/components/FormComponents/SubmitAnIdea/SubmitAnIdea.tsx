@@ -9,11 +9,11 @@ import { useCluster } from "../../../hooks/Clusters/useClusters";
 import { useSuccessPillar } from "../../../hooks/SuccessPillars/useSuccessPillars";
 import { useImpact } from "../../../hooks/Impacts/useImpacts";
 import { useToward2050 } from "../../../hooks/Toward2050s/useToward2050s";
-import { useCreateIdea } from "../../../hooks/Ideas/usecreateIdea";
 import useUser from "../../../hooks/Auth/useUser";
 import useAllUsers from "../../../hooks/Auth/useAllUsers";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { useCreateIdea } from "../../../hooks/Ideas/useCreateIdea";
 
 // State interface defining the structure of the form's state
 interface FormState {

@@ -24,7 +24,7 @@ interface UseSubmitApprovalResult {
  */
 export function useSubmitApproval(): UseSubmitApprovalResult {
   const queryClient = useQueryClient(); // Initialize query client
-  const { getToken } = useUser(); // Retrieve bearer token
+  const { bearerToken } = useUser(); // Retrieve bearer token
 
   const { mutateAsync, isPending, isError, error, data } = useMutation<
     Approval,
@@ -39,8 +39,7 @@ export function useSubmitApproval(): UseSubmitApprovalResult {
   });
 
   // Wrap mutate to include the token and submit approval
-  const approvalOfIdea = async (ideaId: string, userId: string) => {
-    const bearerToken = await getToken();
+  const approvalOfIdea = (ideaId: string, userId: string) => {
     if (bearerToken) {
       mutateAsync({ ideaId, userId, token: bearerToken }); // Package the arguments as a single object
     }

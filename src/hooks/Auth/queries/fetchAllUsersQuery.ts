@@ -11,7 +11,7 @@ import { GraphUser } from "../../../types";
 export const fetchAllUsersQuery = async (token: string) => {
   const response = await fetch("https://graph.microsoft.com/v1.0/users", {
     headers: {
-      "Authorization": `Bearer ${token}`, // Include the authorization token in the request header
+      Authorization: `Bearer ${token}`, // Include the authorization token in the request header
     },
   });
 

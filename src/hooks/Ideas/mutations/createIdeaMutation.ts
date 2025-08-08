@@ -1,6 +1,6 @@
 import { API_URL } from "../../../Constants";
 import { Idea } from "../../../types";
-import { CreateIdeaInput } from "../usecreateIdea";
+import { CreateIdeaInput } from "../useCreateIdea";
 
 /**
  * Submits an idea to the API with authorization.

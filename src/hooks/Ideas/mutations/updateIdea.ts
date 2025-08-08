@@ -7,11 +7,15 @@ import { Idea } from "../../../types";
  * @param {string} token - The Bearer token for authorization.
  * @returns {Promise<Idea>} A promise that resolves to the updated idea data.
  */
-export const updateIdeaMutation = async (
-  ideaId: string,
-  updatedIdea: Partial<Idea>,
-  token: string
-): Promise<Idea> => {
+export const updateIdeaMutation = async ({
+  ideaId,
+  updatedIdea,
+  token,
+}: {
+  ideaId: string;
+  updatedIdea: Partial<Idea>;
+  token: string;
+}): Promise<Idea> => {
   const response = await fetch(`${API_URL}/ideas/${ideaId}`, {
     method: "PUT",
     headers: {

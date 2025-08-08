@@ -2,7 +2,6 @@ import { useQuery } from "@tanstack/react-query";
 import { Cluster } from "../../types";
 import useUser from "../Auth/useUser";
 import { fetchClusterQuery } from "./queries/fetchClustersQuery";
-import { useEffect, useState } from "react";
 
 interface UseClusterResult {
   // Array of fetched Cluster documents, or undefined if not yet loaded.
@@ -21,16 +20,7 @@ interface UseClusterResult {
  */
 export function useCluster(): UseClusterResult {
   // Retrieve token using useUser custom hook
-  const { getToken } = useUser(); // Retrieve bearerToken
-  const [token, setToken] = useState<string | undefined>(undefined);
-
-  useEffect(() => {
-    const fetchToken = async () => {
-      const newToken = await getToken();
-      setToken(newToken);
-    };
-    fetchToken();
-  }, [getToken, token]);
+  const { bearerToken: token } = useUser(); // Retrieve bearerToken
 
   const {
     data: clusters,

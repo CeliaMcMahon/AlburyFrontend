@@ -2,7 +2,6 @@ import { useQuery } from "@tanstack/react-query";
 import { Toward2050 } from "../../types";
 import { fetchToward2050Query } from "./queries/fetchToward2050sQuery";
 import useUser from "../Auth/useUser";
-import { useEffect, useState } from "react";
 
 interface UseToward2050Result {
   // Array of fetched Toward2050 documents, or undefined if not yet loaded.
@@ -21,16 +20,7 @@ interface UseToward2050Result {
  */
 export function useToward2050(): UseToward2050Result {
   // Retrieve token using useUser custom hook
-  const { getToken } = useUser(); // Retrieve bearerToken
-  const [token, setToken] = useState<string | undefined>(undefined);
-
-  useEffect(() => {
-    const fetchToken = async () => {
-      const newToken = await getToken();
-      setToken(newToken);
-    };
-    fetchToken();
-  }, [getToken, token]);
+  const { bearerToken: token } = useUser(); // Retrieve bearerToken
 
   const {
     data: toward2050s,

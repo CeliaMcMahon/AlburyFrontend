@@ -25,7 +25,7 @@ export const submitVote = async ({
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      "x-Authorization": `Bearer ${token}`,
+      Authorization: `Bearer ${token}`,
     },
     body: JSON.stringify({
       ideaId,

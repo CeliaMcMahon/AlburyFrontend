@@ -16,7 +16,7 @@ export const updateIdeaMutation = async (
     method: "PUT",
     headers: {
       "Content-Type": "application/json",
-      "x-Authorization": `Bearer ${token}`,
+      Authorization: `Bearer ${token}`,
     },
     body: JSON.stringify(updatedIdea),
   });

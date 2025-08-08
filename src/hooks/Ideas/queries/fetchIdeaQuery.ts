@@ -27,7 +27,7 @@ export const fetchIdeaQuery = async ({
   // Fetch the idea with authorization using the provided token
   const response = await fetch(`${API_URL}/ideas/${ideaId}`, {
     headers: {
-      "x-Authorization": `Bearer ${token}`,
+      Authorization: `Bearer ${token}`,
     },
   });
   const json = await response.json();

@@ -24,7 +24,7 @@ export const deleteComment = async ({
     method: "delete",
     headers: {
       "Content-Type": "application/json",
-      "x-Authorization": `Bearer ${token}`,
+      Authorization: `Bearer ${token}`,
     },
     body: JSON.stringify({ ideaId, commentId }),
   });

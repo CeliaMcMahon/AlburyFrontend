@@ -16,7 +16,7 @@ export const deleteIdeaMutation = async ({
   const response = await fetch(`${API_URL}/ideas/${ideaId}`, {
     method: "DELETE",
     headers: {
-      "x-Authorization": `Bearer ${token}`,
+      Authorization: `Bearer ${token}`,
     },
   });
 

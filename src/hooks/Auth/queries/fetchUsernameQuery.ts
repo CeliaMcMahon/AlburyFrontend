@@ -9,7 +9,7 @@ export const fetchUsernameQuery = async (token: string, userId: string) => {
     `https://graph.microsoft.com/v1.0/users/${userId}`,
     {
       headers: {
-        Authorization: `Bearer ${token}`,
+        "x-Authorization": `Bearer ${token}`,
       },
     }
   );

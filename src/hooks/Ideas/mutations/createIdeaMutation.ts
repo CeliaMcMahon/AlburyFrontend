@@ -17,7 +17,7 @@ export const createIdeaMutation = async (
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      Authorization: `Bearer ${token}`,
+      "x-Authorization": `Bearer ${token}`,
     },
     body: JSON.stringify(ideaInput), // Directly use ideaInput
   });

@@ -29,7 +29,7 @@ export const fetchIdeasQuery = async ({
 }: FetchIdeasQueryProps): Promise<FetchIdeasQueryResult> => {
   const response = await fetch(`${API_URL}/ideas?page=${pageParam}`, {
     headers: {
-      Authorization: `Bearer ${token}`,
+      "x-Authorization": `Bearer ${token}`,
     },
   });
   const json = await response.json();

@@ -32,7 +32,7 @@ function HelpMarkDown() {
   }, []);
 
   const visibleFiles = helpFiles.filter((file) => {
-    const isAdminFile = file.filename.startsWith("Admin -");
+    const isAdminFile = file.filename.startsWith("Admin");
     return isAdmin || !isAdminFile;
   });
 

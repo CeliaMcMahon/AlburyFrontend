@@ -11,25 +11,28 @@ import { API_URL } from "../../../Constants";
  * @returns {Promise<Comment>} A promise that resolves to the updated comment result.
  */
 export const deleteComment = async ({
-  commentId,
   ideaId,
-
+  commentId,
   token,
 }: {
   ideaId: string;
   commentId: string;
   token: string;
-}): Promise<void> => {
-  const response = await fetch(`${API_URL}/ideas/${ideaId}/comment/${commentId}`, {
-    method: "delete",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${token}`,
-    },
-    body: JSON.stringify({ ideaId, commentId }),
-  });
+}): Promise<boolean> => {
+  const response = await fetch(
+    `${API_URL}/ideas/${ideaId}/comment/${commentId}`,
+    {
+      method: "DELETE",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+    }
+  );
 
   if (!response.ok) {
     throw new Error("Failed to delete comment.");
   }
+
+  return true;
 };

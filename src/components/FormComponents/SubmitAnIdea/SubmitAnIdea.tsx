@@ -18,6 +18,7 @@ import { useCreateIdea } from "../../../hooks/Ideas/useCreateIdea";
 // State interface defining the structure of the form's state
 interface FormState {
   email: string;
+  selectedUserId: string;
   selectedCluster: SelectOption | null;
   selectedThemes: SelectOption[];
   selectedPillars: SelectOption[];
@@ -43,6 +44,7 @@ const SubmitAnIdeaForm: React.FC = () => {
   // Initial state setup for the form, including default values for each field
   const [formState, setFormState] = useState<FormState>({
     email: !userLoading && user ? user.username : "",
+    selectedUserId: "",
     selectedCluster: null,
     selectedThemes: [],
     selectedPillars: [],
@@ -190,7 +192,7 @@ const SubmitAnIdeaForm: React.FC = () => {
           impactIds: formState.selectedImpacts.map(
             (impact) => impact.value
           ) as string[],
-          userId: !userLoading && userId ? userId : "",
+          userId: formState.selectedUserId || userId || "",
         });
         navigate("/");
       } catch (error) {
@@ -246,7 +248,7 @@ const SubmitAnIdeaForm: React.FC = () => {
             <Select
               id="email"
               isLoading={isUsersLoading}
-              placeholder={formState.email || user?.username || ""}
+              placeholder={user?.username || "Select a requester..."}
               options={users?.map((user) => ({
                 id: user.id,
                 displayName: user.displayName,
@@ -255,12 +257,15 @@ const SubmitAnIdeaForm: React.FC = () => {
               getOptionLabel={(option) => option.mail} // Display the email address in the dropdown
               getOptionValue={(option) => option.mail} // Use email as the identifier
               value={
-                users?.find((user) => user.mail === formState.email) || null
-              } // Match based on email
+                users?.find((u) => u.mail === formState.email) ||
+                users?.find((u) => u.id === userId) ||
+                null
+              }
               onChange={(selectedOption) => {
                 setFormState((prevState) => ({
                   ...prevState,
-                  email: selectedOption?.mail || "", // Set the email field to the selected user's ID
+                  email: selectedOption?.mail || "",
+                  selectedUserId: selectedOption?.id || "",
                 }));
               }}
               className="w-full mt-1"

@@ -90,3 +90,10 @@ export type GraphUser = {
   displayName: string;
   mail: string;
 };
+
+export type GraphDirectoryObject = {
+  "@odata.type": string;
+  id: string;
+  displayName?: string;
+  mail?: string;
+};

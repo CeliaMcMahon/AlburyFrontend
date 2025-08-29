@@ -10,7 +10,7 @@ import { useSuccessPillar } from "../../../hooks/SuccessPillars/useSuccessPillar
 import { useImpact } from "../../../hooks/Impacts/useImpacts";
 import { useToward2050 } from "../../../hooks/Toward2050s/useToward2050s";
 import useUser from "../../../hooks/Auth/useUser";
-import useAllUsers from "../../../hooks/Auth/useAllUsers";
+import useAllStaffGroupUsers from "../../../hooks/Auth/useAllStaffGroupUsers";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { useCreateIdea } from "../../../hooks/Ideas/useCreateIdea";
@@ -38,7 +38,7 @@ interface FormState {
  */
 const SubmitAnIdeaForm: React.FC = () => {
   const { user, isAdmin, userId, isLoading: userLoading } = useUser(); // Use useUser to get the current user's details
-  const { users, isLoading: isUsersLoading } = useAllUsers(); // Fetch all users using your hook
+  const { users, isLoading: isUsersLoading } = useAllStaffGroupUsers(); // Fetch all users using your hook
 
   // Initial state setup for the form, including default values for each field
   const [formState, setFormState] = useState<FormState>({
